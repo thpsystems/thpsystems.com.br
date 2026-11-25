@@ -7,7 +7,7 @@
 # Configurações do repositório central (determinado dinamicamente)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET_REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-REPO_URL="git@github-thp:thpsystems/thpsystems.github.io.git"
+REPO_URL="git@github-thp:thpsystems/thpsystems.com.br.git"
 
 # Verifica parâmetros
 if [ -z "$1" ] || [ -z "$2" ]; then

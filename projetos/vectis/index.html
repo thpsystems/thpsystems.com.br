@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VECTIS — Infraestrutura Imobiliária e Construtiva | THP DeepTech &amp; Systems</title>
+    <meta
+      name="description"
+      content="VECTIS é a infraestrutura digital multi-persona da THP DeepTech & Systems para a cadeia produtiva imobiliária e da construção civil do Arco Norte: construtoras, fornecedores B2B, corretores, engenheiros, mestres de obra e compradores."
+    />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thpsystems.com.br/projetos/vectis/" />
+    <meta property="og:title" content="VECTIS — Infraestrutura Imobiliária e Construtiva | THP DeepTech &amp; Systems" />
+    <meta
+      property="og:description"
+      content="Ecossistema multi-persona para construção civil e mercado imobiliário no Arco Norte, com VECTIS Escrow, gestão técnica e marketplace B2B."
+    />
+    <meta property="og:image" content="https://thpsystems.com.br/og-image.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://thpsystems.com.br/projetos/vectis/" />
+    <meta property="twitter:title" content="VECTIS — Infraestrutura Imobiliária e Construtiva | THP DeepTech &amp; Systems" />
+    <meta
+      property="twitter:description"
+      content="Ecossistema multi-persona para construção civil e mercado imobiliário no Arco Norte, com VECTIS Escrow, gestão técnica e marketplace B2B."
+    />
+    <meta property="twitter:image" content="https://thpsystems.com.br/og-image.jpg" />
+
+    <link rel="canonical" href="https://thpsystems.com.br/projetos/vectis/" />
+    <link rel="stylesheet" href="../../css/custom.css" />
+
+    <!-- Theme Initialization (evita FOUC) -->
+    <script>
+      (function () {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "VECTIS",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Mobile",
+        "softwareVersion": "1.0-alpha",
+        "description": "Infraestrutura imobiliária e construtiva multi-persona para o Arco Norte, conectando construtoras, fornecedores B2B, corretores, responsáveis técnicos, mestres de obra e compradores.",
+        "creator": { "@id": "https://thpsystems.com.br/#corporation" },
+        "publisher": { "@id": "https://thpsystems.com.br/#corporation" },
+        "url": "https://thpsystems.com.br/projetos/vectis/",
+        "offers": {
+          "@type": "Offer",
+          "category": "SaaS B2B, Marketplace B2B, VECTIS Escrow & White-Label",
+          "availability": "https://schema.org/InStock",
+          "url": "https://thpsystems.com.br/contato/"
+        }
+      }
+    </script>
+
+    <style>
+      .back-nav {
+        margin-bottom: 2.5rem;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: var(--color-text-secondary);
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: color 0.2s ease, transform 0.2s ease;
+      }
+
+      .back-button:hover {
+        color: var(--color-text-primary);
+        transform: translateX(-3px);
+      }
+
+      .project-detail-card {
+        background: var(--color-surface);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--color-border);
+        border-radius: 24px;
+        padding: 3rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .detail-header {
+        border-bottom: 1px solid var(--color-border);
+        padding-bottom: 2rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .header-meta {
+        display: flex;
+        gap: 0.85rem;
+        align-items: center;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .hierarquia-tag {
+        background: rgba(16, 185, 129, 0.14);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        font-size: 0.75rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 6px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .status-badge {
+        font-size: 0.8rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 6px;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+      }
+
+      .status-stable {
+        background: rgba(16, 185, 129, 0.12);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.25);
+      }
+
+      .visit-project-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.35rem 0.85rem;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-left: auto;
+      }
+
+      .visit-project-btn:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      }
+
+      .vectis-title-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .vectis-mark-lg {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+      }
+
+      .project-title {
+        font-family: var(--font-heading);
+        font-size: 2.8rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: var(--color-text-primary);
+        margin: 0;
+      }
+
+      .project-subtitle {
+        font-size: 1.12rem;
+        color: var(--color-text-secondary);
+        margin-bottom: 1.35rem;
+        line-height: 1.6;
+        text-align: left;
+      }
+
+      .eixos-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .tag-item {
+        font-size: 0.8rem;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--color-border);
+        color: var(--color-text-secondary);
+        padding: 0.28rem 0.65rem;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .markdown-content {
+        font-family: var(--font-body);
+        font-size: 1.03rem;
+        line-height: 1.7;
+        color: var(--color-text-secondary);
+      }
+
+      .markdown-content h2 {
+        font-family: var(--font-heading);
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+        letter-spacing: -0.02em;
+      }
+
+      .markdown-content p {
+        margin-bottom: 1.25rem;
+        text-align: left;
+      }
+
+      .markdown-content strong {
+        color: var(--color-text-primary);
+        font-weight: 600;
+      }
+
+      /* Callout de Tese */
+      .intro-callout {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(18, 58, 115, 0.35) 100%);
+        border: 1px solid rgba(16, 185, 129, 0.28);
+        border-radius: 16px;
+        padding: 1.4rem 1.6rem;
+        margin: 1.5rem 0 2.25rem 0;
+      }
+
+      .callout-badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #10b981;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.28);
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+        margin-bottom: 0.75rem;
+      }
+
+      .intro-callout p {
+        margin: 0;
+        font-size: 0.96rem;
+        line-height: 1.65;
+        color: var(--color-text-primary);
+        text-align: left;
+      }
+
+      /* Grid dos 6 Módulos Multi-Persona */
+      .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.15rem;
+        margin: 1.25rem 0 2.5rem 0;
+      }
+
+      .module-card {
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+        padding: 1.35rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        transition: all 0.25s ease;
+      }
+
+      .module-card:hover {
+        border-color: rgba(16, 185, 129, 0.4);
+        transform: translateY(-3px);
+        background: var(--color-surface-hover);
+      }
+
+      .module-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .module-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.24);
+      }
+
+      .module-persona {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-accent-orange);
+      }
+
+      .module-title {
+        font-family: var(--font-heading);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin: 0.25rem 0 0 0;
+      }
+
+      .module-desc {
+        font-size: 0.9rem;
+        color: var(--color-text-secondary);
+        line-height: 1.55;
+        margin: 0;
+        text-align: left;
+      }
+
+      /* Pilares e Monetização */
+      .pillars-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        margin: 1.25rem 0 2.25rem 0;
+      }
+
+      .pillar-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.15rem;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        padding: 1.1rem 1.35rem;
+        transition: all 0.2s ease;
+      }
+
+      .pillar-row:hover {
+        border-color: rgba(16, 185, 129, 0.3);
+        background: rgba(16, 185, 129, 0.04);
+      }
+
+      .pillar-tag {
+        font-family: var(--font-heading);
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #10b981;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        padding: 0.3rem 0.65rem;
+        border-radius: 8px;
+        white-space: nowrap;
+        margin-top: 0.15rem;
+      }
+
+      .pillar-content {
+        flex: 1;
+      }
+
+      .pillar-title {
+        font-family: var(--font-heading);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin: 0 0 0.25rem 0;
+      }
+
+      .pillar-desc {
+        font-size: 0.9rem;
+        color: var(--color-text-secondary);
+        line-height: 1.55;
+        margin: 0;
+        text-align: left;
+      }
+
+      /* CTA Final */
+      .cta-card {
+        margin-top: 3rem;
+        padding: 2.5rem 2rem;
+        text-align: center;
+        background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, rgba(10, 30, 63, 0.5) 100%);
+        border: 1px solid rgba(16, 185, 129, 0.28);
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.15rem;
+      }
+
+      .cta-card h3 {
+        font-family: var(--font-heading);
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--color-text-primary);
+        margin: 0;
+      }
+
+      .cta-card p {
+        font-size: 1rem;
+        color: var(--color-text-secondary);
+        max-width: 620px;
+        line-height: 1.6;
+        margin: 0;
+        text-align: center;
+      }
+
+      .cta-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 0.5rem;
+      }
+
+      /* Popup Modal da Demo Interativa */
+      dialog.vectis-demo-modal {
+        width: min(1240px, 95vw);
+        height: min(88vh, 860px);
+        max-width: none;
+        max-height: none;
+        margin: auto;
+        padding: 0;
+        border: 1px solid var(--color-border);
+        border-radius: 18px;
+        background: var(--color-bg);
+        color: var(--color-text-primary);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        overflow: hidden;
+      }
+
+      dialog.vectis-demo-modal[open] {
+        display: flex;
+        flex-direction: column;
+      }
+
+      dialog.vectis-demo-modal::backdrop {
+        background: rgba(5, 10, 20, 0.78);
+        backdrop-filter: blur(6px);
+      }
+
+      .demo-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 1.25rem;
+        background: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+        flex-shrink: 0;
+      }
+
+      .demo-modal-title {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: var(--font-heading);
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+      }
+
+      .demo-modal-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .demo-modal-ext {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--color-text-secondary);
+        text-decoration: none;
+        padding: 0.35rem 0.7rem;
+        border-radius: 8px;
+        border: 1px solid var(--color-border);
+        transition: all 0.2s ease;
+      }
+
+      .demo-modal-ext:hover {
+        color: var(--color-text-primary);
+        border-color: var(--color-border-hover);
+      }
+
+      .demo-modal-close {
+        appearance: none;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--color-border);
+        color: var(--color-text-primary);
+        border-radius: 8px;
+        width: 34px;
+        height: 34px;
+        font-size: 1.2rem;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+      }
+
+      .demo-modal-close:hover {
+        background: rgba(239, 68, 68, 0.18);
+        border-color: rgba(239, 68, 68, 0.4);
+      }
+
+      .demo-modal-frame {
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: #0b0e14;
+      }
+
+      /* Light Mode Overrides */
+      [data-theme="light"] .hierarquia-tag,
+      [data-theme="light"] .status-stable,
+      [data-theme="light"] .callout-badge,
+      [data-theme="light"] .pillar-tag {
+        color: #047857;
+        background: rgba(16, 185, 129, 0.14);
+        border-color: rgba(4, 120, 87, 0.25);
+      }
+
+      [data-theme="light"] .tag-item,
+      [data-theme="light"] .module-card,
+      [data-theme="light"] .pillar-row {
+        background: rgba(255, 255, 255, 0.65);
+      }
+
+      [data-theme="light"] .intro-callout {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(44, 94, 168, 0.08) 100%);
+      }
+
+      [data-theme="light"] .cta-card {
+        background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, rgba(248, 251, 253, 0.9) 100%);
+      }
+
+      @media (max-width: 900px) {
+        .modules-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .project-detail-card {
+          padding: 1.5rem;
+        }
+        .project-title {
+          font-size: 2.1rem;
+        }
+        .modules-grid {
+          grid-template-columns: 1fr;
+        }
+        .pillar-row {
+          flex-direction: column;
+          gap: 0.6rem;
+        }
+        .visit-project-btn {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Mesh Background Decorator -->
+    <div class="mesh-bg"></div>
+    <div class="mesh-bg-accent"></div>
+
+    <div class="app-container">
+      <!-- Header Navigation -->
+      <header class="navbar">
+        <div class="nav-container">
+          <a href="../../" class="brand">
+            <span class="logo-text">
+              <span class="logo-t">T</span>HP<span class="accent-dot">.</span>
+            </span>
+            <span class="logo-subtext">DeepTech &amp; Systems</span>
+          </a>
+          <nav class="nav-links">
+            <a href="../../#plataformas" class="nav-link">Plataformas</a>
+            <a href="../../#solucoes-enterprise" class="nav-link">Soluções Enterprise</a>
+            <a href="../../labs/" class="nav-link">P&amp;D &amp; PI</a>
+            <a href="../../sobre/" class="nav-link">Sobre</a>
+            <a href="../../contato/" class="nav-link">Contato</a>
+          </nav>
+          <button class="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="back-nav">
+        <a href="../../" class="back-button">
+          <span class="arrow">←</span> Voltar para o portfólio
+        </a>
+      </div>
+
+      <main id="main-content">
+        <article class="project-detail-card">
+          <header class="detail-header">
+            <div class="header-meta">
+              <span class="hierarquia-tag">PropTech &amp; ConTech</span>
+              <span class="status-badge status-stable">
+                Maturidade: <strong>Alpha v1.0 · Demo Interativa</strong>
+              </span>
+              <button
+                type="button"
+                class="visit-project-btn"
+                data-open-vectis-demo
+                style="border: none; cursor: pointer;"
+              >
+                Acessar Demo Interativa
+              </button>
+            </div>
+
+            <div class="vectis-title-row">
+              <svg class="vectis-mark-lg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="32" height="32" rx="7" fill="#0B0E14" />
+                <path d="M5 7L16 26L19.2 20L11.5 7H5Z" fill="#F8FAFC" />
+                <path d="M27 7L16 26L12.8 20L20.5 7H27Z" fill="#10B981" />
+              </svg>
+              <h1 class="project-title">VECTIS</h1>
+            </div>
+
+            <p class="project-subtitle">
+              O ecossistema da infraestrutura imobiliária e da construção civil do Arco Norte. Uma plataforma multi-persona que conecta construtoras, fornecedores, corretores, responsáveis técnicos, prestadores de serviços e compradores em uma jornada contínua, segura e auditável.
+            </p>
+
+            <div class="eixos-tags">
+              <span class="tag-item">🏗️ Ecossistema Multi-Persona</span>
+              <span class="tag-item">🔒 VECTIS Escrow</span>
+              <span class="tag-item">✅ Selos VECTIS</span>
+              <span class="tag-item">📦 Marketplace B2B de Insumos</span>
+            </div>
+          </header>
+
+          <div class="markdown-content">
+            <p>
+              O mercado imobiliário e da construção civil no Arco Norte opera sobre processos fragmentados: planilhas isoladas, cotações informais por mensagem, baixa rastreabilidade e risco financeiro elevado entre contratantes, prestadores e compradores.
+            </p>
+
+            <div class="intro-callout">
+              <span class="callout-badge">✦ Da Planta à Entrega das Chaves</span>
+              <p>
+                O <strong>VECTIS</strong> substitui ferramentas não conectadas por uma infraestrutura única onde cada elo da cadeia opera no seu próprio portal especializado - compartilhando dados em tempo real, governança documental e garantia financeira por etapa concluída.
+              </p>
+            </div>
+
+            <h2 id="ecossistema-portais">Ecossistema Multi-Persona (6 Módulos Integrados)</h2>
+            <p>
+              Cada perfil da cadeia produtiva acessa um painel dedicado às suas rotinas operacionais, jurídicas e comerciais:
+            </p>
+
+            <div class="modules-grid">
+              <article class="module-card">
+                <div class="module-top">
+                  <div class="module-icon" aria-hidden="true">🏢</div>
+                  <span class="module-persona">Construtoras</span>
+                </div>
+                <h3 class="module-title">VECTIS Build</h3>
+                <p class="module-desc">
+                  Gestão executiva de empreendimentos, fluxo de caixa, cronogramas, cotações de materiais em lote e homologação de prestadores.
+                </p>
+              </article>
+
+              <article class="module-card">
+                <div class="module-top">
+                  <div class="module-icon" aria-hidden="true">📦</div>
+                  <span class="module-persona">Fornecedores B2B</span>
+                </div>
+                <h3 class="module-title">VECTIS Supply</h3>
+                <p class="module-desc">
+                  Catálogo B2B para lojas e distribuidoras, recebimento de pedidos de cotação em lote, envio de propostas comerciais e logística.
+                </p>
+              </article>
+
+              <article class="module-card">
+                <div class="module-top">
+                  <div class="module-icon" aria-hidden="true">👷</div>
+                  <span class="module-persona">Mão de Obra</span>
+                </div>
+                <h3 class="module-title">VECTIS Crew</h3>
+                <p class="module-desc">
+                  Operação de canteiro para mestres de obra e prestadores: chamados geolocalizados, estoque físico, tarefas e cartão digital homologado.
+                </p>
+              </article>
+
+              <article class="module-card">
+                <div class="module-top">
+                  <div class="module-icon" aria-hidden="true">📐</div>
+                  <span class="module-persona">Engenharia &amp; Arquitetura</span>
+                </div>
+                <h3 class="module-title">VECTIS Tech</h3>
+                <p class="module-desc">
+                  Painel do Responsável Técnico com gestão de projetos estruturais, controle de ART/RRT, laudos de conformidade e diário de obra.
+                </p>
+              </article>
+
+              <article class="module-card">
+                <div class="module-top">
+                  <div class="module-icon" aria-hidden="true">🔑</div>
+                  <span class="module-persona">Corretagem</span>
+                </div>
+                <h3 class="module-title">VECTIS Realty</h3>
+                <p class="module-desc">
+                  Carteira de captações, espelho de vendas em tempo real, vitrine white-label, mesa CCA, Selos VECTIS e proteção de comissão.
+                </p>
+              </article>
+
+              <article class="module-card">
+                <div class="module-top">
+                  <div class="module-icon" aria-hidden="true">🏠</div>
+                  <span class="module-persona">Comprador Final</span>
+                </div>
+                <h3 class="module-title">VECTIS Home</h3>
+                <p class="module-desc">
+                  Portal do morador com diário fotográfico da obra, acompanhamento de medições e liberação segura de pagamentos via VECTIS Escrow.
+                </p>
+              </article>
+            </div>
+
+            <h2 id="pilares-confianca">Pilares Tecnológicos &amp; Confiança</h2>
+            <div class="pillars-list">
+              <div class="pillar-row">
+                <span class="pillar-tag">Escrow</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Garantia Financeira por Medição (VECTIS Escrow)</h4>
+                  <p class="pillar-desc">
+                    Recursos custodiados e liberados de forma condicionada à validação técnica e fotográfica de cada etapa executada em campo, protegendo comprador, construtora e prestador.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-row">
+                <span class="pillar-tag">Selos VECTIS</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Credibilidade que Gera Negócio</h4>
+                  <p class="pillar-desc">
+                    Profissionais e empresas qualificados com Selos VECTIS ganham destaque imediato, garantindo confiança para quem contrata e mais oportunidades para quem executa.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-row">
+                <span class="pillar-tag">Tempo Real</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Informação correta na hora certa</h4>
+                  <p class="pillar-desc">
+                    A informação correta na hora certa elimina desvios silenciosos. Acompanhe tudo com fotos, medições e indicadores direto do canteiro, protegendo seu ativo, seu prazo, sua margem e a sua entrega.                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-row">
+                <span class="pillar-tag">Economia</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Compra de Materiais com Poder de Escala</h4>
+                  <p class="pillar-desc">
+                    Compare propostas de múltiplos fornecedores em um só lugar. Corte cotações manuais por WhatsApp ou telefone e reduza o custo de insumos, sem perder seu prazo.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-row">
+                <span class="pillar-tag">Blindagem</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Histórico Auditável &amp; Zero Surpresas</h4>
+                  <p class="pillar-desc">
+                    Cada etapa aprovada, laudo emitido e pagamento liberado fica registrado com clareza, protegendo construtora, corretor, prestador e cliente final.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <h2 id="vantagens-ecossistema">Vantagens Ecossistema VECTIS <span class="hierarquia-tag" style="vertical-align: middle; margin-left: 0.4rem;">Beta</span></h2>
+            <div class="pillars-list">
+              <div class="pillar-row">
+                <span class="pillar-tag">Clube de Vantagens</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Sua Obra Vale Descontos</h4>
+                  <p class="pillar-desc">
+                    Quanto mais você utiliza o ecossistema VECTIS, mais economiza: desbloqueie cupons exclusivos e condições especiais direto nas lojas parceiras.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-row">
+                <span class="pillar-tag">Meritocracia de Verdade</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Quem Entrega Melhor, Vende Mais</h4>
+                  <p class="pillar-desc">
+                    Os mais bem avaliados sobem automaticamente no ranking e recebem as melhores oportunidades primeiro. Na VECTIS, competência vira agenda cheia.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-row">
+                <span class="pillar-tag">Premiações</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Bônus na Mão</h4>
+                  <p class="pillar-desc">
+                    Obras entregues no prazo e sem retrabalho rendem premiações, reconhecimento e acesso VIP aos maiores empreendimentos da região.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-row">
+                <span class="pillar-tag">Fidelidade</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Benefícios que Crescem com Você</h4>
+                  <p class="pillar-desc">
+                    Ficar no ecossistema compensa: cada etapa concluída melhora suas condições no VECTIS Escrow e acumula vantagens para a sua próxima obra ou reforma.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <h2 id="modelo-monetizacao">Modelo de Negócio &amp; Fontes de Receita</h2>
+            <p>
+              O VECTIS combina receita recorrente com monetização transacional distribuída ao longo do ciclo da obra:
+            </p>
+            <div class="pillars-list">
+              <div class="pillar-row">
+                <span class="pillar-tag">SaaS B2B</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Assinatura Recorrente por Módulo e Portfólio</h4>
+                  <p class="pillar-desc">
+                    Planos multi-persona para todos os elos da construção civil, conforme volume de obras ativas e usuários.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-row">
+                <span class="pillar-tag">Marketplace</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Take-Rate em Cotações e Compras de Insumos</h4>
+                  <p class="pillar-desc">
+                    Comissão sobre pedidos fechados entre construtoras e lojas/distribuidoras homologadas no módulo VECTIS Supply.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-row">
+                <span class="pillar-tag">Fintech / Escrow</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Taxa de Custódia, Liquidação &amp; Mesa CCA</h4>
+                  <p class="pillar-desc">
+                    Tarifa transacional sobre operações protegidas pelo VECTIS Escrow e originação assistida de crédito imobiliário.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-row">
+                <span class="pillar-tag">White-Label</span>
+                <div class="pillar-content">
+                  <h4 class="pillar-title">Selos VECTIS &amp; Licenciamento White-Label</h4>
+                  <p class="pillar-desc">
+                    Emissão de Selos VECTIS na plataforma e licenciamento de vitrines imobiliárias personalizadas para grandes redes, imobiliárias e incorporadoras.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <section class="cta-card" aria-labelledby="vectis-cta-title">
+              <h3 id="vectis-cta-title">Explore o VECTIS em Operação</h3>
+              <p>
+                Navegue pelos 6 portais na demonstração interativa ou agende uma apresentação guiada com nossa equipe de engenharia e negócios.
+              </p>
+              <div class="cta-actions">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-open-vectis-demo
+                  style="border: none; cursor: pointer;"
+                >
+                  Acessar Demo Interativa
+                </button>
+                <a href="../../contato/" class="btn btn-secondary">
+                  Agendar Demonstração Comercial
+                </a>
+              </div>
+            </section>
+          </div>
+        </article>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-container">
+          <div class="footer-brand">
+            <span class="logo-text">
+              <span class="logo-t">T</span>HP<span class="accent-dot">.</span>
+              <span class="logo-subtext-footer">DeepTech &amp; Systems</span>
+            </span>
+            <p class="footer-company-name">THP DeepTech &amp; Systems · Ecossistema de Plataformas Proprietárias</p>
+            <p class="footer-company-info">THP Inteligência Empresarial e Soluções em Negócios LTDA · CNPJ 63.580.847/0001-02 · Boa Vista, RR</p>
+          </div>
+          <div class="footer-links">
+            <a href="../../#plataformas">Plataformas</a>
+            <a href="../../#solucoes-enterprise">Soluções Enterprise</a>
+            <a href="../../labs/">P&amp;D &amp; PI</a>
+            <a href="../../sobre/">Sobre</a>
+            <a href="../../blog/">Blog</a>
+            <a href="../../contato/">Contato</a>
+            <a href="../../governanca/">Governança</a>
+            <a href="../../privacidade/">Privacidade</a>
+            <a href="../../termos/">Termos</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 THP DeepTech &amp; Systems · THP Inteligência Empresarial e Soluções em Negócios LTDA.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Popup Modal da Demo Interativa -->
+    <dialog id="vectis-demo-modal" class="vectis-demo-modal" aria-labelledby="vectis-demo-modal-title">
+      <div class="demo-modal-header">
+        <div class="demo-modal-title" id="vectis-demo-modal-title">
+          <span>VECTIS — Demonstração Interativa</span>
+        </div>
+        <div class="demo-modal-actions">
+          <a
+            href="https://thpsystems.com.br/VECTIS/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="demo-modal-ext"
+          >
+            Abrir em nova aba ↗
+          </a>
+          <button type="button" class="demo-modal-close" id="close-vectis-demo" aria-label="Fechar demonstração">
+            &times;
+          </button>
+        </div>
+      </div>
+      <iframe
+        id="vectis-demo-iframe"
+        class="demo-modal-frame"
+        title="VECTIS — Demonstração Interativa"
+        loading="lazy"
+      ></iframe>
+    </dialog>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" aria-label="Alternar tema claro e escuro">
+      <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+          });
+        }
+
+        const hamburgerBtn = document.querySelector('.hamburger-btn');
+        const navLinks = document.querySelector('.nav-links');
+        if (hamburgerBtn && navLinks) {
+          hamburgerBtn.addEventListener('click', () => {
+            const isExpanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
+            hamburgerBtn.setAttribute('aria-expanded', !isExpanded);
+            hamburgerBtn.classList.toggle('active');
+            navLinks.classList.toggle('active');
+          });
+        }
+
+        const demoModal = document.getElementById('vectis-demo-modal');
+        const demoIframe = document.getElementById('vectis-demo-iframe');
+        const closeDemoBtn = document.getElementById('close-vectis-demo');
+        const extDemoLink = document.querySelector('.demo-modal-ext');
+        const openDemoBtns = document.querySelectorAll('[data-open-vectis-demo]');
+        const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+        const DEMO_URL = isLocal ? 'http://localhost:8087/' : 'https://thpsystems.com.br/VECTIS/';
+
+        if (extDemoLink) {
+          extDemoLink.setAttribute('href', DEMO_URL);
+        }
+
+        if (demoModal && demoIframe) {
+          openDemoBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (!demoIframe.getAttribute('src')) {
+                demoIframe.setAttribute('src', DEMO_URL);
+              }
+              demoModal.showModal();
+            });
+          });
+
+          if (closeDemoBtn) {
+            closeDemoBtn.addEventListener('click', () => demoModal.close());
+          }
+
+          demoModal.addEventListener('click', (e) => {
+            if (e.target === demoModal) {
+              demoModal.close();
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
+

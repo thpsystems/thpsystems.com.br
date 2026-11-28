@@ -1020,6 +1020,8 @@
         }
         .visit-project-btn {
           margin-left: 0;
+          width: 100%;
+          justify-content: center;
         }
       }
     </style>
@@ -1930,6 +1932,19 @@
               if (hdrShowAll) hdrShowAll.addEventListener('click', showAllModules);
             }
 
+            const PERSONA_TO_SLUG = {
+              corretor: 'realty',
+              construtora: 'build',
+              fornecedor: 'supply',
+              tecnico: 'tech',
+              crew: 'crew',
+              comprador: 'home'
+            };
+
+            if (PERSONA_TO_SLUG[persona]) {
+              history.replaceState(null, '', '#' + PERSONA_TO_SLUG[persona]);
+            }
+
             try {
               const stats = JSON.parse(localStorage.getItem('vectis_persona_clicks') || '{}');
               stats[persona] = (stats[persona] || 0) + 1;
@@ -1952,10 +1967,37 @@
           });
         }
 
+        const HASH_TO_PERSONA = {
+          realty: 'corretor',
+          corretor: 'corretor',
+          build: 'construtora',
+          construtora: 'construtora',
+          supply: 'fornecedor',
+          fornecedor: 'fornecedor',
+          tech: 'tecnico',
+          tecnico: 'tecnico',
+          crew: 'crew',
+          home: 'comprador',
+          comprador: 'comprador'
+        };
+
         const openFromHash = () => {
-          const id = location.hash.slice(1);
-          if (!id) return;
-          const el = document.getElementById(id);
+          const hashKey = location.hash.slice(1).toLowerCase();
+          const paramKey = new URLSearchParams(location.search).get('perfil')?.toLowerCase() || '';
+          const mappedPersona = HASH_TO_PERSONA[hashKey] || HASH_TO_PERSONA[paramKey];
+
+          if (mappedPersona) {
+            const targetPill = document.querySelector(`.persona-pill[data-persona="${mappedPersona}"]`);
+            if (targetPill) {
+              targetPill.click();
+              const sec = document.getElementById('ecossistema-portais');
+              if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              return;
+            }
+          }
+
+          if (!hashKey) return;
+          const el = document.getElementById(location.hash.slice(1));
           const d = el && el.closest('details');
           if (d) d.open = true;
         };

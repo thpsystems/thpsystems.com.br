@@ -2728,6 +2728,29 @@ body {
   background: var(--color-surface);
 }
 
+.partner-banner-sebrae {
+  border-color: rgba(14, 165, 233, 0.35);
+}
+
+[data-theme="light"] .partner-banner-sebrae {
+  border-color: rgba(14, 165, 233, 0.45);
+}
+
+.partner-badge-light-frame {
+  background: #ffffff;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-badge-sebrae-img {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+
 .nvidia-inception-banner-badge {
   padding: 0.5rem;
   flex-shrink: 0;

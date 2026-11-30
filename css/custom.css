@@ -2688,3 +2688,80 @@ body {
     width: 100%;
   }
 }
+
+/* NVIDIA Inception Program Badge & Banner */
+.nvidia-inception-hero {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.nvidia-inception-badge-img {
+  height: 44px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.nvidia-inception-hero-label {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.nvidia-inception-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(118, 185, 0, 0.35);
+  background: var(--color-surface);
+}
+
+[data-theme="light"] .nvidia-inception-banner {
+  border-color: rgba(118, 185, 0, 0.45);
+  background: var(--color-surface);
+}
+
+.nvidia-inception-banner-badge {
+  padding: 0.5rem;
+  flex-shrink: 0;
+}
+
+.nvidia-inception-banner .nvidia-inception-badge-img {
+  height: 54px;
+  width: auto;
+}
+
+.nvidia-inception-banner-content h3 {
+  margin: 0 0 0.4rem 0;
+  font-size: 1.18rem;
+  font-family: var(--font-heading);
+}
+
+.nvidia-inception-banner-content p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .nvidia-inception-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+.footer-legal-attribution {
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  opacity: 0.75;
+  line-height: 1.5;
+}

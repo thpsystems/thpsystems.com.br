@@ -1,3 +1,15 @@
 .walkthrough.md
 .walkthrough_seguranca.md
 scratch/
+
+# Internal docs & scripts (keep local, do not publish to GitHub Pages)
+HANDOVER.md
+HANDOVER_VECTIS.md
+guia_de_identidade.md
+thp.md
+arconorte-nexus/import_page.sh
+arconorte-nexus/README.md
+lavrado-express/import_page.sh
+lavrado-express/README.md
+.DS_Store
+*.bak

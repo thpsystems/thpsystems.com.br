@@ -206,6 +206,45 @@ body {
   opacity: 0.85;
 }
 
+.brand-logo,
+.footer-logo {
+  display: block;
+  width: auto;
+  object-fit: contain;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.brand-logo {
+  height: 36px;
+}
+
+.brand:hover .brand-logo {
+  opacity: 0.92;
+}
+
+.footer-logo {
+  height: 38px;
+  margin-bottom: 0.6rem;
+}
+
+.brand-logo-light {
+  display: none;
+}
+
+[data-theme="light"] .brand-logo-dark {
+  display: none;
+}
+
+[data-theme="light"] .brand-logo-light {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .brand-logo {
+    height: 30px;
+  }
+}
+
 .nav-links {
   display: flex;
   gap: 1.5rem;

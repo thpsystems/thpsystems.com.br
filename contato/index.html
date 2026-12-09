@@ -641,15 +641,37 @@
           });
         }
 
-        // Capturar parâmetro de origem do Diagnóstico (?ref=diagnostico)
+        // Capturar parâmetros de origem e persona (?ref=diagnostico ou ?produto=aegis-ecclesia&perfil=...&origem=...)
         const urlParams = new URLSearchParams(window.location.search);
         const ref = urlParams.get('ref');
+        const produto = urlParams.get('produto');
+        const perfil = urlParams.get('perfil');
+        const origem = urlParams.get('origem');
+
+        const trackingParts = [];
+        if (produto) trackingParts.push(`produto=${produto}`);
+        if (perfil) trackingParts.push(`perfil=${perfil}`);
+        if (origem) trackingParts.push(`origem=${origem}`);
+        if (ref) trackingParts.push(`ref=${ref}`);
+        const origemTracking = trackingParts.join(' | ');
+
+        const subjectInput = document.getElementById('subject');
+        const companyInput = document.getElementById('company');
+        const messageInput = document.getElementById('message');
+
         if (ref === 'diagnostico') {
-          const subjectInput = document.getElementById('subject');
-          const messageInput = document.getElementById('message');
-          
           if (subjectInput) subjectInput.value = 'Acompanhamento do Diagnóstico de Maturidade Digital';
           if (messageInput) messageInput.placeholder = 'Gostaria de agendar uma sessão estratégica para analisar o roadmap do meu diagnóstico...';
+        } else if (produto === 'aegis-ecclesia') {
+          if (perfil === 'escritorio-contabil') {
+            if (subjectInput) subjectInput.value = 'Aegis Ecclesia - Parceria para Escritório Contábil';
+            if (companyInput) companyInput.placeholder = 'Nome do seu escritório contábil';
+            if (messageInput) messageInput.placeholder = 'Conte-nos quantas entidades/paróquias seu escritório atende e qual ERP contábil utiliza...';
+          } else {
+            if (subjectInput) subjectInput.value = 'Aegis Ecclesia - Apresentação Institucional';
+            if (companyInput) companyInput.placeholder = 'Nome da diocese, fundação ou instituição';
+            if (messageInput) messageInput.placeholder = 'Descreva brevemente sua instituição, número aproximado de unidades e se busca inventário em campo ou resgate de livros históricos...';
+          }
         }
 
         // Contact Form Handler
@@ -681,10 +703,12 @@
           if (!data) return;
 
           const empresaTexto = data.company ? `🏢 *Empresa:* ${data.company}\n` : '';
+          const rastreioTexto = origemTracking ? `🧭 *Rastreio:* ${origemTracking}\n` : '';
           const mensagemBruta = `*Novo Contato via Site THP*\n\n` +
             `👤 *Nome:* ${data.name}\n` +
             `✉️ *E-mail:* ${data.email}\n` +
             empresaTexto +
+            rastreioTexto +
             `📌 *Interesse:* ${data.subject}\n\n` +
             `📝 *Mensagem:*\n${data.message}`;
 
@@ -703,12 +727,14 @@
           if (!data) return;
 
           const empresaLinha = data.company ? `Empresa: ${data.company}\n` : '';
+          const rastreioLinha = origemTracking ? `Origem: ${origemTracking}\n` : '';
           const assuntoEmail = encodeURIComponent(`[Contato THP] ${data.subject} - ${data.name}`);
           const corpoEmail = encodeURIComponent(
             `Olá, equipe THP DeepTech & Systems,\n\n` +
             `Nome: ${data.name}\n` +
             `E-mail: ${data.email}\n` +
             empresaLinha +
+            rastreioLinha +
             `Interesse: ${data.subject}\n\n` +
             `Mensagem:\n${data.message}\n\n` +
             `Enviado via thpsystems.com.br`

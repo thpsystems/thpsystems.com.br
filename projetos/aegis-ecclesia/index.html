@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-K7FMHNDL');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aegis Ecclesia - Inteligência Contábil, Patrimonial &amp; Governança Institucional | THP DeepTech &amp; Systems</title>
+    <meta
+      name="description"
+      content="Aegis Ecclesia é o ecossistema modular da THP DeepTech & Systems para inteligência contábil, inventário patrimonial 100% offline-first com IA na borda (ONNX/WASM), governança multi-unidade e preservação de acervos para instituições religiosas, fundações e terceiro setor."
+    />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thpsystems.com.br/projetos/aegis-ecclesia/" />
+    <meta property="og:title" content="Aegis Ecclesia - Inteligência Contábil, Patrimonial &amp; Governança Institucional | THP DeepTech &amp; Systems" />
+    <meta
+      property="og:description"
+      content="Ecossistema de 5 módulos unificando OCR contábil com trava matemática, inventário patrimonial 100% offline-first com IA na borda (ONNX), cadeia probatória SHA-256, governança multi-unidade e acervo 3D."
+    />
+    <meta property="og:image" content="https://thpsystems.com.br/og-image.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://thpsystems.com.br/projetos/aegis-ecclesia/" />
+    <meta property="twitter:title" content="Aegis Ecclesia - Inteligência Contábil, Patrimonial &amp; Governança Institucional | THP DeepTech &amp; Systems" />
+    <meta
+      property="twitter:description"
+      content="Ecossistema de 5 módulos para instituições religiosas, fundações e terceiro setor: OCR contábil auditável, PWA 100% offline-first com IA na borda, SHA-256 e governança multi-tenant."
+    />
+    <meta property="twitter:image" content="https://thpsystems.com.br/og-image.jpg" />
+
+    <link rel="canonical" href="https://thpsystems.com.br/projetos/aegis-ecclesia/" />
+    <link rel="stylesheet" href="../../css/custom.css" />
+
+    <!-- Theme Initialization (evita FOUC) -->
+    <script>
+      (function () {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Aegis Ecclesia",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Mobile (PWA Offline-First)",
+        "softwareVersion": "0.3.0-rc1",
+        "description": "Ecossistema modular de inteligência contábil, inventário patrimonial offline-first com IA na borda, governança multi-unidade e preservação de acervos para instituições religiosas, fundações e terceiro setor.",
+        "creator": { "@id": "https://thpsystems.com.br/#corporation" },
+        "publisher": { "@id": "https://thpsystems.com.br/#corporation" },
+        "url": "https://thpsystems.com.br/projetos/aegis-ecclesia/",
+        "offers": {
+          "@type": "Offer",
+          "category": "SaaS B2B Multi-Tenant, Setup de Saneamento & Onboarding Guiado (SaaS) & Instância Dedicada",
+          "availability": "https://schema.org/InStock",
+          "url": "https://thpsystems.com.br/contato/"
+        }
+      }
+    </script>
+
+    <style>
+      .back-nav {
+        margin-bottom: 2.5rem;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: var(--color-text-secondary);
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: color 0.2s ease, transform 0.2s ease;
+      }
+
+      .back-button:hover {
+        color: var(--color-text-primary);
+        transform: translateX(-3px);
+      }
+
+      .project-detail-card {
+        background: var(--color-surface);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--color-border);
+        border-radius: 24px;
+        padding: 3rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .detail-header {
+        border-bottom: 1px solid var(--color-border);
+        padding-bottom: 2rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .header-meta {
+        display: flex;
+        gap: 0.85rem;
+        align-items: center;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .hierarquia-tag {
+        background: rgba(246, 139, 35, 0.14);
+        color: var(--color-accent-orange);
+        border: 1px solid rgba(246, 139, 35, 0.35);
+        font-size: 0.75rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 6px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .status-badge {
+        font-size: 0.8rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 6px;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+      }
+
+      .status-stable {
+        background: rgba(16, 185, 129, 0.12);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.28);
+      }
+
+      .visit-project-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: var(--gradient-brand);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.42rem 0.95rem;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-left: auto;
+      }
+
+      .visit-project-btn:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(246, 139, 35, 0.35);
+      }
+
+      .aegis-title-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .aegis-mark-lg {
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+      }
+
+      .project-title {
+        font-family: var(--font-heading);
+        font-size: 2.8rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: var(--color-text-primary);
+        margin: 0;
+      }
+
+      .project-subtitle {
+        font-size: 1.12rem;
+        color: var(--color-text-secondary);
+        margin-bottom: 1.35rem;
+        line-height: 1.6;
+        text-align: left;
+      }
+
+      .eixos-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .tag-item {
+        font-size: 0.8rem;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--color-border);
+        color: var(--color-text-secondary);
+        padding: 0.28rem 0.65rem;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .markdown-content {
+        font-family: var(--font-body);
+        font-size: 1.03rem;
+        line-height: 1.7;
+        color: var(--color-text-secondary);
+      }
+
+      .markdown-content h2 {
+        font-family: var(--font-heading);
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+        letter-spacing: -0.02em;
+      }
+
+      .markdown-content p {
+        margin-bottom: 1.25rem;
+        text-align: left;
+      }
+
+      .markdown-content strong {
+        color: var(--color-text-primary);
+        font-weight: 600;
+      }
+
+      /* Callout de Tese */
+      .intro-callout {
+        background: linear-gradient(135deg, rgba(246, 139, 35, 0.1) 0%, rgba(18, 58, 115, 0.4) 100%);
+        border: 1px solid rgba(246, 139, 35, 0.3);
+        border-radius: 16px;
+        padding: 1.4rem 1.6rem;
+        margin: 1.5rem 0 1.75rem 0;
+      }
+
+      .callout-badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--color-accent-orange);
+        background: rgba(246, 139, 35, 0.14);
+        border: 1px solid rgba(246, 139, 35, 0.3);
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+        margin-bottom: 0.75rem;
+      }
+
+      .intro-callout p {
+        margin: 0;
+        font-size: 0.96rem;
+        line-height: 1.65;
+        color: var(--color-text-primary);
+        text-align: left;
+      }
+
+      /* Strip de Métricas / Invariantes */
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.9rem;
+        margin: 0 0 2.25rem 0;
+      }
+
+      .kpi-tile {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        padding: 1rem 1.1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .kpi-value {
+        font-family: var(--font-heading);
+        font-size: 1.12rem;
+        font-weight: 800;
+        color: var(--color-text-primary);
+        line-height: 1.2;
+      }
+
+      .kpi-label {
+        font-size: 0.78rem;
+        color: var(--color-text-secondary);
+        line-height: 1.4;
+      }
+
+      /* Como Funciona em 3 Passos */
+      .how-steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin: 1rem 0 2.25rem 0;
+      }
+
+      .how-step-card {
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+        padding: 1.3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        transition: border-color 0.25s ease, transform 0.25s ease;
+      }
+
+      .how-step-card:hover {
+        border-color: var(--color-border-hover);
+        transform: translateY(-2px);
+      }
+
+      .step-badge {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        font-family: var(--font-heading);
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--color-accent-orange);
+        background: rgba(246, 139, 35, 0.12);
+        border: 1px solid rgba(246, 139, 35, 0.28);
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        letter-spacing: 0.02em;
+      }
+
+      .how-step-card h3 {
+        margin: 0.15rem 0 0 0;
+        font-family: var(--font-heading);
+        font-size: 1.03rem;
+        color: var(--color-text-primary);
+      }
+
+      .how-step-card p {
+        margin: 0;
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: var(--color-text-secondary);
+      }
+
+      /* Diagrama Arquitetural SVG */
+      .arch-diagram-card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 18px;
+        padding: 1.4rem;
+        margin: 1rem 0 2.5rem 0;
+        overflow-x: auto;
+      }
+
+      .arch-diagram-svg {
+        width: 100%;
+        min-width: 680px;
+        height: auto;
+        display: block;
+      }
+
+      .arch-node-box {
+        fill: rgba(10, 30, 63, 0.75);
+        stroke: rgba(201, 212, 224, 0.28);
+        stroke-width: 1.25;
+      }
+
+      .arch-node-core {
+        fill: rgba(44, 94, 168, 0.35);
+        stroke: rgba(246, 139, 35, 0.65);
+        stroke-width: 1.6;
+      }
+
+      .arch-node-title {
+        fill: var(--color-text-primary);
+        font-family: var(--font-heading);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .arch-node-sub {
+        fill: var(--color-text-secondary);
+        font-family: var(--font-body);
+        font-size: 10.5px;
+      }
+
+      .arch-node-tag {
+        fill: var(--color-accent-orange);
+        font-family: var(--font-heading);
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .arch-connector {
+        stroke: rgba(56, 189, 248, 0.65);
+        stroke-width: 1.8;
+        fill: none;
+      }
+
+      /* Filtro de Estágio dos 5 Módulos */
+      .module-filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 0.75rem 0 1.35rem 0;
+      }
+
+      .filter-pill {
+        border: 1px solid var(--color-border);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--color-text-secondary);
+        border-radius: 999px;
+        padding: 0.45rem 1rem;
+        font-size: 0.83rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .filter-pill:hover {
+        border-color: var(--color-border-hover);
+        color: var(--color-text-primary);
+      }
+
+      .filter-pill.active {
+        border-color: var(--color-accent-orange);
+        background: rgba(246, 139, 35, 0.14);
+        color: var(--color-accent-orange);
+      }
+
+      /* Grid dos 5 Módulos */
+      .aegis-modules-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin: 0 0 2.5rem 0;
+      }
+
+      .aegis-module-card {
+        background: var(--color-surface);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--color-border);
+        border-radius: 18px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+      }
+
+      .aegis-module-card:hover {
+        border-color: var(--color-border-hover);
+        background: var(--color-surface-hover);
+        transform: translateY(-3px);
+      }
+
+      .aegis-module-card.is-wide {
+        grid-column: 1 / -1;
+      }
+
+      .aegis-module-card.is-hidden {
+        display: none;
+      }
+
+      .module-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .module-id-group {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .module-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        background: rgba(44, 94, 168, 0.2);
+        border: 1px solid var(--color-border);
+        flex-shrink: 0;
+      }
+
+      .module-title {
+        font-family: var(--font-heading);
+        font-size: 1.16rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin: 0;
+      }
+
+      .module-subtitle {
+        font-size: 0.8rem;
+        color: var(--color-text-secondary);
+        font-weight: 500;
+      }
+
+      .module-stage-pill {
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.24rem 0.65rem;
+        border-radius: 999px;
+        letter-spacing: 0.02em;
+      }
+
+      .stage-operational {
+        background: rgba(16, 185, 129, 0.14);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+      }
+
+      .stage-roadmap {
+        background: rgba(167, 139, 250, 0.14);
+        color: var(--color-accent-purple);
+        border: 1px solid rgba(167, 139, 250, 0.35);
+      }
+
+      .module-desc {
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+        text-align: left;
+      }
+
+      .module-bullets {
+        margin: 0;
+        padding-left: 1.15rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.38rem;
+        font-size: 0.86rem;
+        color: var(--color-text-secondary);
+      }
+
+      .module-bullets li strong {
+        color: var(--color-text-primary);
+      }
+
+      /* Accordions Acessíveis (Modern Web Guidance) */
+      .accordion-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .accordion-header-row h2 {
+        margin: 0;
+      }
+
+      .btn-toggle-all {
+        border: 1px solid var(--color-border);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--color-text-primary);
+        border-radius: 999px;
+        padding: 0.42rem 0.95rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .btn-toggle-all:hover {
+        border-color: var(--color-accent-orange);
+      }
+
+      [command="--toggle-all"][aria-expanded="true"] .label-expand,
+      [command="--toggle-all"][aria-expanded="false"] .label-collapse {
+        display: none;
+      }
+
+      .aegis-accordion {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .aegis-accordion details {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+        padding: 0 1.4rem;
+        transition: border-color 0.2s ease;
+      }
+
+      .aegis-accordion details[open] {
+        border-color: var(--color-border-hover);
+      }
+
+      .aegis-accordion summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 1.15rem 0;
+        cursor: pointer;
+        font-family: var(--font-heading);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+      }
+
+      .aegis-accordion summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .aegis-accordion summary::before {
+        content: "";
+        inline-size: 1rem;
+        block-size: 1rem;
+        flex-shrink: 0;
+        background-color: var(--color-accent-orange);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+        rotate: -90deg;
+      }
+
+      .aegis-accordion details[open] > summary::before {
+        rotate: 0deg;
+      }
+
+      .aegis-accordion details::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
+      }
+
+      .aegis-accordion details:not([open])::details-content {
+        block-size: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .aegis-accordion summary::before {
+          transition: rotate 0.2s ease;
+        }
+        .aegis-accordion details::details-content {
+          transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+          transition-behavior: allow-discrete;
+        }
+      }
+
+      .accordion-body {
+        padding: 0 0 1.4rem 0;
+        border-top: 1px solid var(--color-border);
+        padding-top: 1.15rem;
+      }
+
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .pillar-box {
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+      }
+
+      .pillar-box h3 {
+        font-family: var(--font-heading);
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin: 0 0 0.4rem 0;
+      }
+
+      .pillar-box p {
+        margin: 0;
+        font-size: 0.87rem;
+        line-height: 1.55;
+        color: var(--color-text-secondary);
+      }
+
+      /* Tabela Comparativa Responsiva */
+      .comparison-table-wrap {
+        overflow-x: auto;
+      }
+
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+
+      .comparison-table th,
+      .comparison-table td {
+        padding: 0.8rem 0.9rem;
+        border-bottom: 1px solid var(--color-border);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .comparison-table th {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        color: var(--color-text-primary);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .comparison-table td:last-child {
+        color: var(--color-text-primary);
+        font-weight: 500;
+      }
+
+      /* Verticais */
+      .verticals-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .vertical-card {
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        padding: 1.1rem;
+      }
+
+      .vertical-card h3 {
+        font-family: var(--font-heading);
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin: 0 0 0.45rem 0;
+      }
+
+      .vertical-card p {
+        margin: 0;
+        font-size: 0.86rem;
+        line-height: 1.55;
+        color: var(--color-text-secondary);
+      }
+
+      .vertical-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        margin-top: 0.65rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--color-accent-orange);
+        text-decoration: none;
+      }
+
+      .vertical-card-link:hover {
+        text-decoration: underline;
+      }
+
+      .cta-aux-note {
+        margin: 1rem 0 0;
+        font-size: 0.86rem;
+        color: var(--color-text-secondary);
+      }
+
+      .cta-aux-link {
+        background: none;
+        border: none;
+        padding: 0;
+        color: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      .cta-aux-link:hover {
+        color: var(--color-text-primary);
+      }
+
+      /* Modal Nativo (<dialog>) */
+      .aegis-modal {
+        border: 1px solid var(--color-border);
+        border-radius: 20px;
+        padding: 0;
+        max-width: 780px;
+        width: 92vw;
+        max-height: 88vh;
+        overflow-y: auto;
+        background: var(--color-bg);
+        color: var(--color-text-primary);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+        margin: auto;
+      }
+
+      .aegis-modal::backdrop {
+        background: rgba(5, 12, 26, 0.72);
+        backdrop-filter: blur(6px);
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.15rem 1.5rem;
+        border-bottom: 1px solid var(--color-border);
+        position: sticky;
+        top: 0;
+        background: var(--color-bg);
+        z-index: 2;
+      }
+
+      .modal-title {
+        font-family: var(--font-heading);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+      }
+
+      .modal-close-btn {
+        border: 1px solid var(--color-border);
+        background: var(--color-surface);
+        color: var(--color-text-primary);
+        border-radius: 8px;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .modal-close-btn:hover {
+        border-color: var(--color-accent-orange);
+      }
+
+      .modal-body {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .modal-row {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        padding: 1rem 1.1rem;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+      }
+
+      .modal-tag {
+        flex-shrink: 0;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.25rem 0.6rem;
+        border-radius: 6px;
+        background: rgba(246, 139, 35, 0.14);
+        color: var(--color-accent-orange);
+        border: 1px solid rgba(246, 139, 35, 0.3);
+      }
+
+      .modal-row h3 {
+        font-family: var(--font-heading);
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin: 0 0 0.3rem 0;
+      }
+
+      .modal-row p {
+        margin: 0;
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: var(--color-text-secondary);
+      }
+
+      /* Acessibilidade: foco visível */
+      .visit-project-btn:focus-visible,
+      .filter-pill:focus-visible,
+      .btn-toggle-all:focus-visible,
+      .aegis-accordion summary:focus-visible,
+      .modal-close-btn:focus-visible,
+      .back-button:focus-visible,
+      .vertical-card-link:focus-visible,
+      .cta-aux-link:focus-visible {
+        outline: 2px solid var(--color-accent-orange);
+        outline-offset: 4px;
+      }
+
+      /* Light Mode Overrides */
+      [data-theme="light"] .status-stable,
+      [data-theme="light"] .stage-operational {
+        color: #047857;
+        background: rgba(16, 185, 129, 0.12);
+        border-color: rgba(16, 185, 129, 0.32);
+      }
+
+      [data-theme="light"] .stage-roadmap {
+        color: #6d28d9;
+        background: rgba(109, 40, 217, 0.1);
+        border-color: rgba(109, 40, 217, 0.28);
+      }
+
+      [data-theme="light"] .hierarquia-tag,
+      [data-theme="light"] .callout-badge,
+      [data-theme="light"] .step-badge,
+      [data-theme="light"] .filter-pill.active,
+      [data-theme="light"] .modal-tag {
+        color: #c2410c;
+        background: rgba(234, 88, 12, 0.1);
+        border-color: rgba(234, 88, 12, 0.28);
+      }
+
+      [data-theme="light"] .intro-callout {
+        background: linear-gradient(135deg, rgba(246, 139, 35, 0.08) 0%, rgba(44, 94, 168, 0.08) 100%);
+      }
+
+      [data-theme="light"] .tag-item,
+      [data-theme="light"] .how-step-card,
+      [data-theme="light"] .pillar-box,
+      [data-theme="light"] .vertical-card,
+      [data-theme="light"] .filter-pill,
+      [data-theme="light"] .btn-toggle-all {
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      [data-theme="light"] .arch-node-box {
+        fill: rgba(255, 255, 255, 0.92);
+        stroke: rgba(10, 30, 63, 0.22);
+      }
+
+      [data-theme="light"] .arch-node-core {
+        fill: rgba(44, 94, 168, 0.12);
+        stroke: rgba(217, 119, 6, 0.75);
+      }
+
+      [data-theme="light"] .arch-connector {
+        stroke: rgba(44, 94, 168, 0.7);
+      }
+
+      /* Telas Reais do Sistema */
+      .product-screens-grid {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 1.25rem;
+        margin: 1rem 0 2.5rem 0;
+        align-items: stretch;
+      }
+
+      .screen-showcase-card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 18px;
+        padding: 1.1rem;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      .screen-showcase-media {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+        background: rgba(5, 12, 26, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+      }
+
+      .screen-showcase-media img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .screen-showcase-media.is-mobile-frame img {
+        max-width: 245px;
+        margin: 0.4rem auto;
+        border-radius: 14px;
+      }
+
+      .screen-showcase-caption {
+        font-size: 0.86rem;
+        line-height: 1.5;
+        color: var(--color-text-secondary);
+      }
+
+      .screen-showcase-caption strong {
+        color: var(--color-text-primary);
+        display: block;
+        font-family: var(--font-heading);
+        font-size: 0.96rem;
+        margin-bottom: 0.2rem;
+      }
+
+      [data-theme="light"] .screen-showcase-card {
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      /* Responsividade */
+      @media (max-width: 900px) {
+        .kpi-strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .how-steps-grid,
+        .product-screens-grid,
+        .aegis-modules-grid,
+        .pillars-grid,
+        .verticals-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .project-detail-card {
+          padding: 1.75rem 1.35rem;
+          border-radius: 18px;
+        }
+        .project-title {
+          font-size: 2.05rem;
+        }
+        .kpi-strip {
+          grid-template-columns: 1fr;
+        }
+        .visit-project-btn {
+          margin-left: 0;
+          width: 100%;
+          justify-content: center;
+        }
+        .modal-row {
+          flex-direction: column;
+          gap: 0.55rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K7FMHNDL"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- Mesh Background Decorator -->
+    <div class="mesh-bg"></div>
+    <div class="mesh-bg-accent"></div>
+
+    <div class="app-container">
+      <!-- Header Navigation -->
+      <header class="navbar">
+        <div class="nav-container">
+          <a href="../../" class="brand">
+            <img class="brand-logo brand-logo-dark" src="../../assets/brand/thp-logo-dark.png" alt="THP DeepTech &amp; Systems" />
+            <img class="brand-logo brand-logo-light" src="../../assets/brand/thp-logo-light.png" alt="THP DeepTech &amp; Systems" />
+          </a>
+          <nav class="nav-links">
+            <a href="../../#plataformas" class="nav-link">Plataformas</a>
+            <a href="../../#solucoes-enterprise" class="nav-link">Soluções Enterprise</a>
+            <a href="../../labs/" class="nav-link">P&amp;D &amp; PI</a>
+            <a href="../../sobre/" class="nav-link">Sobre</a>
+            <a href="../../contato/" class="nav-link">Contato</a>
+          </nav>
+          <button class="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="back-nav">
+        <a href="../../" class="back-button">
+          <span class="arrow">←</span> Voltar para o portfólio
+        </a>
+      </div>
+
+      <main id="main-content">
+        <article class="project-detail-card">
+          <header class="detail-header">
+            <div class="header-meta">
+              <span class="hierarquia-tag">SaaS B2B · Compliance &amp; Terceiro Setor</span>
+              <span class="status-badge status-stable">
+                Maturidade: <strong>RC1 v0.3 · Em Piloto Operacional em Diocese da Região Norte</strong>
+              </span>
+              <button type="button" class="visit-project-btn" data-open-tese-aegis>
+                Tese, Arquitetura &amp; Licenciamento
+              </button>
+            </div>
+
+            <div class="aegis-title-row">
+              <svg class="aegis-mark-lg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="40" height="40" rx="10" fill="#0B1930" />
+                <path d="M20 6L31 10.5V19.2C31 26.2 26.2 31.8 20 34C13.8 31.8 9 26.2 9 19.2V10.5L20 6Z" stroke="#38BDF8" stroke-width="1.8" fill="rgba(44, 94, 168, 0.28)" />
+                <path d="M14.5 24V17.5C14.5 14.5 16.9 12.5 20 12.5C23.1 12.5 25.5 14.5 25.5 17.5V24" stroke="#F8FAFC" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="20" cy="18.5" r="2.6" fill="#F68B23" />
+                <path d="M14.5 24H25.5" stroke="#A78BFA" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <h1 class="project-title">Aegis Ecclesia</h1>
+            </div>
+
+            <p class="project-subtitle">
+              Ecossistema modular de inteligência contábil, inventário patrimonial em campo (mesmo sem internet) e governança multi-unidade com <strong>proteção contra riscos à imunidade tributária e conformidade ECD, ECF e ITG 2002</strong> para <strong>instituições religiosas (dioceses, cúrias, paróquias, congregações, convenções, sínodos e ministérios), fundações, institutos culturais e terceiro setor</strong>.
+            </p>
+
+            <div class="eixos-tags">
+              <span class="tag-item">🏛️ Imunidade Tributária · ECD/ECF &amp; ITG 2002</span>
+              <span class="tag-item">📡 Operação 100% Sem Internet em Campo</span>
+              <span class="tag-item">🔐 Fotos Autenticadas &amp; Revisão Humana</span>
+              <span class="tag-item">🧩 Ecossistema Integrado (5 Módulos)</span>
+            </div>
+          </header>
+
+          <div class="markdown-content">
+            <p>
+              Instituições religiosas, fundações e entidades centenárias administram acervos heterogêneos que atravessam décadas: livros-razão históricos impressos em formulário contínuo fora dos sistemas atuais, imóveis em regularização, bens móveis distribuídos por unidades urbanas e comunidades remotas sem conectividade, além de acervo histórico e sacro que exige rastreabilidade rigorosa.
+            </p>
+
+            <div class="intro-callout">
+              <span class="callout-badge">✦ Do Arquivo Histórico à Comunidade Sem Sinal</span>
+              <p>
+                O <strong>Aegis Ecclesia</strong> protege a entidade contra riscos à imunidade tributária (ECD/ECF e ITG 2002), unificando o resgate documental contábil, o tombamento em campo com Inteligência Artificial embarcada no próprio aparelho e a governança centralizada de políticas e prestações de contas, preservando o julgamento humano em cada etapa auditável.
+              </p>
+            </div>
+
+            <div class="kpi-strip" aria-label="Invariantes operacionais do Aegis Ecclesia">
+              <div class="kpi-tile">
+                <span class="kpi-value">100% Sem Sinal</span>
+                <span class="kpi-label">Cadastro em campo, leitura de plaquetas e IA no celular mesmo sem internet</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-value">Divergência R$ 0,00</span>
+                <span class="kpi-label">Bloqueio automático de fechamento em qualquer diferença de centavos</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-value">Prova Antifraude</span>
+                <span class="kpi-label">Fotos autenticadas no ato da captura com data, local e validade para auditoria</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-value">5 Módulos</span>
+                <span class="kpi-label">2 já em piloto operacional na Região Norte + 3 em implantação em 6 meses</span>
+              </div>
+            </div>
+
+            <h2 id="como-funciona">Como funciona na prática (3 etapas contínuas)</h2>
+
+            <div class="how-steps-grid">
+              <article class="how-step-card">
+                <span class="step-badge">Etapa 1 · Memória.IA</span>
+                <h3>Resgate Histórico &amp; Conciliação</h3>
+                <p>
+                  Digitalize livros-razão e diários antigos. O sistema identifica colunas automaticamente, exibe cada lançamento ao lado da página original e impede diferenças de soma antes de enviar à contabilidade.
+                </p>
+              </article>
+
+              <article class="how-step-card">
+                <span class="step-badge">Etapa 2 · Patrimônio.IA</span>
+                <h3>Inventário em Campo Sem Internet</h3>
+                <p>
+                  Mesmo em comunidades sem sinal, a equipe lê ou gera etiquetas QR, fotografa o bem e recebe sugestão imediata de categoria no aparelho, sempre confirmada pelo responsável com registro antifraude.
+                </p>
+              </article>
+
+              <article class="how-step-card">
+                <span class="step-badge">Etapa 3 · Governança, Conecta &amp; 3D</span>
+                <h3>Controle Central &amp; Preservação</h3>
+                <p>
+                  Ao retornar para uma área com conexão, os cadastros sobem sem duplicidade seguindo as alçadas da sede, mantendo o patrimônio físico alinhado à contabilidade e protegendo o acervo sacro e histórico.
+                </p>
+              </article>
+            </div>
+
+            <h2 id="telas-reais">O Aegis Ecclesia em Operação (Telas Reais)</h2>
+            <p>
+              Interfaces reais em piloto operacional na Região Norte: conciliação documental lado a lado no escritório e coleta móvel assistida por IA em campo, mesmo sem conexão.
+            </p>
+
+            <div class="product-screens-grid">
+              <figure class="screen-showcase-card">
+                <div class="screen-showcase-media">
+                  <img
+                    src="./assets/memoria-ia-splitscreen.webp"
+                    alt="Tela real do módulo Memória.IA exibindo livro-razão histórico à esquerda e tabela de conciliação contábil com trava aritmética à direita"
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="screen-showcase-caption">
+                  <strong>Memória.IA - Conciliação Lado a Lado</strong>
+                  Livro contábil histórico com marcação automática à esquerda sincronizado em tempo real à grade auditável à direita.
+                </figcaption>
+              </figure>
+
+              <figure class="screen-showcase-card">
+                <div class="screen-showcase-media is-mobile-frame">
+                  <img
+                    src="./assets/patrimonio-ia-mobile.webp"
+                    alt="Tela real do aplicativo móvel Patrimônio.IA em modo offline exibindo foto do bem, sugestão de categoria com confirmação humana e formulário patrimonial"
+                    width="420"
+                    height="851"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="screen-showcase-caption">
+                  <strong>Patrimônio.IA - Coleta em Campo Sem Internet</strong>
+                  Aplicativo móvel com leitura de etiqueta QR, sugestão visual de categoria no aparelho e confirmação humana obrigatória.
+                </figcaption>
+              </figure>
+            </div>
+
+            <h2 id="arquitetura-fluxo">Fluxo Integrado: Da Comunidade e do Arquivo à Sede</h2>
+            <p>
+              Cada camada foi projetada para operar com segurança institucional, isolamento por entidade e flexibilidade para rodar em infraestrutura própria ou dedicada.
+            </p>
+
+            <div class="arch-diagram-card">
+              <svg
+                class="arch-diagram-svg"
+                viewBox="0 0 880 270"
+                role="img"
+                aria-labelledby="arch-svg-title arch-svg-desc"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <title id="arch-svg-title">Fluxo do Ecossistema Aegis Ecclesia</title>
+                <desc id="arch-svg-desc">
+                  Fluxo institucional conectando a estação documental Memória.IA e o aplicativo de campo Patrimônio.IA ao núcleo central Governança.IA, integrando Conecta.IA e Acervo Digital 3D.
+                </desc>
+                <defs>
+                  <marker id="aegis-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+                  </marker>
+                </defs>
+
+                <!-- Coluna Esquerda: Origens -->
+                <rect x="16" y="20" width="248" height="104" rx="14" class="arch-node-box" />
+                <text x="34" y="46" class="arch-node-tag">OPERACIONAL · PILOTO RC1</text>
+                <text x="34" y="68" class="arch-node-title">Memória.IA (Arquivo &amp; Contabilidade)</text>
+                <text x="34" y="88" class="arch-node-sub">• Leitura de livros antigos lado a lado</text>
+                <text x="34" y="106" class="arch-node-sub">• Bloqueio contra diferença de centavos</text>
+
+                <rect x="16" y="146" width="248" height="104" rx="14" class="arch-node-box" />
+                <text x="34" y="172" class="arch-node-tag">OPERACIONAL · PILOTO RC1</text>
+                <text x="34" y="194" class="arch-node-title">Patrimônio.IA (Campo Sem Internet)</text>
+                <text x="34" y="214" class="arch-node-sub">• Sugestão visual com revisão humana</text>
+                <text x="34" y="232" class="arch-node-sub">• Foto autenticada e guarda segura</text>
+
+                <!-- Conectores Esquerda -> Centro -->
+                <path d="M 264 72 L 326 118" class="arch-connector" marker-end="url(#aegis-arrow)" />
+                <path d="M 264 198 L 326 152" class="arch-connector" marker-end="url(#aegis-arrow)" />
+
+                <!-- Coluna Centro: Núcleo -->
+                <rect x="330" y="54" width="220" height="162" rx="16" class="arch-node-core" />
+                <text x="348" y="82" class="arch-node-tag">COMANDO &amp; AUDITORIA</text>
+                <text x="348" y="106" class="arch-node-title">Governança.IA (Sede)</text>
+                <text x="348" y="130" class="arch-node-sub">• Isolamento seguro por instituição</text>
+                <text x="348" y="148" class="arch-node-sub">• Regras, alçadas e cortes de valor</text>
+                <text x="348" y="166" class="arch-node-sub">• Sincronização sem duplicar itens</text>
+                <text x="348" y="184" class="arch-node-sub">• Validação automática de evidências</text>
+                <text x="348" y="202" class="arch-node-sub">• Backup institucional protegido</text>
+
+                <!-- Conectores Centro -> Direita -->
+                <path d="M 550 118 L 612 72" class="arch-connector" marker-end="url(#aegis-arrow)" />
+                <path d="M 550 152 L 612 198" class="arch-connector" marker-end="url(#aegis-arrow)" />
+
+                <!-- Coluna Direita: Expansão & Consolidação -->
+                <rect x="616" y="20" width="248" height="104" rx="14" class="arch-node-box" />
+                <text x="634" y="46" class="arch-node-tag">ROADMAP 6 MESES</text>
+                <text x="634" y="68" class="arch-node-title">Conecta.IA (Integração Contábil)</text>
+                <text x="634" y="88" class="arch-node-sub">• Alinhamento contínuo físico × contábil</text>
+                <text x="634" y="106" class="arch-node-sub">• Exportação pronta p/ ERPs e ITG 2002</text>
+
+                <rect x="616" y="146" width="248" height="104" rx="14" class="arch-node-box" />
+                <text x="634" y="172" class="arch-node-tag">ROADMAP 6 MESES</text>
+                <text x="634" y="194" class="arch-node-title">Acervo Digital 3D (Bens Históricos)</text>
+                <text x="634" y="214" class="arch-node-sub">• Fotos guiadas em múltiplos ângulos</text>
+                <text x="634" y="232" class="arch-node-sub">• Registro 3D p/ seguro e preservação</text>
+              </svg>
+            </div>
+
+            <h2 id="ecossistema-modulos">Ecossistema Modular (5 Módulos Integrados)</h2>
+            <p>
+              Transparência total de maturidade: dois módulos centrais já operam em <strong>piloto real em Diocese da Região Norte (RC1 v0.3)</strong>, sustentando a base operacional integrada para os três módulos de expansão dos próximos 6 meses.
+            </p>
+
+            <div class="module-filter-bar" role="group" aria-label="Filtrar módulos por estágio">
+              <button type="button" class="filter-pill active" data-filter-stage="all" aria-pressed="true">Todos os Módulos (5)</button>
+              <button type="button" class="filter-pill" data-filter-stage="operational" aria-pressed="false">Operacionais em Piloto (2)</button>
+              <button type="button" class="filter-pill" data-filter-stage="roadmap" aria-pressed="false">Roadmap 6 Meses (3)</button>
+            </div>
+
+            <div class="aegis-modules-grid" id="aegis-modules-grid">
+              <!-- Módulo 1: Memória.IA -->
+              <article class="aegis-module-card" data-stage="operational">
+                <div class="module-top-row">
+                  <div class="module-id-group">
+                    <span class="module-icon" aria-hidden="true">📚</span>
+                    <div>
+                      <h3 class="module-title">Memória.IA</h3>
+                      <span class="module-subtitle">Resgate de Livros Históricos &amp; Conciliação Contábil</span>
+                    </div>
+                  </div>
+                  <span class="module-stage-pill stage-operational">Operacional em Piloto · RC1</span>
+                </div>
+                <p class="module-desc">
+                  Transforma livros-razão e diários antigos escaneados em lançamentos conferidos e prontos para a contabilidade, eliminando meses de redigitação.
+                </p>
+                <ul class="module-bullets">
+                  <li><strong>Leitura Inteligente de Livros Antigos:</strong> Identifica automaticamente colunas, datas e contas patrimoniais ao longo de centenas de páginas, inclusive em formulários contínuos.</li>
+                  <li><strong>Conferência Lado a Lado com o Original:</strong> Ao clicar em um valor na tabela, o sistema destaca na hora a linha correspondente na página escaneada para conferência visual imediata.</li>
+                  <li><strong>Trava Contábil sem Erro de Centavos:</strong> Confere automaticamente Saldo Anterior + Crédito − Débito = Saldo Atual, aplicando <strong>bloqueio automático de fechamento em caso de divergência de centavos</strong>.</li>
+                  <li><strong>Entrega Pronta para o Contador:</strong> Estrutura alinhada às normas do terceiro setor (<strong>ITG 2002 / NBC TG 1000</strong>) com exportação limpa para o sistema contábil.</li>
+                </ul>
+              </article>
+
+              <!-- Módulo 2: Patrimônio.IA -->
+              <article class="aegis-module-card" data-stage="operational">
+                <div class="module-top-row">
+                  <div class="module-id-group">
+                    <span class="module-icon" aria-hidden="true">📱</span>
+                    <div>
+                      <h3 class="module-title">Patrimônio.IA</h3>
+                      <span class="module-subtitle">Inventário em Campo Sem Internet &amp; Tombamento Assistido</span>
+                    </div>
+                  </div>
+                  <span class="module-stage-pill stage-operational">Operacional em Piloto · RC1</span>
+                </div>
+                <p class="module-desc">
+                  Aplicativo móvel feito para equipes em campo em paróquias, filiais e comunidades distantes, funcionando integralmente sem sinal de celular ou Wi-Fi.
+                </p>
+                <ul class="module-bullets">
+                  <li><strong>Classificação Visual com Revisão Humana:</strong> Ao fotografar o bem, o aparelho sugere a categoria na hora sem precisar de internet, exigindo sempre a confirmação do operador antes de concluir.</li>
+                  <li><strong>Foto com Validade para Auditoria:</strong> Garante a autenticidade da foto no exato instante da captura, registrando localização e avisando se a imagem ficou escura ou desfocada.</li>
+                  <li><strong>Etiqueta Provisória, Imóveis e Cadernos de Campo:</strong> Permite etiquetar em campo e trocar depois pela plaqueta definitiva sem perder o histórico do bem, além de oferecer ficha própria para imóveis e digitação rápida de listas físicas.</li>
+                  <li><strong>Sincronização Segura e Sem Duplicidade:</strong> Guarda todo o trabalho no aparelho durante deslocamentos e envia automaticamente quando houver conexão, sem perder dados nem duplicar itens.</li>
+                </ul>
+              </article>
+
+              <!-- Módulo 3: Governança.IA -->
+              <article class="aegis-module-card" data-stage="roadmap">
+                <div class="module-top-row">
+                  <div class="module-id-group">
+                    <span class="module-icon" aria-hidden="true">⚖️</span>
+                    <div>
+                      <h3 class="module-title">Governança.IA</h3>
+                      <span class="module-subtitle">Controle Central para Ecônomos, Diretorias &amp; Conselhos</span>
+                    </div>
+                  </div>
+                  <span class="module-stage-pill stage-roadmap">Roadmap 6 Meses · Base Ativa</span>
+                </div>
+                <p class="module-desc">
+                  Painel executivo para a administração central padronizar regras e acompanhar dezenas ou centenas de unidades com rastreabilidade completa.
+                </p>
+                <ul class="module-bullets">
+                  <li><strong>Regras Padronizadas por Unidade:</strong> Define valores mínimos para tombamento individual, critérios para itens em lote (como bancos e cadeiras) e toda a hierarquia institucional (Cúria, Paróquias, Convenções, Sínodos, Ministérios ou Filiais).</li>
+                  <li><strong>Aprovação Formal de Transferências e Baixas:</strong> Toda mudança de unidade, doação ou baixa por sinistro exige aprovação da sede com foto comprobatória anexada.</li>
+                  <li><strong>Transparência para Conselhos Fiscais:</strong> Relatórios claros de evolução do inventário e histórico completo de quem cadastrou, revisou ou aprovou cada movimentação.</li>
+                </ul>
+              </article>
+
+              <!-- Módulo 4: Conecta.IA -->
+              <article class="aegis-module-card" data-stage="roadmap">
+                <div class="module-top-row">
+                  <div class="module-id-group">
+                    <span class="module-icon" aria-hidden="true">🔗</span>
+                    <div>
+                      <h3 class="module-title">Conecta.IA</h3>
+                      <span class="module-subtitle">Ponte Contínua entre Unidades, Sede &amp; Contabilidade</span>
+                    </div>
+                  </div>
+                  <span class="module-stage-pill stage-roadmap">Roadmap 6 Meses</span>
+                </div>
+                <p class="module-desc">
+                  Elimina o descompasso entre o que acontece na ponta e os números que chegam ao economato e ao escritório contábil.
+                </p>
+                <ul class="module-bullets">
+                  <li><strong>Patrimônio Físico × Contábil Sempre Batendo:</strong> Cruzamento permanente entre os bens cadastrados nas unidades e os saldos registrados na contabilidade.</li>
+                  <li><strong>Integração Direta com ERPs Contábeis:</strong> Envio padronizado de lotes auditados para o sistema contábil externo, encerrando a troca manual de planilhas soltas.</li>
+                  <li><strong>Solicitações Organizadas com as Unidades:</strong> Canal estruturado para pedidos de aquisição, transferência, reforma e regularização documental de imóveis.</li>
+                </ul>
+              </article>
+
+              <!-- Módulo 5: Acervo Digital 3D -->
+              <article class="aegis-module-card is-wide" data-stage="roadmap">
+                <div class="module-top-row">
+                  <div class="module-id-group">
+                    <span class="module-icon" aria-hidden="true">🏺</span>
+                    <div>
+                      <h3 class="module-title">Acervo Digital 3D</h3>
+                      <span class="module-subtitle">Preservação Cultural, Seguro &amp; Memória de Arte Sacra</span>
+                    </div>
+                  </div>
+                  <span class="module-stage-pill stage-roadmap">Roadmap 6 Meses</span>
+                </div>
+                <p class="module-desc">
+                  Roteiro fotográfico guiado no celular (8 a 24 ângulos) para registrar peças de arte sacra, monumentos, acervos históricos e bens tombados mesmo em locais sem internet, gerando modelos tridimensionais fiéis e prova documental de integridade para apólices de seguro, restauro e proteção contra extravio, com envio pesado reservado automaticamente para redes Wi-Fi.
+                </p>
+              </article>
+            </div>
+
+            <section class="aegis-accordion" id="aprofundamento-accordion" aria-labelledby="aprofundamento">
+              <div class="accordion-header-row">
+                <h2 id="aprofundamento">Engenharia de Confiança, Comparativo &amp; Aplicações</h2>
+                <button
+                  type="button"
+                  class="btn-toggle-all"
+                  id="btn-toggle-all-accordions"
+                  commandfor="aprofundamento-accordion"
+                  command="--toggle-all"
+                  aria-expanded="false"
+                >
+                  <span class="label-expand">Expandir tudo</span>
+                  <span class="label-collapse">Recolher tudo</span>
+                </button>
+              </div>
+
+              <details>
+                <summary>Engenharia de Confiança: Arquitetura, Criptografia &amp; Soberania de Dados (Para TI e Auditoria)</summary>
+                <div class="accordion-body">
+                  <div class="pillars-grid">
+                    <div class="pillar-box">
+                      <h3>IA na Borda (ONNX/WASM) &amp; Soberania HITL</h3>
+                      <p>
+                        Inferência visual local via <strong>CLIP ViT-B/32 INT8</strong> executando em <strong>ONNX Runtime Web (WASM SIMD)</strong> dentro de PWA Workbox + IndexedDB transacional, combinada a OCR com máquina de estados multi-página e <em>bounding boxes</em> sincronizadas, sempre subordinados a <strong>Gate Human-in-the-Loop (HITL)</strong> obrigatório.
+                      </p>
+                    </div>
+                    <div class="pillar-box">
+                      <h3>Cadeia Probatória SHA-256 &amp; Sync Idempotente</h3>
+                      <p>
+                        Hash criptográfico <code>SHA-256</code> calculado sobre o buffer bruto da imagem na borda antes da compressão <code>WebP</code>, revalidado no servidor junto à fila <code>outbox</code> idempotente e à separação imutável entre <code>asset_uuid</code> lógico e <code>tag_code</code> físico.
+                      </p>
+                    </div>
+                    <div class="pillar-box">
+                      <h3>Trava Contábil Determinística (HTTP 422) &amp; RAG</h3>
+                      <p>
+                        Dupla validação aritmética em tempo real no cliente e rejeição estrita <code>HTTP 422 Unprocessable Entity</code> na API para qualquer divergência de centavos, com base preparada para RAG sobre <strong>ITG 2002 / NBC TG 1000</strong> e conectores/webhooks contábeis.
+                      </p>
+                    </div>
+                    <div class="pillar-box">
+                      <h3>Arquitetura 12-Factor, Multi-Tenant &amp; Cloud-Agnostic</h3>
+                      <p>
+                        Isolamento estrito por <code>tenant_id</code> e <code>TenantPolicy</code> sobre árvore organizacional recursiva, operando sob padrão <strong>12-Factor App</strong> com provedores intercambiáveis de IA, banco vetorial e Object Storage (S3 / Cloudflare R2 / instância dedicada self-hosted) em conformidade com a LGPD.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details>
+                <summary>Por que Aegis Ecclesia em vez de planilhas ou ERPs corporativos tradicionais?</summary>
+                <div class="accordion-body">
+                  <div class="comparison-table-wrap">
+                    <table class="comparison-table">
+                      <thead>
+                        <tr>
+                          <th>Dimensão Operacional</th>
+                          <th>Planilhas &amp; ERPs Genéricos</th>
+                          <th>Aegis Ecclesia (THP)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Conectividade em campo</td>
+                          <td>Exigem internet estável; falham em zonas rurais e ribeirinhas</td>
+                          <td>PWA 100% Offline-First com IndexedDB e ONNX/WASM local</td>
+                        </tr>
+                        <tr>
+                          <td>Passivo de livros históricos</td>
+                          <td>Digitação manual demorada e sujeita a erros de centavos</td>
+                          <td>OCR com máquina de estados, Split-Screen e trava matemática R$ 0,00</td>
+                        </tr>
+                        <tr>
+                          <td>Conformidade Terceiro Setor</td>
+                          <td>Foco em varejo/indústria; pouca aderência à ITG 2002</td>
+                          <td>Desenhado para ITG 2002, NBC TG 1000 e prestações de contas</td>
+                        </tr>
+                        <tr>
+                          <td>Estrutura organizacional</td>
+                          <td>Centros de custo rígidos ou matriz/filial simplificados</td>
+                          <td>Árvore recursiva com isolamento multi-tenant e políticas dinâmicas</td>
+                        </tr>
+                        <tr>
+                          <td>Acervo sacro e cultural</td>
+                          <td>Tratado como item comum sem lastro fotográfico ou 3D</td>
+                          <td>Custódia SHA-256 na origem e roadmap de Gêmeos Digitais 3D</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+
+              <details>
+                <summary>Instituições Atendidas &amp; Cenários de Implantação</summary>
+                <div class="accordion-body">
+                  <div class="verticals-grid">
+                    <div class="vertical-card">
+                      <h3>Instituições Religiosas</h3>
+                      <p>
+                        Dioceses, arquidioceses, cúrias, paróquias, santuários, seminários, ordens, congregações, convenções, sínodos e ministérios que precisam unificar contabilidade histórica, inventário de campo e governança administrativa e patrimonial.
+                      </p>
+                    </div>
+                    <div class="vertical-card">
+                      <h3>Fundações &amp; Cultura</h3>
+                      <p>
+                        Fundações, institutos históricos, museus e casas de cultura que demandam rastreabilidade probatória de acervos, controle de movimentação e preservação tridimensional.
+                      </p>
+                    </div>
+                    <div class="vertical-card">
+                      <h3>Terceiro Setor &amp; Ensino</h3>
+                      <p>
+                        Organizações sociais, redes filantrópicas, escolas confessionais e obras assistenciais com capilaridade geográfica e alta exigência de transparência perante conselhos e doadores.
+                      </p>
+                    </div>
+                    <div class="vertical-card">
+                      <h3>Escritórios de Contabilidade do Terceiro Setor</h3>
+                      <p>
+                        BPO e assessorias contábeis especializadas que atendem instituições religiosas e entidades sem fins lucrativos: <strong>zero digitação manual</strong> de livros históricos ou inventários de campo, <strong>conformidade rigorosa com ECD, ECF e ITG 2002</strong> e <strong>integração nativa com ERPs contábeis</strong> em lote já conciliado e auditado.
+                      </p>
+                      <a
+                        href="../../contato/?produto=aegis-ecclesia&amp;perfil=escritorio-contabil&amp;origem=card-contabilidade"
+                        class="vertical-card-link"
+                      >
+                        Conhecer Programa de Parceria Contábil ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <section class="cta-card" aria-labelledby="aegis-cta-title">
+              <h3 id="aegis-cta-title">Leve o Aegis Ecclesia para a sua Instituição</h3>
+              <p>
+                Agende uma sessão técnica com a engenharia da THP para conhecer os fluxos operacionais do Memória.IA e do Patrimônio.IA e planejar a implantação sob medida para a sua estrutura.
+              </p>
+              <div class="cta-actions">
+                <a
+                  href="../../contato/?produto=aegis-ecclesia&amp;perfil=instituicao&amp;origem=pagina-projeto"
+                  class="btn btn-primary"
+                >
+                  Agendar Apresentação Institucional ↗
+                </a>
+                <a
+                  href="../../contato/?produto=aegis-ecclesia&amp;perfil=escritorio-contabil&amp;origem=pagina-projeto"
+                  class="btn btn-secondary"
+                >
+                  Sou Escritório Contábil · Conhecer Programa de Parceria
+                </a>
+              </div>
+              <p class="cta-aux-note">
+                <button type="button" class="cta-aux-link" data-open-tese-aegis>
+                  Ver Tese, Estágio &amp; Modelos de Licenciamento
+                </button>
+              </p>
+            </section>
+          </div>
+        </article>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-container">
+          <div class="footer-brand">
+            <img class="footer-logo brand-logo-dark" src="../../assets/brand/thp-logo-dark.png" alt="THP DeepTech &amp; Systems" />
+            <img class="footer-logo brand-logo-light" src="../../assets/brand/thp-logo-light.png" alt="THP DeepTech &amp; Systems" />
+            <p class="footer-company-name">THP DeepTech &amp; Systems · Ecossistema de Plataformas Proprietárias</p>
+            <p class="footer-company-info">THP Inteligência Empresarial e Soluções em Negócios LTDA · CNPJ 63.580.847/0001-02 · Boa Vista, RR</p>
+          </div>
+          <div class="footer-links">
+            <a href="../../#plataformas">Plataformas</a>
+            <a href="../../#solucoes-enterprise">Soluções Enterprise</a>
+            <a href="../../labs/">P&amp;D &amp; PI</a>
+            <a href="../../sobre/">Sobre</a>
+            <a href="../../blog/">Blog</a>
+            <a href="../../contato/">Contato</a>
+            <a href="../../governanca/">Governança</a>
+            <a href="../../privacidade/">Privacidade</a>
+            <a href="../../termos/">Termos</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 THP DeepTech &amp; Systems · THP Inteligência Empresarial e Soluções em Negócios LTDA.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal Executivo (<dialog>) -->
+    <dialog id="modal-tese-aegis" class="aegis-modal" aria-labelledby="modal-tese-aegis-title">
+      <div class="modal-header">
+        <span id="modal-tese-aegis-title" class="modal-title">Aegis Ecclesia - Tese, Estágio &amp; Licenciamento</span>
+        <button type="button" class="modal-close-btn" data-close-tese-aegis aria-label="Fechar modal">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-row">
+          <span class="modal-tag">Tese</span>
+          <div>
+            <h3>Soberania Documental, Contábil e Patrimonial</h3>
+            <p>
+              Instituições longevas e capilares operam entre dois mundos: acervos contábeis históricos em papel e unidades em campo sem conectividade estável. O Aegis Ecclesia resolve ambos em uma arquitetura única, auditável e com controle humano obrigatório.
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-row">
+          <span class="modal-tag">Estágio Atual</span>
+          <div>
+            <h3>TRL 7 · RC1 v0.3 em Piloto Operacional na Região Norte</h3>
+            <p>
+              Os módulos <strong>Memória.IA</strong> e <strong>Patrimônio.IA</strong> já operam em piloto real em Diocese da Região Norte, com base tecnológica integrada preparando os módulos <strong>Governança.IA</strong>, <strong>Conecta.IA</strong> e <strong>Acervo Digital 3D</strong> ao longo do roadmap de 6 meses.
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-row">
+          <span class="modal-tag">Licenciamento</span>
+          <div>
+            <h3>Modelos Comerciais Flexíveis por Porte e Soberania</h3>
+            <p>
+              <strong>1. Licenciamento Institucional (SaaS por Porte/Unidades):</strong> assinatura escalonada por quantidade de unidades organizacionais ativas.<br />
+              <strong>2. Setup de Saneamento &amp; Onboarding Guiado (SaaS):</strong> ativação estruturada da plataforma, parametrização inicial do plano de contas e capacitação da equipe interna para saneamento acelerado do passivo documental.<br />
+              <strong>3. Instância Dedicada:</strong> implantação isolada em servidor exclusivo com custódia própria de dados e arquivos.
+            </p>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem;">
+          <a
+            href="../../contato/?produto=aegis-ecclesia&amp;perfil=escritorio-contabil&amp;origem=modal-tese"
+            class="btn btn-secondary"
+          >
+            Parceria para Escritório Contábil
+          </a>
+          <a
+            href="../../contato/?produto=aegis-ecclesia&amp;perfil=instituicao&amp;origem=modal-tese"
+            class="btn btn-primary"
+          >
+            Falar com a Engenharia THP ↗
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" aria-label="Alternar tema claro e escuro">
+      <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Theme Toggle
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+          });
+        }
+
+        // Mobile Hamburger Menu
+        const hamburgerBtn = document.querySelector('.hamburger-btn');
+        const navLinks = document.querySelector('.nav-links');
+        if (hamburgerBtn && navLinks) {
+          hamburgerBtn.addEventListener('click', () => {
+            const isExpanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
+            hamburgerBtn.setAttribute('aria-expanded', String(!isExpanded));
+            hamburgerBtn.classList.toggle('active');
+            navLinks.classList.toggle('active');
+          });
+        }
+
+        // Filtro dos 5 Módulos por Estágio
+        const filterButtons = document.querySelectorAll('[data-filter-stage]');
+        const moduleCards = document.querySelectorAll('#aegis-modules-grid .aegis-module-card');
+
+        filterButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const stage = btn.getAttribute('data-filter-stage');
+            filterButtons.forEach((b) => {
+              const isSelected = b === btn;
+              b.classList.toggle('active', isSelected);
+              b.setAttribute('aria-pressed', String(isSelected));
+            });
+
+            moduleCards.forEach((card) => {
+              const cardStage = card.getAttribute('data-stage');
+              const show = stage === 'all' || cardStage === stage;
+              card.classList.toggle('is-hidden', !show);
+            });
+          });
+        });
+
+        // Accordion Expand/Collapse All (Invoker Commands + Fallback)
+        const accordion = document.getElementById('aprofundamento-accordion');
+        const toggleAllBtn = document.getElementById('btn-toggle-all-accordions');
+
+        function syncToggleAllState() {
+          if (!accordion || !toggleAllBtn) return;
+          const items = accordion.querySelectorAll(':scope > details');
+          const allOpen = Array.prototype.every.call(items, (d) => d.open);
+          toggleAllBtn.setAttribute('aria-expanded', String(allOpen));
+        }
+
+        if (accordion && toggleAllBtn) {
+          syncToggleAllState();
+
+          if ('commandForElement' in HTMLButtonElement.prototype) {
+            accordion.addEventListener('command', (event) => {
+              if (event.command !== '--toggle-all') return;
+              const expand = event.source.getAttribute('aria-expanded') !== 'true';
+              for (const details of accordion.querySelectorAll(':scope > details')) {
+                details.open = expand;
+              }
+            }, { capture: true });
+          } else {
+            toggleAllBtn.addEventListener('click', () => {
+              const expand = toggleAllBtn.getAttribute('aria-expanded') !== 'true';
+              for (const details of accordion.querySelectorAll(':scope > details')) {
+                details.open = expand;
+              }
+              syncToggleAllState();
+            });
+          }
+
+          accordion.addEventListener('toggle', (event) => {
+            if (event.target.matches('#aprofundamento-accordion > details')) {
+              syncToggleAllState();
+            }
+          }, { capture: true });
+        }
+
+        // Modal Nativo (<dialog>) Tese & Licenciamento
+        const teseModal = document.getElementById('modal-tese-aegis');
+        const openTeseBtns = document.querySelectorAll('[data-open-tese-aegis]');
+        const closeTeseBtn = document.querySelector('[data-close-tese-aegis]');
+
+        if (teseModal) {
+          openTeseBtns.forEach((btn) => {
+            btn.addEventListener('click', () => teseModal.showModal());
+          });
+
+          if (closeTeseBtn) {
+            closeTeseBtn.addEventListener('click', () => teseModal.close());
+          }
+
+          teseModal.addEventListener('click', (e) => {
+            if (e.target === teseModal) {
+              teseModal.close();
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
+

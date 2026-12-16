@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K7FMHNDL"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-K7FMHNDL');</script>
+    <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VECTIS — Infraestrutura Imobiliária e Construtiva | THP DeepTech &amp; Systems</title>
@@ -880,32 +880,6 @@
         margin-top: 0.5rem;
       }
 
-      /* Popup Modal da Demo Interativa */
-      dialog.vectis-demo-modal {
-        width: min(1240px, 95vw);
-        height: min(88vh, 860px);
-        max-width: none;
-        max-height: none;
-        margin: auto;
-        padding: 0;
-        border: 1px solid var(--color-border);
-        border-radius: 18px;
-        background: var(--color-bg);
-        color: var(--color-text-primary);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-        overflow: hidden;
-      }
-
-      dialog.vectis-demo-modal[open] {
-        display: flex;
-        flex-direction: column;
-      }
-
-      dialog.vectis-demo-modal::backdrop {
-        background: rgba(5, 10, 20, 0.78);
-        backdrop-filter: blur(6px);
-      }
-
       .demo-modal-header {
         display: flex;
         align-items: center;
@@ -933,22 +907,6 @@
         gap: 0.65rem;
       }
 
-      .demo-modal-ext {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: var(--color-text-secondary);
-        text-decoration: none;
-        padding: 0.35rem 0.7rem;
-        border-radius: 8px;
-        border: 1px solid var(--color-border);
-        transition: all 0.2s ease;
-      }
-
-      .demo-modal-ext:hover {
-        color: var(--color-text-primary);
-        border-color: var(--color-border-hover);
-      }
-
       .demo-modal-close {
         appearance: none;
         background: rgba(255, 255, 255, 0.06);
@@ -969,14 +927,6 @@
       .demo-modal-close:hover {
         background: rgba(239, 68, 68, 0.18);
         border-color: rgba(239, 68, 68, 0.4);
-      }
-
-      .demo-modal-frame {
-        flex: 1;
-        width: 100%;
-        height: 100%;
-        border: none;
-        background: #0b0e14;
       }
 
       /* Light Mode Overrides */
@@ -1073,17 +1023,11 @@
             <div class="header-meta">
               <span class="hierarquia-tag">PropTech &amp; ConTech</span>
               <span class="status-badge status-stable">
-                Maturidade: <strong>Alpha v1.0 · Programa de Pilotos &amp; Demo Interativa</strong>
+                Maturidade: <strong>Alpha v1.0 · Programa de Pilotos</strong>
               </span>
-              <button
-                type="button"
-                class="visit-project-btn"
-                data-open-vectis-demo
-                style="border: none; cursor: pointer;"
-                title="Simula o fluxo operacional do VECTIS Realty e a arquitetura integrada dos demais portais"
-              >
-                Acessar Demo Interativa (Realty + Arquitetura)
-              </button>
+              <a href="../../contato/?produto=vectis&amp;origem=pagina-vectis" class="visit-project-btn">
+                Solicitar Demonstração
+              </a>
             </div>
 
             <div class="vectis-title-row">
@@ -1196,15 +1140,15 @@
                   <div class="module-icon" aria-hidden="true">🔑</div>
                   <span class="module-persona">Corretor / Imobiliária</span>
                 </div>
-                <span class="module-status-badge status-active">Onda 1 · Em Teste · Demo Ativa</span>
+                <span class="module-status-badge status-active">Onda 1 · Em Teste</span>
                 <h3 class="module-title">VECTIS Realty</h3>
                 <p class="module-desc">
                   Carteira de captações, espelho de vendas em tempo real, vitrine white-label, <abbr title="Mesa de Correspondente Caixa Aqui para originação de crédito imobiliário">Mesa CCA</abbr>, Selos VECTIS e proteção de comissão.
                 </p>
                 <p class="module-connection-note" hidden></p>
-                <button type="button" class="module-card-cta cta-primary" data-open-vectis-demo data-demo-page="corretor.html">
-                  Testar Demo do Realty
-                </button>
+                <a href="../../contato/?produto=vectis&amp;origem=pagina-vectis" class="module-card-cta cta-primary">
+                  Solicitar Demonstração do Realty
+                </a>
               </article>
 
               <article class="module-card" id="mod-build">
@@ -1282,7 +1226,6 @@
                   <span class="founder-badge">Programa Fundador · VECTIS Realty</span>
                   <h3 class="founder-name">Âncoras do Módulo Realty</h3>
                   <a href="https://www.instagram.com/oniriaroraima/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--color-text-primary); margin-top: 0.35rem;">
-                    <img src="oniria-logo.png" alt="Oníria | Inteligência Imobiliária" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid var(--color-border);" onerror="this.style.display='none'">
                     <span style="font-size: 0.9rem; font-weight: 600;">Oníria | Inteligência Imobiliária</span>
                   </a>
                 </article>
@@ -1517,19 +1460,11 @@
             <section class="cta-card" aria-labelledby="vectis-cta-title">
               <h3 id="vectis-cta-title">Explore o VECTIS em Operação</h3>
               <p>
-                A demonstração navegável atual simula o fluxo operacional do módulo <strong>VECTIS Realty</strong> e a arquitetura integrada dos demais portais (em piloto/desenvolvimento).
+                Agende uma demonstração guiada do módulo <strong>VECTIS Realty</strong> e da arquitetura integrada dos demais portais (em piloto/desenvolvimento).
               </p>
               <div class="cta-actions">
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  data-open-vectis-demo
-                  style="border: none; cursor: pointer;"
-                >
-                  Acessar Demo Interativa (Realty + Arquitetura)
-                </button>
-                <a href="../../contato/" class="btn btn-secondary">
-                  Agendar Demonstração Comercial
+                <a href="../../contato/?produto=vectis&amp;origem=pagina-vectis" class="btn btn-primary">
+                  Agendar Demonstração
                 </a>
               </div>
               <p style="margin: 1rem 0 0; font-size: 0.85rem; color: var(--color-text-muted, #94a3b8);">
@@ -1644,34 +1579,6 @@
       </footer>
     </div>
 
-    <!-- Popup Modal da Demo Interativa -->
-    <dialog id="vectis-demo-modal" class="vectis-demo-modal" aria-labelledby="vectis-demo-modal-title">
-      <div class="demo-modal-header">
-        <div class="demo-modal-title" id="vectis-demo-modal-title">
-          <span>VECTIS — Demonstração Interativa</span>
-        </div>
-        <div class="demo-modal-actions">
-          <a
-            href="https://thpsystems.com.br/VECTIS/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="demo-modal-ext"
-          >
-            Abrir em nova aba ↗
-          </a>
-          <button type="button" class="demo-modal-close" id="close-vectis-demo" aria-label="Fechar demonstração">
-            &times;
-          </button>
-        </div>
-      </div>
-      <iframe
-        id="vectis-demo-iframe"
-        class="demo-modal-frame"
-        title="VECTIS — Demonstração Interativa"
-        loading="lazy"
-      ></iframe>
-    </dialog>
-
     <!-- Theme Toggle Button -->
     <button id="theme-toggle" aria-label="Alternar tema claro e escuro">
       <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1710,44 +1617,6 @@
             hamburgerBtn.setAttribute('aria-expanded', !isExpanded);
             hamburgerBtn.classList.toggle('active');
             navLinks.classList.toggle('active');
-          });
-        }
-
-        const demoModal = document.getElementById('vectis-demo-modal');
-        const demoIframe = document.getElementById('vectis-demo-iframe');
-        const closeDemoBtn = document.getElementById('close-vectis-demo');
-        const extDemoLink = document.querySelector('.demo-modal-ext');
-        const openDemoBtns = document.querySelectorAll('[data-open-vectis-demo]');
-        const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-        const DEMO_URL = isLocal ? 'http://localhost:8087/' : 'https://thpsystems.com.br/VECTIS/';
-
-        if (extDemoLink) {
-          extDemoLink.setAttribute('href', DEMO_URL);
-        }
-
-        if (demoModal && demoIframe) {
-          openDemoBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const page = btn.getAttribute('data-demo-page') || '';
-              const targetUrl = DEMO_URL + page;
-              if (demoIframe.getAttribute('src') !== targetUrl) {
-                demoIframe.setAttribute('src', targetUrl);
-              }
-              if (extDemoLink) {
-                extDemoLink.setAttribute('href', targetUrl);
-              }
-              demoModal.showModal();
-            });
-          });
-
-          if (closeDemoBtn) {
-            closeDemoBtn.addEventListener('click', () => demoModal.close());
-          }
-
-          demoModal.addEventListener('click', (e) => {
-            if (e.target === demoModal) {
-              demoModal.close();
-            }
           });
         }
 

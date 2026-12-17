@@ -1167,7 +1167,7 @@ document.addEventListener('DOMContentLoaded', () => {
           climateBannerDesc.textContent = 'Sem incorporação do calcário a 20 cm, as raízes ficaram rasas e não alcançam a umidade do subsolo. O estresse hídrico no pendoamento (VT) provocou queda de 45% na produtividade!';
         } else {
           simClimateBanner.classList.add('climate-safe');
-          climateBannerTitle.textContent = '☀️ Alerta Climático: Veranico de 15 dias — Lavoura Resistente!';
+          climateBannerTitle.textContent = '☀️ Alerta Climático: Veranico de 15 dias, Lavoura Resistente!';
           climateBannerDesc.textContent = 'Graças à calagem incorporada a 20 cm no Estágio 1, as raízes atingiram mais de 40 cm de profundidade e mantiveram a absorção de água durante a estiagem.';
         }
       }
@@ -1238,12 +1238,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (goalChecks.allMet) {
       simMissionVerdict.classList.add('verdict-pass');
       verdictStatusBadge.textContent = 'MISSÃO CONCLUÍDA';
-      verdictTitle.textContent = `${mission.title} — Aprovado com Sucesso!`;
+      verdictTitle.textContent = `${mission.title}: Aprovado com Sucesso!`;
       verdictCauseEffect.textContent = `Causa e Efeito: A decisão no Passo 1 (${limeDose.toFixed(1)} t/ha, ${methodShortLabel}) somada a ${p2o5} kg/ha de P₂O₅ no Passo 2 resultou em pH ${calcPh.toFixed(1)}, ${npkEff}% de eficiência de NPK e ${estYield} sacas/ha dentro do orçamento (${formatBRL(totalCost)}/ha).`;
     } else {
       simMissionVerdict.classList.add('verdict-fail');
       verdictStatusBadge.textContent = 'FALHA NA SAFRA';
-      verdictTitle.textContent = `${mission.title} — Necessita Novo Manejo`;
+      verdictTitle.textContent = `${mission.title}: Necessita Novo Manejo`;
       const failedReasons = goalChecks.checks.filter(c => !c.met).map(c => `${c.label} (obtido: ${c.actual})`).join('; ');
       const pNote = p2o5 < 90
         ? ` Note também a Lei do Mínimo: ${p2o5} kg/ha de P₂O₅ limitou a resposta produtiva em solo de fósforo muito baixo (3.5 mg/dm³).`
@@ -1619,7 +1619,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (laudoRiskLabel) laudoRiskLabel.textContent = 'Risco de perda: Baixo';
         } else {
           laudoScoreVal.style.color = 'var(--accent-coral)';
-          laudoScoreTag.textContent = 'Reprovado — Necessita Novo Manejo';
+          laudoScoreTag.textContent = 'Reprovado: Necessita Novo Manejo';
           laudoScoreTag.style.color = 'var(--accent-coral)';
           if (laudoRiskLabel) laudoRiskLabel.textContent = 'Risco de perda: Elevado';
         }
@@ -1638,7 +1638,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (laudoRiskLabel) laudoRiskLabel.textContent = 'Risco de perda: Baixo';
         } else {
           laudoScoreVal.style.color = 'var(--accent-coral)';
-          laudoScoreTag.textContent = 'Reprovado — Necessita Novo Manejo';
+          laudoScoreTag.textContent = 'Reprovado: Necessita Novo Manejo';
           laudoScoreTag.style.color = 'var(--accent-coral)';
           if (laudoRiskLabel) laudoRiskLabel.textContent = 'Risco de perda: Elevado';
         }

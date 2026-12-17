@@ -297,6 +297,54 @@
         color: #34d399;
       }
 
+      [data-theme="light"] .form-feedback.success {
+        background: rgba(16, 185, 129, 0.08);
+        border-color: rgba(4, 120, 87, 0.25);
+        color: #047857;
+      }
+
+      .feedback-fallback {
+        margin: 0.5rem 0 0;
+        color: var(--color-text-secondary);
+        line-height: 1.5;
+      }
+
+      .feedback-fallback strong {
+        color: var(--color-text-primary);
+        overflow-wrap: anywhere;
+      }
+
+      .feedback-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+
+      .feedback-actions button {
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.4rem 0.75rem;
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+        background: var(--color-surface);
+        color: var(--color-text-primary);
+        cursor: pointer;
+      }
+
+      .form-privacy-note {
+        margin-top: 0.75rem;
+        font-size: 0.78rem;
+        color: var(--color-text-secondary);
+        line-height: 1.5;
+      }
+
+      .form-privacy-note a {
+        color: inherit;
+        text-decoration: underline;
+      }
+
       /* Retention Banner: Ainda na Dúvida? */
       .contact-retention-card {
         margin-top: 2rem;
@@ -390,7 +438,9 @@
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "sales",
-        "email": "contato@thpsystems.com.br"
+        "email": "contato@thpsystems.com.br",
+        "telephone": "+55-95-99120-5218",
+        "availableLanguage": "Portuguese"
       }
     }
     </script>
@@ -547,27 +597,27 @@
 
             <div class="form-group">
               <label for="name">Nome Completo *</label>
-              <input type="text" id="name" required placeholder="Seu nome" />
+              <input type="text" id="name" name="name" autocomplete="name" required placeholder="Seu nome" />
             </div>
 
             <div class="form-group">
               <label for="email">E-mail Corporativo ou Pessoal *</label>
-              <input type="email" id="email" required placeholder="seu@email.com" />
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required placeholder="seu@email.com" />
             </div>
 
             <div class="form-group">
               <label for="company">Empresa / Organização</label>
-              <input type="text" id="company" placeholder="Nome da sua empresa ou instituição" />
+              <input type="text" id="company" name="company" autocomplete="organization" placeholder="Nome da sua empresa ou instituição" />
             </div>
 
             <div class="form-group">
               <label for="subject">Assunto / Interesse</label>
-              <input type="text" id="subject" placeholder="Ex: Demonstração VECTIS / Aegis Ecclesia / ArcoNorte Nexus, Licenciamento SaaS/DaaS, Implantação Enterprise..." />
+              <input type="text" id="subject" name="subject" autocomplete="off" placeholder="Ex: Demonstração VECTIS / Aegis Ecclesia / ArcoNorte Nexus, Licenciamento SaaS/DaaS, Implantação Enterprise..." />
             </div>
 
             <div class="form-group">
               <label for="message">Mensagem *</label>
-              <textarea id="message" rows="4" required placeholder="Descreva seu interesse em nossas plataformas proprietárias ou infraestrutura Enterprise..."></textarea>
+              <textarea id="message" name="message" rows="4" required placeholder="Descreva seu interesse em nossas plataformas proprietárias ou infraestrutura Enterprise..."></textarea>
             </div>
 
             <div class="form-actions-row">
@@ -586,7 +636,11 @@
               </button>
             </div>
 
-            <div id="formFeedback" class="form-feedback"></div>
+            <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+            <p class="form-privacy-note">
+              A mensagem é enviada pelo seu próprio WhatsApp ou e-mail, direto para a THP. Usamos seus dados só para responder ao contato, conforme a <a href="../privacidade/">Política de Privacidade</a>.
+            </p>
           </form>
         </div>
       </main>
@@ -669,6 +723,12 @@
         if (ref === 'diagnostico') {
           if (subjectInput) subjectInput.value = 'Acompanhamento do Diagnóstico de Maturidade Digital';
           if (messageInput) messageInput.placeholder = 'Gostaria de agendar uma sessão estratégica para analisar o roadmap do meu diagnóstico...';
+        } else if (perfil === 'parceiro-fundador') {
+          if (subjectInput) subjectInput.value = 'VECTIS - Programa Parceiro Fundador';
+          if (messageInput) messageInput.placeholder = 'Conte-nos sobre sua empresa, sua área de atuação (construtora, loja, escritório técnico, prestador...) e em qual módulo gostaria de ser parceiro fundador...';
+        } else if (produto === 'vectis') {
+          if (subjectInput) subjectInput.value = 'VECTIS - Solicitação de Apresentação';
+          if (messageInput) messageInput.placeholder = 'Conte-nos seu perfil (corretor, construtora, loja, engenheiro, prestador ou comprador) e o que gostaria de ver na apresentação...';
         } else if (produto === 'aegis-ecclesia') {
           if (perfil === 'escritorio-contabil') {
             if (subjectInput) subjectInput.value = 'Aegis Ecclesia - Parceria para Escritório Contábil';
@@ -705,6 +765,21 @@
           return { name, email, company, subject, message };
         }
 
+        // Evento de conversão para o GTM (sem dados pessoais)
+        function trackContact(channel) {
+          try {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'contact_submit',
+              contact_channel: channel,
+              contact_produto: produto || '',
+              contact_perfil: perfil || '',
+              contact_origem: origem || '',
+              contact_ref: ref || ''
+            });
+          } catch (e) { /* silencioso */ }
+        }
+
         btnWhatsapp.addEventListener('click', () => {
           const data = getFormData();
           if (!data) return;
@@ -721,12 +796,17 @@
 
           const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(mensagemBruta)}`;
 
+          trackContact('whatsapp');
           feedback.className = 'form-feedback success';
-          feedback.textContent = '✅ Redirecionando para o WhatsApp da THP...';
+          feedback.textContent = '✅ Abrindo o WhatsApp da THP com a sua mensagem...';
 
-          setTimeout(() => {
-            window.open(url, '_blank');
-          }, 400);
+          // Abre na hora (dentro do clique) para o Safari/iOS não bloquear a nova aba
+          const win = window.open(url, '_blank');
+          if (win) {
+            win.opener = null;
+          } else {
+            window.location.href = url;
+          }
         });
 
         btnEmail.addEventListener('click', () => {
@@ -749,13 +829,53 @@
 
           const mailtoUrl = `mailto:${EMAIL_DESTINO}?subject=${assuntoEmail}&body=${corpoEmail}`;
 
-          feedback.className = 'form-feedback success';
-          feedback.textContent = '✅ Abrindo seu cliente de e-mail...';
-
-          setTimeout(() => {
-            window.location.href = mailtoUrl;
-          }, 300);
+          trackContact('email');
+          showEmailFallback(
+            `[Contato THP] ${data.subject} - ${data.name}`,
+            decodeURIComponent(corpoEmail)
+          );
+          window.location.href = mailtoUrl;
         });
+
+        // Alternativa para quem não tem programa de e-mail configurado (ex.: Gmail no navegador)
+        function showEmailFallback(assunto, corpo) {
+          feedback.className = 'form-feedback success';
+          feedback.textContent = '';
+
+          const title = document.createElement('div');
+          title.textContent = '✅ Abrindo seu programa de e-mail...';
+
+          const hint = document.createElement('p');
+          hint.className = 'feedback-fallback';
+          hint.append('Se nada abrir, copie a mensagem e envie para ');
+          const addr = document.createElement('strong');
+          addr.textContent = EMAIL_DESTINO;
+          hint.append(addr, ' pelo seu e-mail.');
+
+          const actions = document.createElement('div');
+          actions.className = 'feedback-actions';
+          const makeCopy = (label, text) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = label;
+            b.addEventListener('click', async () => {
+              try {
+                await navigator.clipboard.writeText(text);
+                b.textContent = 'Copiado ✓';
+              } catch (e) {
+                b.textContent = 'Não foi possível copiar';
+              }
+              setTimeout(() => { b.textContent = label; }, 2000);
+            });
+            return b;
+          };
+          actions.append(
+            makeCopy('Copiar endereço', EMAIL_DESTINO),
+            makeCopy('Copiar mensagem', `Assunto: ${assunto}\n\n${corpo}`)
+          );
+
+          feedback.append(title, hint, actions);
+        }
       });
     </script>
   

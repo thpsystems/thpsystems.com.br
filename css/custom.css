@@ -2882,3 +2882,41 @@ body {
   color: inherit;
   text-decoration: underline;
 }
+
+/* Diagnóstico: aviso de dados na abertura e consentimento opcional */
+.diag-intro-data-note {
+  margin: 1rem 0 1.25rem;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.diag-intro-data-note a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.diag-consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.diag-consent input {
+  margin-top: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  accent-color: #f68b23;
+}
+
+@media print {
+  .diag-consent,
+  .diag-intro-data-note {
+    display: none !important;
+  }
+}

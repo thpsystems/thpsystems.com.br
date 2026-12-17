@@ -422,6 +422,178 @@
         transform: translateY(-1px);
         box-shadow: 0 4px 14px rgba(140, 124, 255, 0.3);
       }
+
+      .alpha-form-card {
+        margin-top: 1.5rem;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+        padding: 1.75rem;
+      }
+
+      .alpha-form-card h3 {
+        margin: 0 0 0.4rem 0;
+        font-family: var(--font-heading);
+        font-size: 1.2rem;
+        color: var(--color-text-primary);
+      }
+
+      .alpha-form-subtitle {
+        margin: 0 0 1.35rem 0;
+        font-size: 0.92rem;
+        color: var(--color-text-secondary);
+      }
+
+      .alpha-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 1.25rem;
+      }
+
+      @media (max-width: 680px) {
+        .alpha-form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .alpha-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .alpha-field label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--color-text-primary);
+      }
+
+      .alpha-field input,
+      .alpha-field select {
+        width: 100%;
+        padding: 0.72rem 0.9rem;
+        border-radius: 10px;
+        border: 1px solid var(--color-border);
+        background: rgba(10, 30, 63, 0.55);
+        color: var(--color-text-primary);
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      [data-theme="light"] .alpha-field input,
+      [data-theme="light"] .alpha-field select {
+        background: #ffffff;
+        color: var(--color-text-primary);
+      }
+
+      .alpha-field input::placeholder {
+        color: var(--color-text-secondary);
+        opacity: 0.65;
+      }
+
+      .alpha-field input:focus-visible,
+      .alpha-field select:focus-visible,
+      .alpha-submit-btn:focus-visible {
+        outline: 2px solid var(--color-accent-orange);
+        outline-offset: 2px;
+      }
+
+      .alpha-checks {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        margin-top: 1.15rem;
+      }
+
+      .alpha-checkbox {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        font-size: 0.88rem;
+        line-height: 1.45;
+        color: var(--color-text-secondary);
+        cursor: pointer;
+      }
+
+      .alpha-checkbox input {
+        margin-top: 0.22rem;
+        accent-color: #8c7cff;
+        flex-shrink: 0;
+      }
+
+      .alpha-checkbox a {
+        color: var(--color-text-primary);
+        text-decoration: underline;
+      }
+
+      .alpha-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1.35rem;
+      }
+
+      .alpha-submit-btn {
+        background: linear-gradient(135deg, #8c7cff 0%, #6d5dfc 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        padding: 0.82rem 1.5rem;
+        font-family: var(--font-heading);
+        font-size: 0.96rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .alpha-submit-btn:hover:not(:disabled) {
+        opacity: 0.92;
+        transform: translateY(-1px);
+      }
+
+      .alpha-submit-btn:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+
+      .alpha-status {
+        margin-top: 1rem;
+        font-size: 0.92rem;
+        line-height: 1.5;
+        border-radius: 10px;
+        padding: 0;
+      }
+
+      .alpha-status:not(:empty) {
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--color-border);
+        background: rgba(18, 58, 115, 0.3);
+        color: var(--color-text-primary);
+      }
+
+      .alpha-status.is-ok {
+        border-color: rgba(74, 222, 128, 0.45);
+        background: rgba(34, 197, 94, 0.12);
+      }
+
+      .alpha-status.is-info {
+        border-color: rgba(140, 124, 255, 0.45);
+      }
+
+      .alpha-status.is-warn {
+        border-color: rgba(246, 139, 35, 0.5);
+        background: rgba(246, 139, 35, 0.12);
+      }
+
+      .alpha-hp {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
     </style>
     
     <link rel="canonical" href="https://thpsystems.com.br/projetos/rythma/" />
@@ -645,10 +817,53 @@
             <p>Ao criar a conta, você recebe um código de recuperação. Ele é a única chave do seu cofre: guarde fora do celular. Sem ele, ninguém recupera os seus dados, nem nós.</p>
           </div>
         </div>
-        <p>
-          <!-- Trocar pelo link do Google Forms quando o formulário estiver pronto. -->
-          <a href="../../contato/" class="visit-project-btn">Quero participar ↗</a>
-        </p>
+        <div class="alpha-form-card">
+          <h3>Garanta seu lugar na lista do Alpha</h3>
+          <p class="alpha-form-subtitle">Preencha seus dados abaixo. Quando sua vaga for liberada, enviaremos o convite com o regulamento para o seu e-mail.</p>
+          <form id="rythma-alpha-form" novalidate>
+            <div class="alpha-hp" aria-hidden="true">
+              <label for="alpha-website">Site</label>
+              <input type="text" id="alpha-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="alpha-form-grid">
+              <div class="alpha-field">
+                <label for="alpha-nome">Nome completo *</label>
+                <input type="text" id="alpha-nome" name="nome" required minlength="2" maxlength="100" autocomplete="name" placeholder="Seu nome" />
+              </div>
+              <div class="alpha-field">
+                <label for="alpha-email">E-mail *</label>
+                <input type="email" id="alpha-email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="voce@email.com" />
+              </div>
+              <div class="alpha-field">
+                <label for="alpha-whatsapp">WhatsApp (opcional)</label>
+                <input type="tel" id="alpha-whatsapp" name="whatsapp" maxlength="25" autocomplete="tel" inputmode="tel" placeholder="(95) 99999-9999" />
+              </div>
+              <div class="alpha-field">
+                <label for="alpha-dispositivo">Celular principal *</label>
+                <select id="alpha-dispositivo" name="dispositivo" required>
+                  <option value="">Selecione...</option>
+                  <option value="Android">Android</option>
+                  <option value="iPhone (iOS)">iPhone (iOS)</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+            </div>
+            <div class="alpha-checks">
+              <label class="alpha-checkbox">
+                <input type="checkbox" id="alpha-maior18" required />
+                <span>Confirmo que tenho 18 anos ou mais. *</span>
+              </label>
+              <label class="alpha-checkbox">
+                <input type="checkbox" id="alpha-lgpd" required />
+                <span>Autorizo o uso do meu e-mail para receber o convite e informações do Alpha da Rythma, conforme a <a href="../../privacidade/">Política de Privacidade</a>. *</span>
+              </label>
+            </div>
+            <div class="alpha-actions">
+              <button type="submit" id="alpha-submit-btn" class="alpha-submit-btn">Entrar na lista do Alpha</button>
+            </div>
+            <div id="alpha-status" class="alpha-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
 
         <div class="disclaimer-box">
           <strong>Importante:</strong> A Rythma é uma ferramenta de bem-estar, autoconhecimento e organização da rotina feminina. Ela não realiza diagnósticos médicos, não substitui consultas ou acompanhamento pré-natal e não prescreve nem recomenda medicamentos, hormônios ou doses.
@@ -697,6 +912,96 @@
             navLinks.classList.toggle('active');
           });
         }
+      });
+    </script>
+
+    <!-- Rythma Alpha Waitlist Script -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Cole aqui a URL /exec gerada ao implantar apps-script/rythma-alpha/Code.gs como App da Web.
+        const RYTHMA_ALPHA_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwMNx1u-zAYnSJ5eXyrc1QdpJ3G8Tw6EljUBTvNOodePdMKiJVtEMvhqpCMnMbvbt0X/exec';
+
+        const form = document.getElementById('rythma-alpha-form');
+        const submitBtn = document.getElementById('alpha-submit-btn');
+        const statusEl = document.getElementById('alpha-status');
+        if (!form || !submitBtn || !statusEl) return;
+
+        const setStatus = (html, kind) => {
+          statusEl.innerHTML = html;
+          statusEl.className = `alpha-status ${kind || ''}`.trim();
+        };
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          const nome = document.getElementById('alpha-nome').value.trim();
+          const email = document.getElementById('alpha-email').value.trim();
+          const whatsapp = document.getElementById('alpha-whatsapp').value.trim();
+          const dispositivo = document.getElementById('alpha-dispositivo').value;
+          const maiorDe18 = document.getElementById('alpha-maior18').checked;
+          const aceitePrivacidade = document.getElementById('alpha-lgpd').checked;
+          const website = document.getElementById('alpha-website').value;
+
+          if (nome.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !dispositivo) {
+            setStatus('Preencha nome, e-mail válido e celular principal para continuar.', 'is-warn');
+            return;
+          }
+          if (!maiorDe18 || !aceitePrivacidade) {
+            setStatus('Confirme que você tem 18 anos ou mais e autorize o recebimento do convite.', 'is-warn');
+            return;
+          }
+
+          if (!RYTHMA_ALPHA_WEBHOOK_URL) {
+            setStatus(
+              'A lista automática está em implantação. Enquanto isso, solicite sua vaga pela <a href="../../contato/?assunto=Rythma+Alpha">página de contato</a>.',
+              'is-info'
+            );
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Enviando...';
+          setStatus('Registrando sua inscrição...', 'is-info');
+
+          try {
+            const res = await fetch(RYTHMA_ALPHA_WEBHOOK_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                nome,
+                email,
+                whatsapp,
+                dispositivo,
+                maiorDe18,
+                aceitePrivacidade,
+                website
+              })
+            });
+            const data = await res.json();
+            if (data.ok && data.jaInscrita) {
+              setStatus('Este e-mail já está na lista de espera do Alpha da Rythma. Avisaremos assim que o convite for liberado.', 'is-info');
+            } else if (data.ok) {
+              setStatus(
+                data.emailEnviado
+                  ? 'Inscrição confirmada! Enviamos uma cópia de confirmação para o seu e-mail.'
+                  : 'Inscrição registrada na lista de espera do Alpha da Rythma!',
+                'is-ok'
+              );
+              form.reset();
+            } else {
+              throw new Error(data.erro || 'falha');
+            }
+          } catch (err) {
+            console.warn('[Rythma Alpha] Falha no envio:', err);
+            setStatus(
+              'Não foi possível concluir sua inscrição agora. Tente novamente em instantes ou fale conosco pela <a href="../../contato/?assunto=Rythma+Alpha">página de contato</a>.',
+              'is-warn'
+            );
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Entrar na lista do Alpha';
+          }
+        });
       });
     </script>
   </body>

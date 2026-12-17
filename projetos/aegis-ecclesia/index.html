@@ -540,6 +540,33 @@
         border: 1px solid rgba(16, 185, 129, 0.35);
       }
 
+      .aegis-pricing { margin: 3rem 0 1rem; }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0 1rem;
+      }
+      .pricing-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1.5rem;
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+        background: var(--color-surface);
+      }
+      .pricing-card.is-featured { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25); }
+      .pricing-tier { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #38bdf8; }
+      [data-theme="light"] .pricing-tier { color: #0369a1; }
+      .pricing-price { margin: 0.25rem 0 0; font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; color: var(--color-text-primary); }
+      .pricing-price span { font-size: 0.9rem; font-weight: 500; color: var(--color-text-secondary); }
+      .pricing-price .pricing-from { display: block; font-size: 0.8rem; font-weight: 500; color: var(--color-text-secondary); }
+      .pricing-setup { margin: 0; font-size: 0.82rem; color: var(--color-text-secondary); }
+      .pricing-fit { margin: 0.5rem 0 0; font-size: 0.88rem; color: var(--color-text-primary); }
+      .pricing-card ul { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.86rem; color: var(--color-text-secondary); display: grid; gap: 0.25rem; }
+      .pricing-note { font-size: 0.85rem; color: var(--color-text-secondary); }
+
       .stage-delivered {
         background: rgba(56, 189, 248, 0.14);
         color: #38bdf8;
@@ -1574,6 +1601,53 @@
               </details>
             </section>
 
+            <section class="aegis-pricing" aria-labelledby="aegis-planos">
+              <h2 id="aegis-planos">Planos</h2>
+              <p>
+                Assinatura mensal por porte, com os módulos Memória.IA, Patrimônio.IA e Governança.IA em todos os planos. Os limites de unidades, bens e gestores emitem avisos ao chegar perto do teto, sem nunca bloquear o trabalho em campo.
+              </p>
+              <div class="pricing-grid">
+                <article class="pricing-card">
+                  <span class="pricing-tier">Local</span>
+                  <p class="pricing-price">R$ 990<span>/mês</span></p>
+                  <p class="pricing-setup">Implantação: R$ 1.500</p>
+                  <p class="pricing-fit">Paróquia ou igreja sede com congregações próximas.</p>
+                  <ul>
+                    <li>Até 10 unidades</li>
+                    <li>Até 3.000 bens</li>
+                    <li>Até 3 gestores</li>
+                    <li>Conecta.IA como adicional</li>
+                  </ul>
+                </article>
+                <article class="pricing-card is-featured">
+                  <span class="pricing-tier">Regional</span>
+                  <p class="pricing-price">R$ 2.500<span>/mês</span></p>
+                  <p class="pricing-setup">Implantação: R$ 15.000</p>
+                  <p class="pricing-fit">Dioceses, convenções e associações com várias unidades.</p>
+                  <ul>
+                    <li>Até 50 unidades</li>
+                    <li>Até 15.000 bens</li>
+                    <li>Até 15 gestores</li>
+                    <li>Conecta.IA incluso</li>
+                  </ul>
+                </article>
+                <article class="pricing-card">
+                  <span class="pricing-tier">Enterprise</span>
+                  <p class="pricing-price"><small class="pricing-from">a partir de</small>R$ 5.500<span>/mês</span></p>
+                  <p class="pricing-setup">Implantação: sob projeto</p>
+                  <p class="pricing-fit">Operações em larga escala.</p>
+                  <ul>
+                    <li>Mais de 50 unidades</li>
+                    <li>A partir de 40.000 bens</li>
+                    <li>Gestores ilimitados</li>
+                    <li>Conecta.IA e Portal do Auditor Externo inclusos</li>
+                  </ul>
+                </article>
+              </div>
+              <p class="pricing-note">
+                Nos planos Local e Regional, o Portal do Auditor Externo pode ser contratado à parte, por 90 dias ou de forma contínua. Escritórios contábeis que atendem várias instituições têm condições próprias no <a href="../../contato/?produto=aegis-ecclesia&amp;perfil=escritorio-contabil&amp;origem=planos">Programa de Parceria Contábil</a>.
+              </p>
+            </section>
             <section class="cta-card" aria-labelledby="aegis-cta-title">
               <h3 id="aegis-cta-title">Leve o Aegis Ecclesia para a sua Instituição</h3>
               <p>
@@ -1662,7 +1736,7 @@
           <div>
             <h3>Modelos Comerciais Flexíveis por Porte e Soberania</h3>
             <p>
-              <strong>1. Licenciamento Institucional (SaaS por Porte/Unidades):</strong> assinatura escalonada por quantidade de unidades organizacionais ativas.<br />
+              <strong>1. Licenciamento Institucional (SaaS por Porte/Unidades):</strong> planos Local (R$ 990/mês), Regional (R$ 2.500/mês) e Enterprise (a partir de R$ 5.500/mês), conforme unidades, bens e gestores.<br />
               <strong>2. Setup de Saneamento &amp; Onboarding Guiado (SaaS):</strong> ativação estruturada da plataforma, parametrização inicial do plano de contas e capacitação da equipe interna para saneamento acelerado do passivo documental.<br />
               <strong>3. Instância Dedicada:</strong> implantação isolada em servidor exclusivo com custódia própria de dados e arquivos.
             </p>

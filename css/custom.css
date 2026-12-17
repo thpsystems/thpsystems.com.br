@@ -2979,6 +2979,20 @@ body {
   display: block;
 }
 
+.partner-banner-harena {
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+[data-theme="light"] .partner-banner-harena {
+  border-color: rgba(167, 139, 250, 0.45);
+}
+
+.partner-badge-harena-img {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+
 .nvidia-inception-banner-badge {
   padding: 0.5rem;
   flex-shrink: 0;

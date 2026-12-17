@@ -22,7 +22,7 @@
     <meta property="og:title" content="Aegis Ecclesia - Inteligência Contábil, Patrimonial &amp; Governança Institucional | THP DeepTech &amp; Systems" />
     <meta
       property="og:description"
-      content="Ecossistema de 5 módulos unificando OCR contábil com trava matemática, inventário patrimonial 100% offline-first com IA na borda (ONNX), cadeia probatória SHA-256, governança multi-unidade e acervo 3D."
+      content="Ecossistema modular unificando OCR contábil com trava matemática, inventário patrimonial 100% offline-first com IA na borda (ONNX), cadeia probatória SHA-256, governança multi-unidade e exportação para ERPs contábeis."
     />
     <meta property="og:image" content="https://thpsystems.com.br/og-image.jpg" />
 
@@ -32,7 +32,7 @@
     <meta property="twitter:title" content="Aegis Ecclesia - Inteligência Contábil, Patrimonial &amp; Governança Institucional | THP DeepTech &amp; Systems" />
     <meta
       property="twitter:description"
-      content="Ecossistema de 5 módulos para instituições religiosas, fundações e terceiro setor: OCR contábil auditável, PWA 100% offline-first com IA na borda, SHA-256 e governança multi-tenant."
+      content="Ecossistema modular para instituições religiosas, fundações e terceiro setor: OCR contábil auditável, PWA 100% offline-first com IA na borda, SHA-256 e governança multi-tenant."
     />
     <meta property="twitter:image" content="https://thpsystems.com.br/og-image.jpg" />
 
@@ -60,7 +60,7 @@
         "name": "Aegis Ecclesia",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web, Mobile (PWA Offline-First)",
-        "softwareVersion": "0.3.0-rc1",
+        "softwareVersion": "0.6.0-rc1",
         "description": "Ecossistema modular de inteligência contábil, inventário patrimonial offline-first com IA na borda, governança multi-unidade e preservação de acervos para instituições religiosas, fundações e terceiro setor.",
         "creator": { "@id": "https://thpsystems.com.br/#corporation" },
         "publisher": { "@id": "https://thpsystems.com.br/#corporation" },
@@ -419,7 +419,7 @@
         fill: none;
       }
 
-      /* Filtro de Estágio dos 5 Módulos */
+      /* Filtro de Estágio dos Módulos */
       .module-filter-bar {
         display: flex;
         flex-wrap: wrap;
@@ -450,7 +450,7 @@
         color: var(--color-accent-orange);
       }
 
-      /* Grid dos 5 Módulos */
+      /* Grid dos Módulos */
       .aegis-modules-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -538,6 +538,12 @@
         background: rgba(16, 185, 129, 0.14);
         color: #34d399;
         border: 1px solid rgba(16, 185, 129, 0.35);
+      }
+
+      .stage-delivered {
+        background: rgba(56, 189, 248, 0.14);
+        color: #38bdf8;
+        border: 1px solid rgba(56, 189, 248, 0.35);
       }
 
       .stage-roadmap {
@@ -925,6 +931,12 @@
         border-color: rgba(16, 185, 129, 0.32);
       }
 
+      [data-theme="light"] .stage-delivered {
+        color: #0369a1;
+        background: rgba(14, 165, 233, 0.1);
+        border-color: rgba(3, 105, 161, 0.28);
+      }
+
       [data-theme="light"] .stage-roadmap {
         color: #6d28d9;
         background: rgba(109, 40, 217, 0.1);
@@ -1110,7 +1122,7 @@
             <div class="header-meta">
               <span class="hierarquia-tag">SaaS B2B · Compliance &amp; Terceiro Setor</span>
               <span class="status-badge status-stable">
-                Maturidade: <strong>RC1 v0.3 · Em Piloto Operacional em Diocese da Região Norte</strong>
+                Maturidade: <strong>v0.6 · Em Piloto Operacional em Diocese da Região Norte</strong>
               </span>
               <button type="button" class="visit-project-btn" data-open-tese-aegis>
                 Tese, Arquitetura &amp; Licenciamento
@@ -1136,7 +1148,7 @@
               <span class="tag-item">🏛️ Imunidade Tributária · ECD/ECF &amp; ITG 2002</span>
               <span class="tag-item">📡 Operação 100% Sem Internet em Campo</span>
               <span class="tag-item">🔐 Fotos Autenticadas &amp; Revisão Humana</span>
-              <span class="tag-item">🧩 Ecossistema Integrado (5 Módulos)</span>
+              <span class="tag-item">🧩 Ecossistema Integrado (4 Módulos)</span>
             </div>
           </header>
 
@@ -1166,8 +1178,8 @@
                 <span class="kpi-label">Fotos autenticadas no ato da captura com data, local e validade para auditoria</span>
               </div>
               <div class="kpi-tile">
-                <span class="kpi-value">5 Módulos</span>
-                <span class="kpi-label">2 já em piloto operacional na Região Norte + 3 em implantação em 6 meses</span>
+                <span class="kpi-value">4 Módulos</span>
+                <span class="kpi-label">2 em piloto operacional na Região Norte + 2 entregues e prontos para implantação</span>
               </div>
             </div>
 
@@ -1282,7 +1294,7 @@
 
                 <!-- Coluna Centro: Núcleo -->
                 <rect x="330" y="54" width="220" height="162" rx="16" class="arch-node-core" />
-                <text x="348" y="82" class="arch-node-tag">COMANDO &amp; AUDITORIA</text>
+                <text x="348" y="82" class="arch-node-tag">COMANDO &amp; AUDITORIA · RC1</text>
                 <text x="348" y="106" class="arch-node-title">Governança.IA (Sede)</text>
                 <text x="348" y="130" class="arch-node-sub">• Isolamento seguro por instituição</text>
                 <text x="348" y="148" class="arch-node-sub">• Regras, alçadas e cortes de valor</text>
@@ -1296,28 +1308,29 @@
 
                 <!-- Coluna Direita: Expansão & Consolidação -->
                 <rect x="616" y="20" width="248" height="104" rx="14" class="arch-node-box" />
-                <text x="634" y="46" class="arch-node-tag">ROADMAP 6 MESES</text>
+                <text x="634" y="46" class="arch-node-tag">ENTREGUE · RC1</text>
                 <text x="634" y="68" class="arch-node-title">Conecta.IA (Integração Contábil)</text>
                 <text x="634" y="88" class="arch-node-sub">• Alinhamento contínuo físico × contábil</text>
-                <text x="634" y="106" class="arch-node-sub">• Exportação pronta p/ ERPs e ITG 2002</text>
+                <text x="634" y="106" class="arch-node-sub">• Exportação para Domínio, Alterdata e Mastermaq</text>
 
                 <rect x="616" y="146" width="248" height="104" rx="14" class="arch-node-box" />
-                <text x="634" y="172" class="arch-node-tag">ROADMAP 6 MESES</text>
+                <text x="634" y="172" class="arch-node-tag">PRÓXIMA FASE</text>
                 <text x="634" y="194" class="arch-node-title">Acervo Digital 3D (Bens Históricos)</text>
                 <text x="634" y="214" class="arch-node-sub">• Fotos guiadas em múltiplos ângulos</text>
                 <text x="634" y="232" class="arch-node-sub">• Registro 3D p/ seguro e preservação</text>
               </svg>
             </div>
 
-            <h2 id="ecossistema-modulos">Ecossistema Modular (5 Módulos Integrados)</h2>
+            <h2 id="ecossistema-modulos">Ecossistema Modular (4 Módulos + Acervo 3D)</h2>
             <p>
-              Transparência total de maturidade: dois módulos centrais já operam em <strong>piloto real em Diocese da Região Norte (RC1 v0.3)</strong>, sustentando a base operacional integrada para os três módulos de expansão dos próximos 6 meses.
+              Transparência total de maturidade: <strong>Memória.IA e Patrimônio.IA operam em piloto real em Diocese da Região Norte</strong>. <strong>Governança.IA e Conecta.IA foram entregues</strong> como versão candidata (RC1) e estão prontos para implantação. O Acervo Digital 3D é a próxima fase.
             </p>
 
             <div class="module-filter-bar" role="group" aria-label="Filtrar módulos por estágio">
               <button type="button" class="filter-pill active" data-filter-stage="all" aria-pressed="true">Todos os Módulos (5)</button>
-              <button type="button" class="filter-pill" data-filter-stage="operational" aria-pressed="false">Operacionais em Piloto (2)</button>
-              <button type="button" class="filter-pill" data-filter-stage="roadmap" aria-pressed="false">Roadmap 6 Meses (3)</button>
+              <button type="button" class="filter-pill" data-filter-stage="operational" aria-pressed="false">Em Piloto (2)</button>
+              <button type="button" class="filter-pill" data-filter-stage="delivered" aria-pressed="false">Entregues · RC1 (2)</button>
+              <button type="button" class="filter-pill" data-filter-stage="roadmap" aria-pressed="false">Próxima Fase (1)</button>
             </div>
 
             <div class="aegis-modules-grid" id="aegis-modules-grid">
@@ -1368,7 +1381,7 @@
               </article>
 
               <!-- Módulo 3: Governança.IA -->
-              <article class="aegis-module-card" data-stage="roadmap">
+              <article class="aegis-module-card" data-stage="delivered">
                 <div class="module-top-row">
                   <div class="module-id-group">
                     <span class="module-icon" aria-hidden="true">⚖️</span>
@@ -1377,7 +1390,7 @@
                       <span class="module-subtitle">Controle Central para Ecônomos, Diretorias &amp; Conselhos</span>
                     </div>
                   </div>
-                  <span class="module-stage-pill stage-roadmap">Roadmap 6 Meses · Base Ativa</span>
+                  <span class="module-stage-pill stage-delivered">Entregue · RC1</span>
                 </div>
                 <p class="module-desc">
                   Painel executivo para a administração central padronizar regras e acompanhar dezenas ou centenas de unidades com rastreabilidade completa.
@@ -1386,28 +1399,29 @@
                   <li><strong>Regras Padronizadas por Unidade:</strong> Define valores mínimos para tombamento individual, critérios para itens em lote (como bancos e cadeiras) e toda a hierarquia institucional (Cúria, Paróquias, Convenções, Sínodos, Ministérios ou Filiais).</li>
                   <li><strong>Aprovação Formal de Transferências e Baixas:</strong> Toda mudança de unidade, doação ou baixa por sinistro exige aprovação da sede com foto comprobatória anexada.</li>
                   <li><strong>Transparência para Conselhos Fiscais:</strong> Relatórios claros de evolução do inventário e histórico completo de quem cadastrou, revisou ou aprovou cada movimentação.</li>
+                  <li><strong>Portal do Auditor Externo:</strong> Acesso somente leitura para auditores e conselhos, com a árvore de evidências de cada bem (foto autenticada, local e revisão humana).</li>
                 </ul>
               </article>
 
               <!-- Módulo 4: Conecta.IA -->
-              <article class="aegis-module-card" data-stage="roadmap">
+              <article class="aegis-module-card" data-stage="delivered">
                 <div class="module-top-row">
                   <div class="module-id-group">
                     <span class="module-icon" aria-hidden="true">🔗</span>
                     <div>
                       <h3 class="module-title">Conecta.IA</h3>
-                      <span class="module-subtitle">Ponte Contínua entre Unidades, Sede &amp; Contabilidade</span>
+                      <span class="module-subtitle">Ponte entre Instituição, Sede &amp; Escritório Contábil</span>
                     </div>
                   </div>
-                  <span class="module-stage-pill stage-roadmap">Roadmap 6 Meses</span>
+                  <span class="module-stage-pill stage-delivered">Entregue · RC1</span>
                 </div>
                 <p class="module-desc">
                   Elimina o descompasso entre o que acontece na ponta e os números que chegam ao economato e ao escritório contábil.
                 </p>
                 <ul class="module-bullets">
-                  <li><strong>Patrimônio Físico × Contábil Sempre Batendo:</strong> Cruzamento permanente entre os bens cadastrados nas unidades e os saldos registrados na contabilidade.</li>
-                  <li><strong>Integração Direta com ERPs Contábeis:</strong> Envio padronizado de lotes auditados para o sistema contábil externo, encerrando a troca manual de planilhas soltas.</li>
-                  <li><strong>Solicitações Organizadas com as Unidades:</strong> Canal estruturado para pedidos de aquisição, transferência, reforma e regularização documental de imóveis.</li>
+                  <li><strong>Mesa de Conciliação com Revisão Humana:</strong> Cruza os lançamentos da instituição com a contabilidade, um para um ou em grupo, e só fecha com a confirmação do analista.</li>
+                  <li><strong>Exportação Direta para ERPs Contábeis:</strong> Layouts prontos para Domínio, Alterdata e Mastermaq, além de planilha universal, em lotes imutáveis com manifesto de integridade.</li>
+                  <li><strong>Carteira Multi-CNPJ para Escritórios Parceiros:</strong> Escritórios contábeis acompanham todas as instituições atendidas em um só lugar, com exportação consolidada.</li>
                 </ul>
               </article>
 
@@ -1421,7 +1435,7 @@
                       <span class="module-subtitle">Preservação Cultural, Seguro &amp; Memória de Arte Sacra</span>
                     </div>
                   </div>
-                  <span class="module-stage-pill stage-roadmap">Roadmap 6 Meses</span>
+                  <span class="module-stage-pill stage-roadmap">Próxima Fase</span>
                 </div>
                 <p class="module-desc">
                   Roteiro fotográfico guiado no celular (8 a 24 ângulos) para registrar peças de arte sacra, monumentos, acervos históricos e bens tombados mesmo em locais sem internet, gerando modelos tridimensionais fiéis e prova documental de integridade para apólices de seguro, restauro e proteção contra extravio, com envio pesado reservado automaticamente para redes Wi-Fi.
@@ -1563,7 +1577,7 @@
             <section class="cta-card" aria-labelledby="aegis-cta-title">
               <h3 id="aegis-cta-title">Leve o Aegis Ecclesia para a sua Instituição</h3>
               <p>
-                Agende uma sessão técnica com a engenharia da THP para conhecer os fluxos operacionais do Memória.IA e do Patrimônio.IA e planejar a implantação sob medida para a sua estrutura.
+                Agende uma sessão técnica com a engenharia da THP para conhecer os fluxos operacionais do Memória.IA, do Patrimônio.IA, do Governança.IA e do Conecta.IA e planejar a implantação sob medida para a sua estrutura.
               </p>
               <div class="cta-actions">
                 <a
@@ -1636,9 +1650,9 @@
         <div class="modal-row">
           <span class="modal-tag">Estágio Atual</span>
           <div>
-            <h3>TRL 7 · RC1 v0.3 em Piloto Operacional na Região Norte</h3>
+            <h3>TRL 7 · v0.6 em Piloto Operacional na Região Norte</h3>
             <p>
-              Os módulos <strong>Memória.IA</strong> e <strong>Patrimônio.IA</strong> já operam em piloto real em Diocese da Região Norte, com base tecnológica integrada preparando os módulos <strong>Governança.IA</strong>, <strong>Conecta.IA</strong> e <strong>Acervo Digital 3D</strong> ao longo do roadmap de 6 meses.
+              Os módulos <strong>Memória.IA</strong> e <strong>Patrimônio.IA</strong> operam em piloto real em Diocese da Região Norte. <strong>Governança.IA</strong> e <strong>Conecta.IA</strong> foram entregues como versão candidata (RC1), e a plataforma já tem um painel central para habilitar novas instituições. O <strong>Acervo Digital 3D</strong> é a próxima fase.
             </p>
           </div>
         </div>
@@ -1715,7 +1729,7 @@
           });
         }
 
-        // Filtro dos 5 Módulos por Estágio
+        // Filtro dos Módulos por Estágio
         const filterButtons = document.querySelectorAll('[data-filter-stage]');
         const moduleCards = document.querySelectorAll('#aegis-modules-grid .aegis-module-card');
 

@@ -11,13 +11,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ArcoNorte Nexus | THP DeepTech & Systems</title>
-    <meta name="description" content="Plataforma Data-as-a-Service (DaaS) de inteligência preditiva para logística intermodal na Amazônia e no Arco Norte." />
+    <meta name="description" content="Plataforma de dados logísticos (DaaS) para o Arco Norte, multicorredor e multiproduto, construída sobre fontes públicas oficiais com proveniência e validação independente." />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://thpsystems.com.br/projetos/arconorte-nexus/" />
     <meta property="og:title" content="ArcoNorte Nexus | THP DeepTech &amp; Systems" />
-    <meta property="og:description" content="Plataforma Data-as-a-Service (DaaS) de inteligência preditiva para logística intermodal na Amazônia e no Arco Norte." />
+    <meta property="og:description" content="Plataforma de dados logísticos (DaaS) para o Arco Norte, multicorredor e multiproduto, construída sobre fontes públicas oficiais com proveniência e validação independente." />
     <meta property="og:image" content="https://thpsystems.com.br/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://thpsystems.com.br/projetos/arconorte-nexus/" />
     <meta property="twitter:title" content="ArcoNorte Nexus | THP DeepTech &amp; Systems" />
-    <meta property="twitter:description" content="Plataforma Data-as-a-Service (DaaS) de inteligência preditiva para logística intermodal na Amazônia e no Arco Norte." />
+    <meta property="twitter:description" content="Plataforma de dados logísticos (DaaS) para o Arco Norte, multicorredor e multiproduto, construída sobre fontes públicas oficiais com proveniência e validação independente." />
     <meta property="twitter:image" content="https://thpsystems.com.br/og-image.jpg" />
 
     <!-- Google Fonts -->
@@ -867,6 +867,64 @@
         opacity: 0.9;
         transform: translateY(-1px);
       }
+
+      /* v2: aviso, cobertura por corredor e fontes */
+      .nexus-v2-callout {
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        background: rgba(56, 189, 248, 0.07);
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 2rem;
+        line-height: 1.65;
+        color: var(--color-text-secondary);
+      }
+      .nexus-v2-callout strong { color: var(--color-text-primary); }
+      .corridor-list, .source-list { list-style: none; margin: 0; padding: 0; }
+      .corridor-list li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.4rem 0.75rem;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .corridor-list li:last-child { border-bottom: none; }
+      .corridor-name { font-size: 0.82rem; font-weight: 600; color: var(--color-text-primary); }
+      .modal-chips { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; }
+      .modal-chip {
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 0.12rem 0.45rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        white-space: nowrap;
+      }
+      .modal-chip.ok { color: #059669; background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); }
+      .modal-chip.partial { color: #b45309; background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.35); }
+      .modal-chip.none { color: var(--color-text-muted, #94a3b8); background: transparent; border-color: var(--color-border); border-style: dashed; }
+      [data-theme="dark"] .modal-chip.ok { color: #34d399; }
+      [data-theme="dark"] .modal-chip.partial { color: #fbbf24; }
+      .modal-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        margin-top: 1rem;
+        font-size: 0.75rem;
+        color: var(--color-text-secondary);
+      }
+      .coverage-note { margin: 0.85rem 0 0; font-size: 0.75rem; line-height: 1.5; color: var(--color-text-secondary); }
+      .source-list li {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--color-border);
+        font-size: 0.8rem;
+        color: var(--color-text-secondary);
+      }
+      .source-list li:last-child { border-bottom: none; }
+      .source-list strong { font-size: 0.78rem; color: var(--color-text-primary); }
     </style>
     <link rel="canonical" href="https://thpsystems.com.br/projetos/arconorte-nexus/" />
   </head>
@@ -906,93 +964,75 @@
             <header class="detail-header">
               <div class="header-meta">
                 <span class="hierarquia-tag">principal</span>
-                <span class="status-badge status-dev" style="background: rgba(167, 139, 250, 0.1); color: #c084fc; border: 1px solid rgba(167, 139, 250, 0.25);">P&D · Deeptech</span>
-                <span class="status-badge" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25);">✦ Propriedade Intelectual</span>
-                <a href="https://thpsystems.com.br/arconorte-nexus/" target="_blank" rel="noopener noreferrer" class="visit-project-btn">
-                  Acessar Projeto ↗
-                </a>
+                <span class="status-badge status-dev" style="background: rgba(167, 139, 250, 0.1); color: #c084fc; border: 1px solid rgba(167, 139, 250, 0.25);">P&amp;D · DeepTech</span>
+                <span class="status-badge" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25);">Em evolução · v2</span>
               </div>
               <h1 class="project-title" style="margin-bottom: 0.5rem;">ArcoNorte Nexus</h1>
               <p style="font-size: 1.15rem; color: var(--color-text-secondary); margin-bottom: 2rem; line-height: 1.6;">
-                Inteligência preditiva e análise de fluxos logísticos para o Arco Norte brasileiro, corredores transfronteiriços e mercados logisticamente análogos.
+                Plataforma de dados logísticos (DaaS) para o Arco Norte: os corredores e portos do norte do Brasil e o comércio com os países vizinhos por fronteiras e rios.
               </p>
               <div class="eixos-tags">
-                <span class="tag-item">🧠 Deep Learning (LSTM)</span>
-                <span class="tag-item">📊 Comércio Exterior</span>
-                <span class="tag-item">🌍 Logística 4.0 & Fronteiras</span>
+                <span class="tag-item">📦 Multiproduto (NCM/HS6)</span>
+                <span class="tag-item">🚢 Multimodal</span>
+                <span class="tag-item">🌍 Arco Norte &amp; Fronteiras</span>
               </div>
             </header>
 
             <main class="markdown-content">
-              <h2>O Desafio: Complexidade, Sazonalidade e Assimetria em Logística de Fronteira</h2>
+              <div class="nexus-v2-callout">
+                <strong>Em evolução para a v2.</strong>
+                A primeira versão, focada na previsão do escoamento de soja em Roraima, cumpriu seu papel como pesquisa aplicada (UFRR). A validação fora da amostra mostrou que os indicadores precisam de fontes de fluxo físico e de regras de transparência mais rígidas antes do uso operacional. A v2 está sendo construída como uma plataforma de dados logísticos multicorredor e multiproduto, com métricas de desempenho publicadas somente após validação independente.
+              </div>
+
+              <h2>O Desafio: Logística de Fronteira com Pouca Informação Confiável</h2>
               <p>
-                Regiões de fronteira setentrional e corredores do Arco Norte enfrentam desafios logísticos atípicos: sazonalidades climáticas severas, longas distâncias rodoviárias e hidroviárias, e dependência de processos alfandegários transfronteiriços. Métodos tradicionais e planilhas estáticas falham em prever picos de estresse operacional, gerando filas, custos com estadias não planejadas e sobrecarga em armazéns e portos secos.
+                Os corredores do Arco Norte combinam estrada, rio, porto e fronteira terrestre, com sazonalidade forte e longas distâncias. Os dados que descrevem esses fluxos existem, mas estão espalhados por dezenas de órgãos, com formatos, defasagens e níveis de detalhe diferentes. Quem decide sobre transporte, armazenagem ou compras na região raramente tem uma visão única e verificável do que está passando por cada corredor.
               </p>
 
-              <h2>A Solução: Inteligência Preditiva Orientada por Dados Públicos e Deep Learning</h2>
+              <h2>A Proposta da v2: Dados Logísticos com Proveniência</h2>
               <p>
-                O ArcoNorte Nexus estrutura um pipeline automatizado que integra dados abertos de comércio exterior, fluxos aduaneiros e registros operacionais. A partir de arquiteturas neurais recorrentes (LSTM), a plataforma antecipa a volatilidade dos volumes transportados e traduz quilos e toneladas em métricas operacionais práticas.
+                O ArcoNorte Nexus reúne, em um modelo de dados comum, as fontes públicas oficiais de cada modal: comércio exterior, portos e navegação, estradas, ferrovias, aviação e nível dos rios. Cada fluxo é organizado por produto (NCM, compatível com o Sistema Harmonizado internacional), origem, destino, ponto de passagem e modal. Sobre essa base, a plataforma calcula indicadores como o Índice de Pressão de Escoamento (IPE) e entrega os resultados por API, painéis e boletins.
               </p>
 
-              <h2>Origem Científica e Propriedade Intelectual</h2>
-              <p>
-                Desenvolvido a partir de pesquisa aplicada no programa de Especialização em Computação Aplicada à Indústria 4.0 (ênfase em IA) da Universidade Federal de Roraima (UFRR), com validação empírica comprovada via testes estatísticos (Diebold-Mariano) e ativos próprios de Propriedade Intelectual (PI).
-              </p>
-
-              <h2 id="diferenciais-estratégicos">Diferenciais Estratégicos</h2>
+              <h2 id="diferenciais-estratégicos">Princípios da Plataforma</h2>
               <div class="diferenciais-grid">
                 <div class="diferencial-card">
-                  <div class="diferencial-icon">📈</div>
+                  <div class="diferencial-icon">🔬</div>
                   <div class="diferencial-content">
-                    <h3>Previsão de Fluxo Agrícola</h3>
-                    <p>Modelos de inteligência artificial treinados estado por estado para prever o escoamento mensal, adaptando-se a dados sazonais e quebras de safra reais.</p>
+                    <h3>Validação Antes da Publicação</h3>
+                    <p>Toda métrica divulgada vem de validação fora da amostra, reproduzível e versionada. Nada de número de treino em material comercial.</p>
                   </div>
                 </div>
 
                 <div class="diferencial-card">
-                  <div class="diferencial-icon">🚨</div>
+                  <div class="diferencial-icon">🚦</div>
                   <div class="diferencial-content">
-                    <h3>Mapeamento de Gargalos (IPE)</h3>
-                    <p>O Índice de Pressão de Escoamento (IPE) correlaciona o fluxo projetado com a capacidade física estática do Porto de destino, gerando diagnósticos automatizados de estresse.</p>
+                    <h3>Portão de Previsão</h3>
+                    <p>Uma previsão só é exibida se vencer regras simples, como a média sazonal, no mesmo horizonte. Se não vencer, a plataforma mostra o histórico e o perfil sazonal, com transparência.</p>
+                  </div>
+                </div>
+
+                <div class="diferencial-card">
+                  <div class="diferencial-icon">🧾</div>
+                  <div class="diferencial-content">
+                    <h3>Todo Dado com Fonte</h3>
+                    <p>Cada conector registra de onde veio o dado, quando foi coletado e em que versão. Parâmetros sem fonte aparecem como estimativa do usuário.</p>
                   </div>
                 </div>
 
                 <div class="diferencial-card">
                   <div class="diferencial-icon">🛡️</div>
                   <div class="diferencial-content">
-                    <h3>Auditoria Contínua</h3>
-                    <p>Validação sistemática da margem de acerto comparando dados reais consolidados com previsões passadas, garantindo relatórios de compliance confiáveis.</p>
-                  </div>
-                </div>
-
-                <div class="diferencial-card">
-                  <div class="diferencial-icon">⚙️</div>
-                  <div class="diferencial-content">
-                    <h3>Filtro de Anomalias</h3>
-                    <p>Mecanismos inteligentes que barram distorções estatísticas decorrentes de quebras de safra atípicas ou falhas de declaração de dados governamentais.</p>
+                    <h3>Erro Visível</h3>
+                    <p>Cada previsão gravada é comparada automaticamente com o realizado quando o dado oficial sai, e o erro fica disponível para quem usa a plataforma.</p>
                   </div>
                 </div>
               </div>
 
-              <h2 id="pilares-tecnológicos">Pilares Tecnológicos</h2>
-              <div class="pilares-tech">
-                <div class="pilar-item">
-                  <span class="pilar-tech-badge">Motor Operacional</span>
-                  <span>Motores lógicos que processam volumes massivos de dados históricos sob demanda, calculando a pressão logística instantaneamente.</span>
-                </div>
-                <div class="pilar-item">
-                  <span class="pilar-tech-badge">Inteligência Preditiva</span>
-                  <span>Modelos analíticos de aprendizado contínuo focados na dinâmica temporal de exportações agrícolas para estimar tendências de mercado.</span>
-                </div>
-                <div class="pilar-item">
-                  <span class="pilar-tech-badge">Infraestrutura</span>
-                  <span>Arquitetura de armazenamento isolado e de alta velocidade, garantindo estabilidade no processamento e integridade histórica.</span>
-                </div>
-                <div class="pilar-item">
-                  <span class="pilar-tech-badge">Blindagem</span>
-                  <span>Gateway de segurança e isolamento para proteção de chaves e comunicações com portais corporativos e governamentais.</span>
-                </div>
-              </div>
+              <h2>Origem Científica</h2>
+              <p>
+                O projeto nasceu de pesquisa aplicada na Especialização em Computação Aplicada à Indústria 4.0 (ênfase em IA) da Universidade Federal de Roraima (UFRR), com artigo científico publicado sobre a previsão de exportações nos estados de fronteira agrícola. A revisão dessa primeira versão definiu as regras de método que orientam a v2.
+              </p>
 
               <h2 id="cronograma-de-evolucao">Roadmap do Produto</h2>
               <div class="timeline">
@@ -1005,58 +1045,14 @@
                   <div class="timeline-content">
                     <div class="timeline-header">
                       <div class="timeline-header-info">
-                        <span class="phase-number">Fase 1</span>
-                        <h3 class="phase-title">MVP Frontend (Concluído)</h3>
+                        <span class="phase-number">v1</span>
+                        <h3 class="phase-title">Pesquisa Aplicada (Concluída)</h3>
                       </div>
                       <span class="chevron"></span>
                     </div>
                     <div class="timeline-desc-wrapper">
                       <div class="timeline-desc">
-                        <p class="phase-desc">Desenvolvimento da interface visual básica, simuladores conceituais com dados representativos e consolidação da identidade visual do produto.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="timeline-item completed">
-                  <div class="timeline-marker">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </div>
-                  <div class="timeline-content">
-                    <div class="timeline-header">
-                      <div class="timeline-header-info">
-                        <span class="phase-number">Fase 2</span>
-                        <h3 class="phase-title">O Motor Nexus (Concluído)</h3>
-                      </div>
-                      <span class="chevron"></span>
-                    </div>
-                    <div class="timeline-desc-wrapper">
-                      <div class="timeline-desc">
-                        <p class="phase-desc">Ativação do motor analítico real alimentado por fontes oficiais de comércio exterior e cálculo consolidado do Índice de Pressão de Escoamento.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="timeline-item completed">
-                  <div class="timeline-marker">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </div>
-                  <div class="timeline-content">
-                    <div class="timeline-header">
-                      <div class="timeline-header-info">
-                        <span class="phase-number">Fase 3</span>
-                        <h3 class="phase-title">Inteligência DaaS (Concluído)</h3>
-                      </div>
-                      <span class="chevron"></span>
-                    </div>
-                    <div class="timeline-desc-wrapper">
-                      <div class="timeline-desc">
-                        <p class="phase-desc">Validação de margem de erro inferior a 2% nas previsões, disponibilização de painéis de auditoria de dados e relatórios analíticos formatados.</p>
+                        <p class="phase-desc">Prova de conceito com a soja exportada por Roraima, painel web, boletim executivo e trilha de auditoria. Encerrada como pesquisa, com as lições incorporadas à v2.</p>
                       </div>
                     </div>
                   </div>
@@ -1069,158 +1065,134 @@
                   <div class="timeline-content">
                     <div class="timeline-header">
                       <div class="timeline-header-info">
-                        <span class="phase-number">Fase 4</span>
-                        <h3 class="phase-title">Hardening & Segurança (Concluído / Estável v1.3.1)</h3>
+                        <span class="phase-number">Fase 1</span>
+                        <h3 class="phase-title">Inventário de Fontes e Validação por Corredor (Em andamento)</h3>
                       </div>
                       <span class="chevron"></span>
                     </div>
                     <div class="timeline-desc-wrapper">
                       <div class="timeline-desc">
-                        <p class="phase-desc">Blindagem de infraestrutura contra falhas, transição para armazenamento corporativo de alto desempenho, restrição de acesso e controle de tráfego.</p>
+                        <p class="phase-desc">Mapeamento das fontes públicas de cada modal e corredor, com defasagem, cobertura e licença, e testes cruzados entre fontes com análises pré-registradas.</p>
                       </div>
                     </div>
                   </div>
                 </div>
 
+                <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <div class="timeline-header-info">
+                        <span class="phase-number">Fase 2</span>
+                        <h3 class="phase-title">Conectores e Modelo de Dados Comum</h3>
+                      </div>
+                      <span class="chevron"></span>
+                    </div>
+                    <div class="timeline-desc-wrapper">
+                      <div class="timeline-desc">
+                        <p class="phase-desc">Um conector por fonte oficial, com proveniência, atualização agendada e teste de contrato, alimentando a base de fluxos, infraestrutura e condições.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <div class="timeline-header-info">
+                        <span class="phase-number">Fase 3</span>
+                        <h3 class="phase-title">Indicadores, API e Boletins</h3>
+                      </div>
+                      <span class="chevron"></span>
+                    </div>
+                    <div class="timeline-desc-wrapper">
+                      <div class="timeline-desc">
+                        <p class="phase-desc">Indicadores calculados só com dados de fonte conhecida, entregues por API, painéis e boletins. O primeiro consumidor é o VECTIS Supply, com materiais de construção no escopo.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </main>
           </div>
 
-          <!-- Right Column: Interactive Widgets & Simulator -->
+          <!-- Right Column: Coverage Panel -->
           <div class="col-right">
             <div class="dashboard-panel">
-              <h2 class="panel-section-title">Painel Operacional Nexus</h2>
+              <h2 class="panel-section-title">Cobertura em Mapeamento</h2>
 
-              <!-- Widget 1: LSTM Visual Graph Simulation -->
               <div class="widget-card">
                 <div class="widget-card-header">
                   <div class="widget-title">
                     <span class="live-indicator"></span>
-                    <span>Curva Preditiva de Exportação</span>
+                    <span>Fontes por Corredor</span>
                   </div>
-                  <div class="widget-subtitle">Soja (Tons) - Janela 12 meses</div>
+                  <div class="widget-subtitle">Situação em dez/2026</div>
                 </div>
 
-                <div class="graph-container">
-                  <svg class="graph-svg" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Background Grid -->
-                    <line x1="10" y1="20" x2="230" y2="20" stroke="rgba(255, 255, 255, 0.05)" stroke-width="0.75" stroke-dasharray="3"/>
-                    <line x1="10" y1="50" x2="230" y2="50" stroke="rgba(255, 255, 255, 0.05)" stroke-width="0.75" stroke-dasharray="3"/>
-                    <line x1="10" y1="80" x2="230" y2="80" stroke="rgba(255, 255, 255, 0.05)" stroke-width="0.75" stroke-dasharray="3"/>
-                    
-                    <!-- Vertical line division: real vs prediction -->
-                    <line x1="130" y1="10" x2="130" y2="105" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1" stroke-dasharray="4 2"/>
-                    <text x="135" y="16" class="graph-axis-text" font-weight="600" fill="var(--accent-cyan)">Início da Projeção</text>
+                <ul class="corridor-list">
+                  <li>
+                    <span class="corridor-name">RR: BR-174 → Manaus</span>
+                    <span class="modal-chips"><span class="modal-chip ok">Rio/porto</span><span class="modal-chip partial">Estrada</span><span class="modal-chip ok">Avião</span></span>
+                  </li>
+                  <li>
+                    <span class="corridor-name">Manaus (Polo Industrial)</span>
+                    <span class="modal-chips"><span class="modal-chip ok">Rio/porto</span><span class="modal-chip partial">Estrada</span><span class="modal-chip ok">Avião</span></span>
+                  </li>
+                  <li>
+                    <span class="corridor-name">Eixo Madeira</span>
+                    <span class="modal-chips"><span class="modal-chip ok">Rio/porto</span><span class="modal-chip ok">Estrada</span></span>
+                  </li>
+                  <li>
+                    <span class="corridor-name">BR-163 / Tapajós</span>
+                    <span class="modal-chips"><span class="modal-chip ok">Rio/porto</span><span class="modal-chip ok">Estrada</span></span>
+                  </li>
+                  <li>
+                    <span class="corridor-name">Itaqui / São Luís</span>
+                    <span class="modal-chips"><span class="modal-chip ok">Porto</span><span class="modal-chip ok">Estrada</span><span class="modal-chip ok">Trem</span></span>
+                  </li>
+                  <li>
+                    <span class="corridor-name">Barcarena / Vila do Conde</span>
+                    <span class="modal-chips"><span class="modal-chip partial">Porto</span><span class="modal-chip partial">Estrada</span><span class="modal-chip partial">Avião</span></span>
+                  </li>
+                  <li>
+                    <span class="corridor-name">Santana (AP)</span>
+                    <span class="modal-chips"><span class="modal-chip partial">Porto</span><span class="modal-chip none">Estrada</span></span>
+                  </li>
+                  <li>
+                    <span class="corridor-name">Bonfim–Lethem (Guiana)</span>
+                    <span class="modal-chips"><span class="modal-chip none">Estrada</span></span>
+                  </li>
+                  <li>
+                    <span class="corridor-name">Pacaraima (Venezuela)</span>
+                    <span class="modal-chips"><span class="modal-chip none">Estrada</span></span>
+                  </li>
+                </ul>
 
-                    <!-- Real Data Curve (Blue) -->
-                    <path class="graph-line-real" d="M 10 95 Q 40 90 70 65 T 130 55" fill="none" stroke-width="2" stroke-linecap="round"/>
-                    <circle cx="130" cy="55" r="3" fill="var(--accent-cyan)"/>
-
-                    <!-- Prediction Confidence Zone Shade (Greenish Gradient) -->
-                    <path class="graph-shade-pred" d="M 130 55 Q 160 40 190 70 T 230 35 L 230 45 T 190 85 Q 160 55 130 55 Z" fill="rgba(52, 211, 153, 0.1)"/>
-
-                    <!-- Predicted Data Curve (Green / Dashed) -->
-                    <path class="graph-line-pred" d="M 130 55 Q 160 40 190 70 T 230 35" fill="none" stroke-width="2" stroke-dasharray="4 2" stroke-linecap="round"/>
-                    <circle cx="190" cy="70" r="2.5" fill="var(--accent-green)"/>
-                    <circle cx="230" cy="35" r="2.5" fill="var(--accent-green)"/>
-
-                    <!-- Axes labels -->
-                    <text x="10" y="114" class="graph-axis-text">m-6</text>
-                    <text x="70" y="114" class="graph-axis-text">m-3</text>
-                    <text x="125" y="114" class="graph-axis-text">Mês 0</text>
-                    <text x="180" y="114" class="graph-axis-text">m+6</text>
-                    <text x="220" y="114" class="graph-axis-text">m+12</text>
-                  </svg>
+                <div class="modal-legend">
+                  <span><span class="modal-chip ok">✓</span> verificada e conferida com outra fonte</span>
+                  <span><span class="modal-chip partial">~</span> existe, ainda não conferida</span>
+                  <span><span class="modal-chip none">–</span> sem fonte pública de fluxo físico</span>
                 </div>
-
-                <div class="graph-stats">
-                  <div class="graph-stat-box">
-                    <span class="graph-stat-label">Acurácia Média</span>
-                    <span class="graph-stat-value" style="color: var(--accent-green);">98.16%</span>
-                  </div>
-                  <div class="graph-stat-box">
-                    <span class="graph-stat-label">Dados Históricos</span>
-                    <span class="graph-stat-value">6 Meses</span>
-                  </div>
-                  <div class="graph-stat-box">
-                    <span class="graph-stat-label">Janela Preditiva</span>
-                    <span class="graph-stat-value">12 Meses</span>
-                  </div>
-                </div>
+                <p class="coverage-note">O registro de comércio exterior (ComexStat) cobre todos os corredores. Nas fronteiras terrestres, ainda não há fonte pública de fluxo físico.</p>
               </div>
 
-              <!-- Widget 2: Interactive IPE Simulator -->
               <div class="widget-card">
                 <div class="widget-card-header">
                   <div class="widget-title">
-                    <span>Simulador de Pressão Logística</span>
-                  </div>
-                  <div class="widget-subtitle">Simulação em tempo real</div>
-                </div>
-
-                <div class="simulator-inputs">
-                  <div class="slider-group">
-                    <div class="slider-label-row">
-                      <label for="safra-input">Safra Projetada (Tons)</label>
-                      <span class="slider-value-readout" id="safra-val">850.000 t</span>
-                    </div>
-                    <input type="range" id="safra-input" min="500000" max="1500000" step="50000" value="850000" class="custom-slider">
-                    <div class="slider-bounds">
-                      <span>500k t</span>
-                      <span>1.5M t</span>
-                    </div>
-                  </div>
-
-                  <div class="slider-group">
-                    <div class="slider-label-row">
-                      <label for="capacidade-input">Capacidade Logística Estática</label>
-                      <span class="slider-value-readout" id="capacidade-val">1.000.000 t</span>
-                    </div>
-                    <input type="range" id="capacidade-input" min="600000" max="1200000" step="20000" value="1000000" class="custom-slider">
-                    <div class="slider-bounds">
-                      <span>600k t</span>
-                      <span>1.2M t</span>
-                    </div>
+                    <span>Fontes Públicas Oficiais</span>
                   </div>
                 </div>
-
-                <div class="gauge-layout">
-                  <div class="gauge-wrapper">
-                    <svg class="gauge-svg" width="180" height="120" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <!-- Background Arc -->
-                      <path d="M 30 110 A 70 70 0 0 1 170 110" stroke="rgba(255,255,255,0.06)" stroke-width="12" stroke-linecap="round"/>
-                      
-                      <!-- Foreground Dynamic Colored Arc -->
-                      <path id="gauge-fill" d="M 30 110 A 70 70 0 0 1 170 110" stroke="var(--accent-green)" stroke-width="12" stroke-linecap="round" class="gauge-fill-path"/>
-                      
-                      <!-- Scale markings -->
-                      <line x1="30" y1="110" x2="40" y2="110" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
-                      <line x1="170" y1="110" x2="160" y2="110" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
-                      <line x1="100" y1="40" x2="100" y2="50" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
-                      
-                      <!-- Needle (Rotation handled in JS) -->
-                      <g id="gauge-needle" transform="rotate(0 100 110)">
-                        <path d="M 97 110 L 100 55 L 103 110 Z" fill="var(--color-text-primary)"/>
-                        <circle cx="100" cy="110" r="5" fill="var(--color-text-primary)" stroke="#1c1c1f" stroke-width="1.5"/>
-                      </g>
-                    </svg>
-                    
-                    <div class="gauge-stats-overlay">
-                      <span class="ipe-percent-text" id="ipe-percentage">85%</span>
-                      <span class="ipe-percent-label">Pressão de Escoamento</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="diagnosis-card" id="diagnosis-card">
-                  <div class="diagnosis-header">
-                    <span class="diagnosis-bullet" id="diagnosis-bullet"></span>
-                    <h4 class="diagnosis-title" id="diagnosis-title">Logística Estável</h4>
-                  </div>
-                  <p class="diagnosis-desc" id="diagnosis-desc">
-                    O volume de safra projetado é perfeitamente absorvido pela capacidade estática atual do Porto Seco. Escoamento seguro.
-                  </p>
-                </div>
+                <ul class="source-list">
+                  <li><strong>Comércio exterior</strong> ComexStat (MDIC), UN Comtrade</li>
+                  <li><strong>Portos e navegação</strong> ANTAQ</li>
+                  <li><strong>Estradas</strong> ANTT (CIOT), DNIT (PNCT), PRF</li>
+                  <li><strong>Ferrovias</strong> ANTT (SIADE)</li>
+                  <li><strong>Aviação</strong> ANAC</li>
+                  <li><strong>Rios</strong> ANA (telemetria), SGB</li>
+                  <li><strong>Clima e satélite</strong> INPE, NASA POWER</li>
+                </ul>
               </div>
             </div>
           </div>
@@ -1228,97 +1200,9 @@
       </article>
     </div>
 
-    <!-- Simulator logic script -->
+    <!-- Roadmap accordion -->
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-        const safraInput = document.getElementById('safra-input');
-        const capacidadeInput = document.getElementById('capacidade-input');
-        
-        const safraValLabel = document.getElementById('safra-val');
-        const capacidadeValLabel = document.getElementById('capacidade-val');
-        
-        const ipePercentageLabel = document.getElementById('ipe-percentage');
-        const gaugeFillPath = document.getElementById('gauge-fill');
-        const gaugeNeedle = document.getElementById('gauge-needle');
-        
-        const diagnosisCard = document.getElementById('diagnosis-card');
-        const diagnosisTitle = document.getElementById('diagnosis-title');
-        const diagnosisDesc = document.getElementById('diagnosis-desc');
-
-        let pathLength = 0;
-        if (gaugeFillPath) {
-          pathLength = gaugeFillPath.getTotalLength();
-          gaugeFillPath.style.strokeDasharray = pathLength;
-          gaugeFillPath.style.strokeDashoffset = pathLength;
-        }
-
-        const formatTons = (value) => {
-          return new Intl.NumberFormat('pt-BR').format(value) + ' t';
-        };
-
-        const updateSimulator = () => {
-          if (!safraInput || !capacidadeInput) return;
-
-          const safra = parseInt(safraInput.value, 10);
-          const capacidade = parseInt(capacidadeInput.value, 10);
-
-          // Update textual readouts
-          safraValLabel.textContent = formatTons(safra);
-          capacidadeValLabel.textContent = formatTons(capacidade);
-
-          // Calculate IPE (Índice de Pressão de Escoamento)
-          const ipe = Math.round((safra / capacidade) * 100);
-          ipePercentageLabel.textContent = `${ipe}%`;
-
-          // Update Gauge needle angle (-90deg at 0% to +90deg at 100% and beyond)
-          const clampedIpe = Math.min(Math.max(ipe, 0), 120); // Cap needle at 120% visual max
-          const needleAngle = -90 + (clampedIpe / 100) * 180;
-          if (gaugeNeedle) {
-            gaugeNeedle.style.transform = `rotate(${needleAngle}deg)`;
-          }
-
-          // Update Gauge Arc color and length
-          if (gaugeFillPath && pathLength > 0) {
-            const fillPercent = Math.min(Math.max(ipe, 0), 100);
-            const offset = pathLength - (fillPercent / 100) * pathLength;
-            gaugeFillPath.style.strokeDashoffset = offset;
-
-            // Change color scheme based on intensity thresholds
-            if (ipe < 75) {
-              gaugeFillPath.style.stroke = 'var(--accent-green)';
-            } else if (ipe < 95) {
-              gaugeFillPath.style.stroke = 'var(--accent-yellow)';
-            } else {
-              gaugeFillPath.style.stroke = 'var(--accent-red)';
-            }
-          }
-
-          // Update Diagnosis Card Status & CSS Classes
-          if (diagnosisCard) {
-            diagnosisCard.className = 'diagnosis-card';
-            
-            if (ipe < 75) {
-              diagnosisTitle.textContent = 'Logística Estável';
-              diagnosisDesc.textContent = 'O volume projetado é perfeitamente absorvido pela capacidade estática atual do Porto Seco. Escoamento seguro e fluido.';
-            } else if (ipe < 95) {
-              diagnosisCard.classList.add('warning');
-              diagnosisTitle.textContent = 'Alerta de Sobrecarga';
-              diagnosisDesc.textContent = 'Atenção: A safra projetada está próxima do limite físico do terminal. Possível formação de filas rodoviárias de curta duração.';
-            } else {
-              diagnosisCard.classList.add('danger');
-              diagnosisTitle.textContent = 'Gargalo Logístico Crítico';
-              diagnosisDesc.textContent = 'Alerta Vermelho: Capacidade logística superada! Tempo de espera elevado para navios e caminhões. Recomendado reter frotas em terminais reguladores.';
-            }
-          }
-        };
-
-        if (safraInput && capacidadeInput) {
-          safraInput.addEventListener('input', updateSimulator);
-          capacidadeInput.addEventListener('input', updateSimulator);
-        }
-
-        updateSimulator();
-
         // Roadmap accordion toggle logic
         const timelineItems = document.querySelectorAll('.timeline-item');
         timelineItems.forEach(item => {

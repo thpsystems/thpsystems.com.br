@@ -397,6 +397,25 @@
       }
 
       /* 2. Quem Somos (Factual) */
+      .trajetoria-text a,
+      .trajetoria-link {
+        color: var(--color-text-primary);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--color-accent-orange);
+        text-underline-offset: 3px;
+      }
+
+      .trajetoria-link {
+        font-size: 0.92rem;
+        text-decoration: none;
+        color: var(--color-accent-orange);
+      }
+
+      [data-theme="light"] .trajetoria-link {
+        color: #c2410c;
+      }
+
       .company-card {
         padding: 2rem 2.25rem;
         display: flex;
@@ -904,6 +923,22 @@
           </div>
         </div>
 
+        <!-- 3.0 Trajetória (legado dos projetos anteriores) -->
+        <h2 class="section-title">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8v13H3V8"/>
+            <path d="M1 3h22v5H1z"/>
+            <path d="M10 12h4"/>
+          </svg>
+          Nossa Trajetória
+        </h2>
+        <div class="company-card">
+          <p class="trajetoria-text" style="color: var(--color-text-secondary); font-size: 0.98rem; line-height: 1.7; margin: 0;">
+            A THP DeepTech &amp; Systems construiu sua engenharia testando hipóteses técnicas reais antes de consolidar seu portfólio atual. Desde 2024 — antes mesmo da formalização da empresa —, desenvolvemos cinco projetos que formaram nossa base prática: o <a href="../blog/vrural-simulacao-agronomica-web-ensino/">VRural</a>, que começou em Realidade Virtual e foi pivotado para simulação agronômica na web; o <a href="../blog/smartvox-estoque-por-voz-offline-first/">SmartVox</a>, focado em voz e operação offline-first; o <a href="../blog/fiscalflow-auditoria-credito-publico-sadipem/">FiscalFlow</a>, entre os 10 primeiros no CPSI LC 0312/2025 da Caixa Econômica Federal; o <a href="../blog/cookmaster-ia-generativa-grounding-cardapios/">CookMaster</a>, em IA documental; e o <a href="../blog/lavrado-express-entregas-whatsapp-go-postgis/">Lavrado Express</a>, em concorrência e geolocalização. Nenhum deles segue em desenvolvimento ativo, mas os padrões de arquitetura distribuída, IA aplicada e resiliência que validaram sustentam hoje o ArcoNorte Nexus, a Rythma, o VECTIS e o Aegis Ecclesia.
+          </p>
+          <a href="../labs/#legado" class="trajetoria-link">Ver o legado completo no Labs →</a>
+        </div>
+
         <!-- 3.1 Liderança & Direção Técnica -->
         <h2 class="section-title">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1127,7 +1162,7 @@
         </div>
         <div class="nvidia-inception-banner partner-banner-sebrae">
           <div class="nvidia-inception-banner-content">
-            <h3><a href="../projetos/vrural/" style="text-decoration: none; color: inherit;">Roraima Startups (Sebrae/RR &amp; Troposlab) <span style="font-size: 0.8em; opacity: 0.5;">↗</span></a></h3>
+            <h3><a href="../blog/vrural-simulacao-agronomica-web-ensino/" style="text-decoration: none; color: inherit;">Roraima Startups (Sebrae/RR &amp; Troposlab) <span style="font-size: 0.8em; opacity: 0.5;">↗</span></a></h3>
             <p>Selecionada entre as 15 startups aceleradas pelo Sebrae/RR em parceria com a Troposlab (Edital 01/2026) com a plataforma <strong>VRural</strong>, em jornada de validação, mentorias e Demo Day.</p>
           </div>
           <div class="nvidia-inception-banner-badge">
@@ -1153,7 +1188,7 @@
             <div class="translate-icon">
               <span style="font-size: 1.4rem; line-height: 1;">🏦</span>
             </div>
-            <a href="../projetos/fiscalflow/" style="text-decoration: none; color: inherit;">
+            <a href="../blog/fiscalflow-auditoria-credito-publico-sadipem/" style="text-decoration: none; color: inherit;">
               <h4 style="transition: opacity 0.2s ease;" onmouseover="this.style.opacity=0.8" onmouseout="this.style.opacity=1">Inovação Aberta CAIXA (LC 0312/2025) <span style="font-size: 0.8em; opacity: 0.5;">↗</span></h4>
             </a>
             <p>Solução <strong>Fiscal Flow</strong> classificada para a etapa final de Pitch Day no Desafio SADIPEM / Caixa Econômica Federal para soluções de inteligência fiscal.</p>
@@ -1164,7 +1199,7 @@
             <div class="translate-icon">
               <span style="font-size: 1.4rem; line-height: 1;">🏆</span>
             </div>
-            <a href="../projetos/vrural/" style="text-decoration: none; color: inherit;">
+            <a href="../blog/vrural-simulacao-agronomica-web-ensino/" style="text-decoration: none; color: inherit;">
               <h4 style="transition: opacity 0.2s ease;" onmouseover="this.style.opacity=0.8" onmouseout="this.style.opacity=1">Programa Centelha 3ª Edição (FAPERR/FINEP) <span style="font-size: 0.8em; opacity: 0.5;">↗</span></h4>
             </a>
             <p>Projeto <strong>VRural</strong> (focado em Treinamento em Realidade Virtual) classificado e aprovado nas etapas de mérito e avaliação técnica do edital de fomento e subvenção econômica à inovação.</p>
@@ -1175,7 +1210,7 @@
             <div class="translate-icon">
               <span style="font-size: 1.4rem; line-height: 1;">🌱</span>
             </div>
-            <a href="../projetos/vrural/" style="text-decoration: none; color: inherit;">
+            <a href="../blog/vrural-simulacao-agronomica-web-ensino/" style="text-decoration: none; color: inherit;">
               <h4 style="transition: opacity 0.2s ease;" onmouseover="this.style.opacity=0.8" onmouseout="this.style.opacity=1">Garagem BNDES 2025 <span style="font-size: 0.8em; opacity: 0.5;">↗</span></h4>
             </a>
             <p>Tese de capacitação imersiva e Treinamento em Realidade Virtual da <strong>VRural</strong> selecionada e qualificada nas etapas competitivas de inovação voltada a negócios de impacto socioambiental.</p>

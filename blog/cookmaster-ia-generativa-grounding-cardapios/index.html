@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CookMaster: grounding dinâmico com LLMs, leitura de PDFs e segurança de prompts na prática | THP DeepTech &amp; Systems</title>
+    <meta name="description" content="Grounding dinâmico com LLMs, leitura de PDFs e segurança de prompts: o legado técnico do CookMaster (ex-UebaChat) nos produtos atuais da THP." />
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="../../css/custom.css" />
+
+    <!-- Theme Initialization -->
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <style>
+      .app-container {
+        max-width: 800px;
+        padding-bottom: 5rem;
+      }
+
+      /* Navigation */
+      .back-nav {
+        margin-bottom: 2.5rem;
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: var(--color-text-secondary);
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: color 0.2s ease, transform 0.2s ease;
+      }
+
+      .back-button:hover {
+        color: var(--color-text-primary);
+        transform: translate(-3px);
+      }
+
+      /* Article Header */
+      .post-header {
+        margin-bottom: 3rem;
+        text-align: left;
+      }
+
+      .post-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(246, 139, 35, 0.1);
+        border: 1px solid rgba(246, 139, 35, 0.25);
+        padding: 0.4rem 1rem;
+        border-radius: 99px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--color-accent-orange);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 1.5rem;
+      }
+
+      .post-header h1 {
+        font-family: var(--font-heading);
+        font-size: 2.8rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.03em;
+        color: var(--color-text-primary);
+      }
+
+      .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: center;
+        font-size: 0.9rem;
+        color: var(--color-text-secondary);
+        border-bottom: 1px solid var(--color-border);
+        padding-bottom: 1.5rem;
+      }
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      /* Article Content */
+      .post-content {
+        font-size: 1.125rem;
+        line-height: 1.85;
+        color: var(--color-text-secondary);
+        text-align: left;
+      }
+
+      .post-content p {
+        margin-bottom: 1.75rem;
+        text-wrap: pretty;
+      }
+
+      .post-content h2 {
+        font-family: var(--font-heading);
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin: 2.5rem 0 1.25rem 0;
+        letter-spacing: -0.02em;
+      }
+
+      .post-content h3 {
+        font-family: var(--font-heading);
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--color-text-primary);
+        margin: 2rem 0 1rem 0;
+      }
+
+      .post-content ul, .post-content ol {
+        margin-bottom: 1.75rem;
+        padding-left: 1.5rem;
+      }
+
+      .post-content li {
+        margin-bottom: 0.75rem;
+      }
+
+      .post-content strong {
+        color: var(--color-text-primary);
+      }
+
+      /* Blockquote block */
+      .post-blockquote {
+        background: rgba(18, 58, 115, 0.2);
+        border-left: 4px solid var(--color-accent-orange);
+        padding: 1.5rem 2rem;
+        border-radius: 0 16px 16px 0;
+        margin: 2.5rem 0;
+        font-size: 1.2rem;
+        font-style: italic;
+        color: var(--color-text-primary);
+        line-height: 1.7;
+      }
+
+      .post-blockquote p {
+        margin-bottom: 0;
+      }
+
+      /* Conversion Card */
+      .post-cta-card {
+        margin-top: 4.5rem;
+        background: linear-gradient(135deg, rgba(18, 58, 115, 0.45) 0%, rgba(246, 139, 35, 0.05) 100%);
+        border: 1px solid var(--color-border);
+        border-radius: 20px;
+        padding: 2.5rem;
+        text-align: center;
+        backdrop-filter: blur(12px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .post-cta-card h3 {
+        font-family: var(--font-heading);
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin: 0;
+      }
+
+      .post-cta-card p {
+        font-size: 1rem;
+        color: var(--color-text-secondary);
+        max-width: 600px;
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 600px) {
+        .post-header h1 {
+          font-size: 2.2rem;
+        }
+        .post-content {
+          font-size: 1.05rem;
+          line-height: 1.75;
+        }
+      }
+
+      /* Author Card styles */
+      .author-card {
+        margin-top: 4rem;
+        background: var(--color-surface);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--color-border);
+        border-radius: 20px;
+        padding: 1.5rem 2rem;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .author-card:hover {
+        border-color: rgba(246, 139, 35, 0.4);
+        transform: translateY(-2px);
+      }
+
+      .author-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        border-bottom: 1px solid transparent;
+        transition: padding-bottom 0.3s ease, border-color 0.3s ease;
+      }
+
+      .author-card.expanded .author-header {
+        padding-bottom: 1.5rem;
+        border-color: var(--color-border);
+      }
+
+      .author-profile {
+        display: flex;
+        gap: 1.25rem;
+        align-items: center;
+      }
+
+      .author-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(246, 139, 35, 0.2) 0%, rgba(44, 94, 168, 0.3) 100%);
+        border: 2px solid rgba(246, 139, 35, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+
+      .author-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+      }
+
+      .author-meta h3 {
+        font-family: var(--font-heading);
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        line-height: 1.2;
+        margin: 0 0 0.25rem 0;
+      }
+
+      .author-role {
+        font-size: 0.85rem;
+        color: var(--color-accent-orange);
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .author-header-right {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .author-links {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .author-link-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--color-border);
+        color: var(--color-text-primary);
+        padding: 0.45rem 0.85rem;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+
+      .author-link-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--color-border-hover);
+        transform: translateY(-1px);
+      }
+
+      .author-toggle-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .author-toggle-text {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--color-text-secondary);
+        transition: color 0.2s ease;
+      }
+
+      .author-card:hover .author-toggle-text {
+        color: var(--color-text-primary);
+      }
+
+      .author-chevron {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--color-border);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23c9d4e0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .author-card.expanded .author-chevron {
+        transform: rotate(180deg);
+        background-color: rgba(246, 139, 35, 0.15);
+        border-color: rgba(246, 139, 35, 0.4);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23f68b23' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      }
+
+      [data-theme="light"] .author-chevron {
+        background-color: rgba(10, 30, 63, 0.05);
+        border-color: rgba(10, 30, 63, 0.1);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230a1e3f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      }
+
+      [data-theme="light"] .author-card.expanded .author-chevron {
+        background-color: rgba(246, 139, 35, 0.12);
+        border-color: rgba(246, 139, 35, 0.35);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23f68b23' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      }
+
+      .author-collapse-wrapper {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .author-card.expanded .author-collapse-wrapper {
+        grid-template-rows: 1fr;
+      }
+
+      .author-collapse-inner {
+        overflow: hidden;
+        min-height: 0;
+      }
+
+      .author-content {
+        padding-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .author-bio {
+        color: var(--color-text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        text-align: left;
+      }
+      
+      .author-bio p {
+        margin: 0;
+      }
+
+      /* Credentials Grid */
+      .credentials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.75rem;
+      }
+
+      .credential-item {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--color-border);
+        padding: 0.65rem 0.85rem;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        color: var(--color-text-secondary);
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+
+      [data-theme="light"] .credential-item {
+        background: rgba(0, 0, 0, 0.02);
+      }
+
+      .credential-item:hover {
+        border-color: rgba(246, 139, 35, 0.25);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      [data-theme="light"] .credential-item:hover {
+        background: rgba(0, 0, 0, 0.04);
+      }
+
+      .credential-item .icon {
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+      .post-content code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.88em;
+        padding: 0.1em 0.35em;
+        border-radius: 4px;
+        background: rgba(148, 163, 184, 0.15);
+      }
+      .legacy-note {
+        margin-top: 2.5rem;
+        padding: 1.1rem 1.3rem;
+        border-left: 3px solid #2dd4bf;
+        border-radius: 8px;
+        background: rgba(45, 212, 191, 0.08);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+      }
+      .legacy-note a { color: var(--color-text-primary); font-weight: 600; }
+    </style>
+    <link rel="canonical" href="https://thpsystems.com.br/blog/cookmaster-ia-generativa-grounding-cardapios/" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "CookMaster: grounding dinâmico com LLMs, leitura de PDFs e segurança de prompts na prática",
+  "description": "Grounding dinâmico com LLMs, leitura de PDFs e segurança de prompts: o legado técnico do CookMaster (ex-UebaChat) nos produtos atuais da THP.",
+  "image": "https://thpsystems.com.br/og-image.jpg",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": {
+    "@type": "Person",
+    "name": "Hiago Pereira"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "THP DeepTech & Systems",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://thpsystems.com.br/thp-icon.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://thpsystems.com.br/blog/cookmaster-ia-generativa-grounding-cardapios/"
+  }
+}
+    </script>
+  
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://thpsystems.com.br/blog/cookmaster-ia-generativa-grounding-cardapios/" />
+    <meta property="og:title" content="CookMaster: grounding dinâmico com LLMs, leitura de PDFs e segurança de prompts na prática" />
+    <meta property="og:description" content="Grounding dinâmico com LLMs, leitura de PDFs e segurança de prompts: o legado técnico do CookMaster (ex-UebaChat) nos produtos atuais da THP." />
+    <meta property="og:image" content="https://thpsystems.com.br/og-image.jpg" /></head>
+  <body>
+    <!-- Mesh Background Decorator -->
+    <div class="mesh-bg"></div>
+    <div class="mesh-bg-accent"></div>
+
+    <div class="app-container">
+      
+    <!-- Header Navigation -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="../../" class="brand">
+          <img class="brand-logo brand-logo-dark" src="../../assets/brand/thp-logo-dark.png" alt="THP DeepTech &amp; Systems" width="854" height="171" />
+          <img class="brand-logo brand-logo-light" src="../../assets/brand/thp-logo-light.png" alt="THP DeepTech &amp; Systems" width="854" height="171" />
+        </a>
+        <nav class="nav-links">
+          <a href="../../#plataformas" class="nav-link">Plataformas</a>
+          <a href="../../#solucoes-enterprise" class="nav-link">Soluções Enterprise</a>
+          <a href="../../labs/" class="nav-link">P&amp;D &amp; PI</a>
+          <a href="../../sobre/" class="nav-link">Sobre</a>
+          <a href="../../contato/" class="nav-link">Contato</a>
+        </nav>
+        <button class="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </header>
+<!-- Navigation -->
+      <nav class="back-nav" aria-label="Navegação de retorno">
+        <a href="../" class="back-button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          Voltar para o blog
+        </a>
+        <a href="../../" class="back-button">
+          Início
+        </a>
+      </nav>
+
+      <!-- Main Content -->
+      <main id="main-content">
+        <article class="post-article">
+          <header class="post-header">
+            <span class="post-badge">🧪 Legado THP Labs</span>
+            <h1>CookMaster: grounding dinâmico com LLMs, leitura de PDFs e segurança de prompts na prática</h1>
+            
+            <div class="post-meta">
+              <div class="meta-item">
+                <span>📅</span>
+                <time datetime="2026-12-17">17 de Dezembro de 2026</time>
+              </div>
+              <div class="meta-item">
+                <span>👤</span>
+                <span>Por Hiago Pereira</span>
+              </div>
+              <div class="meta-item">
+                <span>⏱️</span>
+                <span>3 min de leitura</span>
+              </div>
+            </div>
+          </header>
+
+          <section class="post-content">
+            <p>
+              O CookMaster — originalmente construído como <strong>UebaChat / Ueba Doces</strong> — foi desenvolvido no início de 2026 até março, alcançando sua versão 2.0 estável como prova de conceito (TRL 3) em comércio conversacional e categorização semântica para o setor gastronômico. Ele foi criado como ferramenta para um momento específico, nunca entrou em operação em nenhum estabelecimento real e não seguiu para produtização — mas serviu como bancada prática para amadurecermos engenharia segura de LLMs.
+            </p>
+
+            <h2>O problema que tentamos resolver</h2>
+
+            <p>
+              Atender clientes de confeitarias ou cozinhas comerciais via IA generativa parece simples até o primeiro erro em produção.
+            </p>
+
+            <p>
+              Se um modelo de linguagem responde solto, sem vínculo rígido com o catálogo atual, ele alucina: oferece item fora de estoque, informa preço desatualizado ou aceita pedido abaixo do valor mínimo. Ao mesmo tempo, gestores de pequenos estabelecimentos costumam manter seus cardápios em <strong>PDF</strong>, o que torna a atualização manual de bases de dados lenta e sujeita a falhas.
+            </p>
+
+            <p>
+              O desafio técnico do CookMaster era conciliar fluidez conversacional com controle estrito: ancorar cada resposta do modelo no cardápio vivo e automatizar a ingestão de novos PDFs com rastreabilidade das mudanças.
+            </p>
+
+            <h2>O que construímos</h2>
+
+            <p>
+              Apesar de ser uma ferramenta pontual, tratamos o CookMaster com disciplina de engenharia de produção na versão 2.0.
+            </p>
+
+            <p>
+              No backend, estruturamos uma API modular em camadas em <strong>Python (Flask / FastAPI)</strong>, usando <strong><code>jsonschema</code></strong> para validar rigorosamente cada entrada e saída entre o motor de IA e as regras de pedido.
+            </p>
+
+            <p>
+              Na camada de inteligência, utilizamos <strong>modelos LLM Cloud-Native</strong> com <strong>grounding contextual dinâmico</strong>. Em vez de depender de memória estática do modelo, o sistema injetava o estado vivo do cardápio a cada interação e verificava regras obrigatórias de disponibilidade e pedido mínimo antes de responder.
+            </p>
+
+            <p>
+              Para atualizar o catálogo sem retrabalho manual, criamos o <strong>Smart Admin com Motor de Diff</strong>. Ao receber um novo cardápio em <strong>PDF</strong>, o sistema extraía os itens e comparava automaticamente com a versão anterior, apontando produtos novos, mudanças de preço e exclusões, sempre criando backup instantâneo antes de aplicar alterações.
+            </p>
+
+            <p>
+              No frontend, optamos por <strong>Vanilla JS</strong> com abordagem <em>mobile-first</em>, sem frameworks pesados, implementando carrinho no padrão <em>Bottom Sheet</em> e <em>Floating Action Button (FAB)</em> com atualização em tempo real.
+            </p>
+
+            <p>
+              Para fechar o ciclo, montamos uma esteira de <strong>Stress QA e automação com Makefile</strong>, rodando testes de injeção de prompt (<em>prompt injection</em>) e controle de cota de chamadas.
+            </p>
+
+            <h2>O que deu certo e o que não deu</h2>
+
+            <p>
+              Como bancada técnica, o CookMaster entregou respostas rápidas e confiáveis. Validou grounding dinâmico sobre catálogos mutáveis, ingestão comparativa de PDFs com motor de diff, validação estrita por <code>jsonschema</code> e testes automatizados contra ataques de prompt.
+            </p>
+
+            <p>
+              Do lado de produto, ele nunca teve a ambição de virar uma plataforma comercial da THP. Não operou em nenhum estabelecimento real e foi encerrado em março de 2026 após cumprir o papel de ferramenta para aquele momento específico. Não houve tentativa frustrada de venda: houve clareza de escopo para não transformar um experimento pontual em custo fixo de manutenção.
+            </p>
+
+            <h2>O que levamos para os produtos atuais</h2>
+
+            <p>
+              O legado do CookMaster está na forma como a THP trata IA generativa hoje: <strong>nunca como caixa-preta confiável por padrão</strong>.
+            </p>
+
+            <p>
+              A combinação de grounding em dados verificados, validação determinística com <code>jsonschema</code> e testes sistemáticos contra injeção de prompt virou prática padrão em nossos fluxos com modelos de linguagem.
+            </p>
+
+            <p>
+              Além disso, a experiência com <strong>ingestão automatizada de PDFs, comparação de versões e categorização semântica</strong> alimenta diretamente a estruturação de catálogos B2B no <strong>VECTIS</strong> (marketplace de insumos), pipelines documentais no <strong>Aegis Ecclesia</strong> e projetos de <strong>Soluções Enterprise</strong>. O CookMaster durou poucos meses, mas elevou o padrão de segurança e estruturação de dados da equipe.
+            </p>
+
+            <aside class="legacy-note">
+              Este é um projeto legado do THP Labs, fora de desenvolvimento ativo. Veja os outros projetos que formaram nossa base em <a href="../../labs/#legado">Legado</a> ou conheça as <a href="../../#plataformas">plataformas atuais da THP</a>.
+            </aside>
+          </section>
+
+          <!-- Author Card -->
+          <div class="author-card" id="authorCard" role="button" tabindex="0" aria-expanded="false">
+            <div class="author-header">
+              <div class="author-profile">
+                <div class="author-avatar">
+                  <img src="../../sobre/hiago_pereira.jpg" alt="Hiago Pereira - Fundador & Lead da THP" class="author-photo" width="512" height="512" />
+                </div>
+                <div class="author-meta">
+                  <h3>Hiago Pereira</h3>
+                  <div class="author-role">Fundador & Lead de Projetos</div>
+                </div>
+              </div>
+              <div class="author-header-right">
+                <div class="author-links">
+                  <a href="https://www.linkedin.com/in/hiago-pereira-5705212a3" target="_blank" rel="noopener noreferrer" class="author-link-btn" title="LinkedIn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                      <rect width="4" height="12" x="2" y="9"/>
+                      <circle cx="4" cy="4" r="2"/>
+                    </svg>
+                    LinkedIn
+                  </a>
+                  <a href="http://lattes.cnpq.br/3350445593469453" target="_blank" rel="noopener noreferrer" class="author-link-btn" title="Currículo Lattes">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+                    </svg>
+                    Lattes
+                  </a>
+                </div>
+                <div class="author-toggle-indicator">
+                  <span class="author-toggle-text">Ver biografia & credenciais</span>
+                  <span class="author-chevron"></span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="author-collapse-wrapper">
+              <div class="author-collapse-inner">
+                <div class="author-content">
+                  <div class="author-bio">
+                    <p>
+                      Mestre em Sociedade e Fronteiras (UFRR) e especialista em Inteligência Artificial, Hiago Pereira atua na interseção entre engenharia de software, IA e estratégia de negócios. Como fundador da THP, lidera o desenvolvimento de soluções inteligentes e arquiteturas resilientes adaptadas à realidade da Região Norte.
+                    </p>
+                  </div>
+                  
+                  <div class="credentials-grid">
+                    <div class="credential-item">
+                      <span class="icon">🎓</span>
+                      <span>Mestre em Sociedade e Fronteiras (UFRR)</span>
+                    </div>
+                    <div class="credential-item">
+                      <span class="icon">🧠</span>
+                      <span>Especialista em IA (ECAI-UFRR)</span>
+                    </div>
+                    <div class="credential-item">
+                      <span class="icon">🌾</span>
+                      <span>Especialista MBA em Agronegócio (ITEAM-PMBV)</span>
+                    </div>
+                    <div class="credential-item">
+                      <span class="icon">🗺️</span>
+                      <span>Internacionalista (UFRR)</span>
+                    </div>
+                    <div class="credential-item">
+                      <span class="icon">🌐</span>
+                      <span>Analista de Comércio Exterior (Estácio)</span>
+                    </div>
+                    <div class="credential-item">
+                      <span class="icon">✍️</span>
+                      <span>Trajetória Premiada em Escrita e Pesquisa</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer CTA Card -->
+          <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <img class="footer-logo brand-logo-dark" src="../../assets/brand/thp-logo-dark.png" alt="THP DeepTech &amp; Systems" width="854" height="171" />
+          <img class="footer-logo brand-logo-light" src="../../assets/brand/thp-logo-light.png" alt="THP DeepTech &amp; Systems" width="854" height="171" />
+          <p class="footer-company-name">THP DeepTech &amp; Systems · Ecossistema de Plataformas Proprietárias</p>
+          <p class="footer-company-info">THP Inteligência Empresarial e Soluções em Negócios LTDA · CNPJ 63.580.847/0001-02 · Boa Vista, RR</p>
+        </div>
+        <div class="footer-links">
+          <a href="../../#plataformas">Plataformas</a>
+          <a href="../../#solucoes-enterprise">Soluções Enterprise</a>
+          <a href="../../labs/">P&amp;D &amp; PI</a>
+          <a href="../../sobre/">Sobre</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../contato/">Contato</a>
+          <a href="../../governanca/">Governança</a>
+          <a href="../../privacidade/">Privacidade</a>
+          <a href="../../termos/">Termos</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 THP DeepTech &amp; Systems · THP Inteligência Empresarial e Soluções em Negócios LTDA.</p>
+      </div>
+    </footer>
+        </article>
+      </main>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" aria-label="Alternar tema claro e escuro">
+      <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const themeBtn = document.getElementById('theme-toggle');
+        if (!themeBtn) return;
+        
+        const applyTheme = (theme) => {
+          document.documentElement.setAttribute('data-theme', theme);
+        };
+
+        themeBtn.addEventListener('click', () => {
+          const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+          const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+          applyTheme(newTheme);
+          localStorage.setItem('theme', newTheme);
+        });
+
+        window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+          if (!localStorage.getItem('theme')) {
+            applyTheme(e.matches ? 'light' : 'dark');
+          }
+        });
+
+        // Author Accordion Handler
+        const authorCard = document.getElementById('authorCard');
+        if (authorCard) {
+          const toggleAuthor = (e) => {
+            // Avoid toggling when clicking social links
+            if (e.target.closest('a')) return;
+            
+            const isExpanded = authorCard.classList.toggle('expanded');
+            authorCard.setAttribute('aria-expanded', isExpanded);
+            const toggleText = authorCard.querySelector('.author-toggle-text');
+            if (toggleText) {
+              toggleText.textContent = isExpanded ? 'Recolher informações' : 'Ver biografia & credenciais';
+            }
+          };
+
+          authorCard.addEventListener('click', toggleAuthor);
+          authorCard.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleAuthor(e);
+            }
+          });
+        }
+      });
+    </script>
+  
+    <!-- Mobile Menu Script -->
+    <script id="mobile-menu-script">
+      document.addEventListener('DOMContentLoaded', () => {
+        const hamburgerBtn = document.querySelector('.hamburger-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (hamburgerBtn && navLinks) {
+          hamburgerBtn.addEventListener('click', () => {
+            const isExpanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
+            hamburgerBtn.setAttribute('aria-expanded', !isExpanded);
+            hamburgerBtn.classList.toggle('active');
+            navLinks.classList.toggle('active');
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

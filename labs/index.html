@@ -345,6 +345,7 @@
       flex-wrap: wrap;
     }
 
+    .archived-header h3,
     .archived-header h4 {
       font-family: var(--font-heading);
       font-size: 1.18rem;
@@ -388,6 +389,60 @@
       font-size: 0.88rem;
       line-height: 1.55;
       color: var(--color-text-primary);
+    }
+
+    [data-theme="light"] .status-stable { color: #15803d; }
+    [data-theme="light"] .status-dev { color: #b45309; }
+
+    [data-theme="light"] .archived-card {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    [data-theme="light"] .archived-card:hover {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    [data-theme="light"] .archived-takeaway {
+      background: rgba(246, 139, 35, 0.08);
+    }
+
+    [data-theme="light"] .archived-takeaway strong {
+      color: #c2410c;
+    }
+
+    .archived-period {
+      margin: -0.5rem 0 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+    }
+
+    .archived-desc {
+      font-size: 0.92rem;
+      color: var(--color-text-secondary);
+      line-height: 1.55;
+    }
+
+    .archived-tags {
+      margin-top: auto;
+    }
+
+    .archived-read {
+      align-self: flex-start;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    .archived-read:hover {
+      text-decoration: underline;
+    }
+
+    [data-theme="light"] .archived-read {
+      color: #0369a1;
     }
 
     .archived-takeaway strong {
@@ -647,8 +702,8 @@
         </div>
       </div>
 
-      <!-- 2. Projetos Anteriores / Provas de Conceito -->
-      <section class="archived-section">
+      <!-- 2. Legado / O que aprendemos construindo -->
+      <section class="archived-section" id="legado">
         <h2 class="section-title">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -656,45 +711,55 @@
             <path d="M1 3h22v5H1z" />
             <path d="M10 12h4" />
           </svg>
-          Projetos Anteriores / Provas de Conceito
+          Legado / O que aprendemos construindo
         </h2>
         <p class="section-lead">
-          Iniciativas que cumpriram seu ciclo de validação técnica. Seus aprendizados e modelos serviram de base para as
-          soluções atuais da THP.
+          Engenharia sólida não nasce pronta na primeira versão. Antes das plataformas que a THP DeepTech &amp; Systems
+          opera hoje, construímos e testamos projetos experimentais em logística urbana, educação agrícola, conformidade
+          fiscal, voz em ambiente ruidoso e comércio conversacional.
+        </p>
+        <p class="section-lead">
+          Esses cinco projetos cumpriram seu ciclo e não estão mais em desenvolvimento ativo. Cada um deixou algo mais
+          duradouro que o próprio código: domínio técnico comprovado, decisões de arquitetura validadas em bancada e
+          clareza sobre onde concentrar nossos esforços. O que você vê abaixo é a base prática que sustenta nossas
+          plataformas atuais.
         </p>
 
         <div class="archived-grid">
           <!-- Lavrado Express -->
           <div class="archived-card">
             <div class="archived-header">
-              <h4>
-                <a href="../projetos/lavradoexpress/" class="archived-title-link">🛵 Lavrado Express <span
+              <h3>
+                <a href="../blog/lavrado-express-entregas-whatsapp-go-postgis/" class="archived-title-link">🛵 Lavrado Express <span
                     class="link-arrow">↗</span></a>
-              </h4>
-              <span class="status-badge status-stable">
-                <span class="trl-circle-node">
-                  <span class="trl-circle-title">TRL</span>
-                  <span class="trl-circle-val">8</span>
-                </span>
-                <span class="status-label">Sistema Qualificado (FAPERR/FINEP)</span>
+              </h3>
+              <span class="status-badge status-dev">
+                <span class="status-label">Testes sintéticos</span>
               </span>
             </div>
-            <p style="font-size: 0.92rem; color: var(--color-text-secondary); line-height: 1.55;">
-              Orquestrador de entregas urbanas com pedidos pelo WhatsApp, despacho por geolocalização e preço calculado pela distância real. Pesquisa aplicada com fomento do Programa Centelha (FAPERR/FINEP).
-            </p>
+            <p class="archived-period">Março a setembro de 2026</p>
+            <p class="archived-desc">Orquestrador de entregas urbanas via WhatsApp que automatizava pedidos, despacho por proximidade geográfica e cálculo de frete pela distância real, sem exigir aplicativo dedicado.</p>
             <div class="archived-takeaway">
-              <strong>✦ Aprendizado Técnico Derivado:</strong>
-              Backend de alta concorrência em Go, geolocalização com PostGIS e operação por mensageria sem instalar aplicativo, padrões reaproveitados nas plataformas atuais da THP.
+              <strong>✦ O que a THP aprendeu:</strong>
+              Como projetar backends de alta concorrência, buscas geoespaciais rápidas e fluxos operacionais por mensageria com controle rígido de estado e exclusividade.
             </div>
+            <div class="card-footer-tags archived-tags">
+              <span class="tag-tech">Go (Golang)</span>
+              <span class="tag-tech">PostGIS</span>
+              <span class="tag-tech">WhatsApp API / HTTP Webhooks</span>
+              <span class="tag-tech">Locks de Memória (TTL)</span>
+              <span class="tag-tech">Máquina de Estados</span>
+            </div>
+            <a href="../blog/lavrado-express-entregas-whatsapp-go-postgis/" class="archived-read">Ler o artigo completo →</a>
           </div>
 
           <!-- VRural -->
           <div class="archived-card">
             <div class="archived-header">
-              <h4>
-                <a href="../projetos/vrural/" class="archived-title-link">🌱 VRural <span
+              <h3>
+                <a href="../blog/vrural-simulacao-agronomica-web-ensino/" class="archived-title-link">🌱 VRural <span
                     class="link-arrow">↗</span></a>
-              </h4>
+              </h3>
               <span class="status-badge status-dev">
                 <span class="trl-circle-node">
                   <span class="trl-circle-title">TRL</span>
@@ -703,22 +768,59 @@
                 <span class="status-label">Validação Setorial (Centelha RR)</span>
               </span>
             </div>
-            <p style="font-size: 0.92rem; color: var(--color-text-secondary); line-height: 1.55;">
-              Simulador agronômico para capacitação de produtores rurais, rodando direto no navegador, com a proposta de “errar no simulador para não perder a lavoura”. Qualificado no Centelha RR e no Garagem BNDES.
-            </p>
+            <p class="archived-period">2024–2026</p>
+            <p class="archived-desc">Simulador agronômico interativo para ensino técnico, superior e capacitação rural, originalmente pensado para Realidade Virtual e pivotado para rodar direto no navegador com parâmetros da Embrapa para solos ácidos de Roraima.</p>
             <div class="archived-takeaway">
-              <strong>✦ Aprendizado Técnico Derivado:</strong>
-              Simulação interativa sem custo de equipamento, metodologia de capacitação via cooperativas e experiência na captação de fomento público.
+              <strong>✦ O que a THP aprendeu:</strong>
+              Como adaptar uma tese de alto custo de hardware para uma interface leve no navegador, validar modelagem científica e estruturar projetos de inovação em editais competitivos.
             </div>
+            <div class="card-footer-tags archived-tags">
+              <span class="tag-tech">JavaScript (Vanilla JS)</span>
+              <span class="tag-tech">SVG interativo</span>
+              <span class="tag-tech">Modelagem Agronômica (parâmetros Embrapa)</span>
+              <span class="tag-tech">Plataforma Web (Navegador)</span>
+            </div>
+            <a href="../blog/vrural-simulacao-agronomica-web-ensino/" class="archived-read">Ler o artigo completo →</a>
+          </div>
+
+          <!-- FiscalFlow -->
+          <div class="archived-card">
+            <div class="archived-header">
+              <h3>
+                <a href="../blog/fiscalflow-auditoria-credito-publico-sadipem/" class="archived-title-link">📑 FiscalFlow <span
+                    class="link-arrow">↗</span></a>
+              </h3>
+              <span class="status-badge status-pilot">
+                <span class="trl-circle-node">
+                  <span class="trl-circle-title">TRL</span>
+                  <span class="trl-circle-val">7</span>
+                </span>
+                <span class="status-label">Top 10 CAIXA (LC 0312/2025)</span>
+              </span>
+            </div>
+            <p class="archived-period">Início de 2026</p>
+            <p class="archived-desc">Aplicação web para automação, conferência de dados fiscais e pré-validação de operações de crédito público integradas ao SADIPEM e às regras do Manual de Instrução de Pleitos (MIP) do Tesouro Nacional.</p>
+            <div class="archived-takeaway">
+              <strong>✦ O que a THP aprendeu:</strong>
+              Como estruturar auditoria automatizada, leitura documental assistida por IA e governança de dados sob critérios rigorosos de conformidade pública e bancária.
+            </div>
+            <div class="card-footer-tags archived-tags">
+              <span class="tag-tech">Next.js 16 (App Router)</span>
+              <span class="tag-tech">React 19</span>
+              <span class="tag-tech">TypeScript 5</span>
+              <span class="tag-tech">Tailwind CSS 4 / Radix UI</span>
+              <span class="tag-tech">Recharts (com PapaParse e xlsx)</span>
+            </div>
+            <a href="../blog/fiscalflow-auditoria-credito-publico-sadipem/" class="archived-read">Ler o artigo completo →</a>
           </div>
 
           <!-- SmartVox -->
           <div class="archived-card">
             <div class="archived-header">
-              <h4>
-                <a href="../projetos/smartvox/" class="archived-title-link">🎙️ SmartVox <span
+              <h3>
+                <a href="../blog/smartvox-estoque-por-voz-offline-first/" class="archived-title-link">🎙️ SmartVox <span
                     class="link-arrow">↗</span></a>
-              </h4>
+              </h3>
               <span class="status-badge status-dev">
                 <span class="trl-circle-node">
                   <span class="trl-circle-title">TRL</span>
@@ -727,49 +829,29 @@
                 <span class="status-label">Bancada &amp; Pesquisa de Voz</span>
               </span>
             </div>
-            <p style="font-size: 0.92rem; color: var(--color-text-secondary); line-height: 1.55;">
-              Controle de estoque por voz para cozinhas, padarias e cafés, permitindo registrar entradas e saídas sem tocar em telas.
-            </p>
+            <p class="archived-period">A partir de meados de 2025</p>
+            <p class="archived-desc">Prova de conceito de controle de estoque por voz para cozinhas, padarias e cafés, permitindo registrar entradas e saídas sem tocar em telas mesmo em áreas sem internet.</p>
             <div class="archived-takeaway">
-              <strong>✦ Aprendizado Técnico Derivado:</strong>
-              Reconhecimento de fala híbrido (local e em nuvem) em ambiente ruidoso e sincronização offline-first para equipes em campo.
+              <strong>✦ O que a THP aprendeu:</strong>
+              Como combinar processamento de áudio na borda, reconhecimento de fala híbrido (local e nuvem), extração estruturada via LLM e sincronização offline-first sem perda de dados.
             </div>
-          </div>
-
-          <!-- Fiscal Flow -->
-          <div class="archived-card">
-            <div class="archived-header">
-              <h4>
-                <a href="../projetos/fiscalflow/" class="archived-title-link">📑 Fiscal Flow <span
-                    class="link-arrow">↗</span></a>
-              </h4>
-              <span class="status-badge status-pilot">
-                <span class="trl-circle-node">
-                  <span class="trl-circle-title">TRL</span>
-                  <span class="trl-circle-val">7</span>
-                </span>
-                <span class="status-label">Finalista CAIXA (LC 0312/2025)</span>
-              </span>
+            <div class="card-footer-tags archived-tags">
+              <span class="tag-tech">Flutter (Dart)</span>
+              <span class="tag-tech">Whisper Local + Cloud STT</span>
+              <span class="tag-tech">LLMs com Structured Output (JSON)</span>
+              <span class="tag-tech">SQLite Local</span>
+              <span class="tag-tech">FastAPI &amp; SQLModel</span>
             </div>
-            <p style="font-size: 0.92rem; color: var(--color-text-secondary); line-height: 1.55;">
-              Plataforma de automação e conferência para fluxos de dados fiscais e operações de crédito público (Desafio
-              SADIPEM). Classificado para a etapa final no processo de contratação inovadora da <strong>Caixa Econômica
-                Federal (LC 0312/2025)</strong>.
-            </p>
-            <div class="archived-takeaway">
-              <strong>✦ Aprendizado Técnico Derivado:</strong>
-              Arquitetura de processamento em escala, segurança bancária e auditoria que fundamentam os padrões de
-              governança, conformidade e integração de dados corporativos da THP.
-            </div>
+            <a href="../blog/smartvox-estoque-por-voz-offline-first/" class="archived-read">Ler o artigo completo →</a>
           </div>
 
           <!-- CookMaster -->
           <div class="archived-card">
             <div class="archived-header">
-              <h4>
-                <a href="../projetos/cookmaster/" class="archived-title-link">🍳 CookMaster <span
+              <h3>
+                <a href="../blog/cookmaster-ia-generativa-grounding-cardapios/" class="archived-title-link">🍳 CookMaster <span
                     class="link-arrow">↗</span></a>
-              </h4>
+              </h3>
               <span class="status-badge status-other">
                 <span class="trl-circle-node">
                   <span class="trl-circle-title">TRL</span>
@@ -778,14 +860,20 @@
                 <span class="status-label">Prova de Conceito (v2.0)</span>
               </span>
             </div>
-            <p style="font-size: 0.92rem; color: var(--color-text-secondary);">
-              Sistema de recomendação e categorização semântica para o segmento gastronômico e de insumos.
-            </p>
+            <p class="archived-period">Início de 2026 (até março)</p>
+            <p class="archived-desc">Ferramenta experimental de comércio conversacional, recomendação e categorização semântica para o setor gastronômico (originalmente desenvolvida como UebaChat / Ueba Doces), com leitura automatizada de cardápios em PDF.</p>
             <div class="archived-takeaway">
-              <strong>✦ Aprendizado Técnico Derivado:</strong>
-              Prova de conceito em engenharia de dados e categorização que serviu de laboratório para modelagem de NLP e
-              fluxos inteligentes.
+              <strong>✦ O que a THP aprendeu:</strong>
+              Como ancorar modelos generativos em catálogos vivos com regras rígidas de negócio, automatizar a comparação de documentos em PDF e blindar fluxos de IA com testes de estresse e injeção.
             </div>
+            <div class="card-footer-tags archived-tags">
+              <span class="tag-tech">Python (Flask / FastAPI)</span>
+              <span class="tag-tech">LLMs Cloud-Native (grounding dinâmico)</span>
+              <span class="tag-tech">jsonschema</span>
+              <span class="tag-tech">Vanilla JS (Mobile-First)</span>
+              <span class="tag-tech">Pipeline de QA com Makefile</span>
+            </div>
+            <a href="../blog/cookmaster-ia-generativa-grounding-cardapios/" class="archived-read">Ler o artigo completo →</a>
           </div>
         </div>
       </section>

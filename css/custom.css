@@ -2920,3 +2920,54 @@ body {
     display: none !important;
   }
 }
+
+/* Diagnóstico: status do envio por e-mail, armadilha anti-robô e erro de carregamento */
+.diag-email-status:empty {
+  display: none;
+}
+
+.diag-email-status {
+  margin: 0.75rem auto 0;
+  max-width: 640px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.diag-email-status.is-ok {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+  color: #34d399;
+}
+
+[data-theme="light"] .diag-email-status.is-ok {
+  color: #047857;
+}
+
+.diag-email-status.is-warn {
+  border-color: rgba(246, 139, 35, 0.4);
+  background: rgba(246, 139, 35, 0.08);
+}
+
+.diag-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.diag-load-error {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #f68b23;
+}
+
+@media print {
+  .diag-email-status {
+    display: none !important;
+  }
+}

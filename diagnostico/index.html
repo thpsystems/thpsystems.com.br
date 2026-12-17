@@ -204,22 +204,27 @@
             <form id="diag-lead-form" class="diag-gating-form">
               <div class="diag-form-group">
                 <label for="lead-name" class="diag-form-label">Seu Nome Completo *</label>
-                <input type="text" id="lead-name" class="diag-form-input" placeholder="Ex: Hiago Pereira" required />
+                <input type="text" id="lead-name" name="name" autocomplete="name" maxlength="100" class="diag-form-input" placeholder="Ex: Hiago Pereira" required />
               </div>
 
               <div class="diag-form-group">
                 <label for="lead-email" class="diag-form-label">E-mail Corporativo *</label>
-                <input type="email" id="lead-email" class="diag-form-input" placeholder="Ex: seu.nome@empresa.com.br" required />
+                <input type="email" id="lead-email" name="email" autocomplete="email" maxlength="254" class="diag-form-input" placeholder="Ex: seu.nome@empresa.com.br" required />
               </div>
 
               <div class="diag-form-group">
                 <label for="lead-company" class="diag-form-label">Nome da Empresa *</label>
-                <input type="text" id="lead-company" class="diag-form-input" placeholder="Ex: Empresa ou Cooperativa" required />
+                <input type="text" id="lead-company" name="company" autocomplete="organization" maxlength="120" class="diag-form-input" placeholder="Ex: Empresa ou Cooperativa" required />
               </div>
 
               <div class="diag-form-group">
                 <label for="lead-role" class="diag-form-label">Seu Cargo / Área *</label>
-                <input type="text" id="lead-role" class="diag-form-input" placeholder="Ex: Diretor de Operações / Sócio" required />
+                <input type="text" id="lead-role" name="role" autocomplete="organization-title" maxlength="100" class="diag-form-input" placeholder="Ex: Diretor de Operações / Sócio" required />
+              </div>
+
+              <div class="diag-hp" aria-hidden="true">
+                <label for="lead-website">Não preencha este campo</label>
+                <input type="text" id="lead-website" name="website" tabindex="-1" autocomplete="off" />
               </div>
 
               <div class="diag-form-group full-width">
@@ -255,6 +260,7 @@
               <p class="diag-results-subtitle" id="results-company-subtitle">
                 Análise baseada nos 6 eixos de inteligência e engenharia da THP.
               </p>
+              <p class="diag-email-status" id="results-email-status" role="status" aria-live="polite"></p>
             </div>
 
             <!-- Score & Radar Visualization Grid -->
@@ -378,105 +384,29 @@
     <script>
       document.addEventListener('DOMContentLoaded', () => {
         // ==========================================
-        // 1. Matriz de Questões dos 6 Eixos
+        // 1. Configuração
         // ==========================================
-        const questions = [
-          {
-            id: 'p1',
-            axisKey: 'processos',
-            axisLabel: 'Processos & Atendimento',
-            category: 'Eixo 1: Processos, Atendimento & Automação',
-            question: 'Como sua empresa lida com o atendimento a clientes/parceiros e tarefas operacionais repetitivas do dia a dia?',
-            options: [
-              { letter: 'A', text: '100% manual por equipe no WhatsApp, telefone ou e-mail; triagem lenta e sem padronização.', score: 0 },
-              { letter: 'B', text: 'Respostas automáticas básicas, mas as rotinas internas ainda exigem digitação repetitiva de dados.', score: 5.5 },
-              { letter: 'C', text: 'Algumas integrações entre canais, porém ainda ocorrem gargalos manuais em horários de pico.', score: 11 },
-              { letter: 'D', text: 'Agentes inteligentes e fluxos automatizados que resolvem demandas de ponta a ponta 24/7.', score: 16.66 }
-            ]
-          },
-          {
-            id: 'p2',
-            axisKey: 'dados',
-            axisLabel: 'Inteligência de Dados',
-            category: 'Eixo 2: Inteligência de Dados & Tomada de Decisão',
-            question: 'Onde e como a diretoria e os gestores acompanham os indicadores-chave (vendas, finanças, estoque)?',
-            options: [
-              { letter: 'A', text: 'Planilhas soltas e descentralizadas; consolidação manual demorada no final do mês.', score: 0 },
-              { letter: 'B', text: 'Relatórios estáticos gerados pelo sistema/ERP, com baixa flexibilidade visual para análise.', score: 5.5 },
-              { letter: 'C', text: 'Painéis em Power BI ou planilhas compartilhadas, mas com atualização manual periódica.', score: 11 },
-              { letter: 'D', text: 'Dashboards em tempo real com fontes de dados unificadas e alertas automáticos de metas.', score: 16.66 }
-            ]
-          },
-          {
-            id: 'p3',
-            axisKey: 'integracao',
-            axisLabel: 'Engenharia & Integrações',
-            category: 'Eixo 3: Softwares, Integrações & Infraestrutura',
-            question: 'Como os sistemas e ferramentas da sua empresa conversam e trocam dados entre si?',
-            options: [
-              { letter: 'A', text: 'Sistemas isolados que não se comunicam; funcionários copiam e colam informações manualmente.', score: 0 },
-              { letter: 'B', text: 'Integrações frágeis ou manuais (importação de arquivos .csv/txt), que frequentemente falham.', score: 5.5 },
-              { letter: 'C', text: 'Softwares conectados via APIs, mas sem customização para os fluxos exclusivos do negócio.', score: 11 },
-              { letter: 'D', text: 'Ecossistema fluido e integrado via APIs robustas ou softwares sob medida para a operação.', score: 16.66 }
-            ]
-          },
-          {
-            id: 'p4',
-            axisKey: 'seguranca',
-            axisLabel: 'Segurança & LGPD',
-            category: 'Eixo 4: Segurança da Informação, LGPD & Continuidade',
-            question: 'Qual é o nível de proteção, governança e conformidade legal dos dados de clientes e arquivos corporativos?',
-            options: [
-              { letter: 'A', text: 'Sem rotina formal de backup, senhas compartilhadas e sem adequação aos requisitos da LGPD.', score: 0 },
-              { letter: 'B', text: 'Backups automáticos básicos, mas sem políticas de acesso por cargo ou termos de confidencialidade.', score: 5.5 },
-              { letter: 'C', text: 'Políticas de segurança ativas e adequação LGPD em andamento, mas sem auditoria periódica.', score: 11 },
-              { letter: 'D', text: 'Dados blindados com criptografia, controle granular de permissões e governança LGPD formal.', score: 16.66 }
-            ]
-          },
-          {
-            id: 'p5',
-            axisKey: 'ia',
-            axisLabel: 'Adoção Prática de IA',
-            category: 'Eixo 5: Adoção Prática de Inteligência Artificial',
-            question: 'Como a inteligência artificial é aplicada hoje na rotina e estratégia da sua empresa?',
-            options: [
-              { letter: 'A', text: 'Não utilizamos, ou apenas uso informal/isolado do ChatGPT por iniciativa individual de funcionários.', score: 0 },
-              { letter: 'B', text: 'Uso de ferramentas prontas de mercado para tarefas pontuais (ex: redação de textos ou resumos).', score: 5.5 },
-              { letter: 'C', text: 'Prompts padronizados e experimentos de IA em alguns fluxos, mas sem modelos proprietários.', score: 11 },
-              { letter: 'D', text: 'Modelos e agentes de IA integrados à infraestrutura interna, operando com autonomia e sigilo.', score: 16.66 }
-            ]
-          },
-          {
-            id: 'p6',
-            axisKey: 'custos',
-            axisLabel: 'Custos & Autonomia',
-            category: 'Eixo 6: Custos de Tecnologia, Eficiência & Dependência',
-            question: 'Como a empresa avalia seus custos recorrentes de software e a flexibilidade técnica das ferramentas atuais?',
-            options: [
-              { letter: 'A', text: 'Custos crescentes com licenças caras e forte dependência de softwares engessados que travam inovações.', score: 0 },
-              { letter: 'B', text: 'Custos razoáveis, porém as ferramentas limitam a criação de novos recursos e integrações.', score: 5.5 },
-              { letter: 'C', text: 'Boa relação custo-benefício, balanceando ferramentas comerciais e adaptações internas.', score: 11 },
-              { letter: 'D', text: 'Infraestrutura altamente eficiente, uso de soluções sob medida/open-source e zero dependência de fornecedor único.', score: 16.66 }
-            ]
-          }
-        ];
+        // Metodologia (perguntas, pontos, níveis e recomendações): fonte única em metodologia.json,
+        // lida também pelo Apps Script que grava o lead e envia o relatório por e-mail.
+        const METODOLOGIA_URL = './metodologia.json';
+        // URL da implantação do Apps Script (Web App). Vazia = não envia (o resultado aparece só na tela).
+        const DIAGNOSTICO_WEBHOOK_URL = '';
+        const WHATSAPP_NUMBER = '5595991205218'; // WhatsApp Comercial Oficial THP
 
         // ==========================================
         // 2. Estado da Aplicação
         // ==========================================
+        let metodologia = null;
+        let questions = [];
         let currentQuestionIndex = 0;
-        const answers = {}; // { p1: { score: 16.66, optionIndex: 3 }, ... }
-        let leadData = { name: '', email: '', company: '', role: '' };
+        const answers = {}; // { p1: { letter: 'A', score: 0, optionIndex: 0 }, ... }
+        let leadData = { name: '', email: '', company: '', role: '', consentContact: false };
 
-        // Telemetria Helper
+        // Telemetria Helper (sem dados pessoais)
         const trackEvent = (eventName, eventProps = {}) => {
           try {
-            if (window.plausible) {
-              window.plausible(eventName, { props: eventProps });
-            }
             window.dataLayer = window.dataLayer || [];
             window.dataLayer.push({ event: eventName, ...eventProps });
-            console.log(`[Telemetry] ${eventName}`, eventProps);
           } catch (e) {
             // silent fail
           }
@@ -499,9 +429,71 @@
 
         const leadForm = document.getElementById('diag-lead-form');
         const btnPrint = document.getElementById('btn-print-report');
+        const emailStatus = document.getElementById('results-email-status');
 
         // ==========================================
-        // 3. Funções de Transição de Telas
+        // 3. Metodologia: carregamento e cálculo
+        // ==========================================
+        const axisMax = (q) => Math.max(...q.options.map(o => o.score));
+
+        const loadMetodologia = fetch(METODOLOGIA_URL, { cache: 'no-cache' })
+          .then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.json();
+          })
+          .then(m => {
+            metodologia = m;
+            questions = m.eixos.map(e => ({
+              id: e.id,
+              axisKey: e.chave,
+              axisLabel: e.rotulo,
+              category: e.categoria,
+              question: e.pergunta,
+              recommendations: e.recomendacoes || {},
+              options: e.alternativas.map(a => ({ letter: a.letra, text: a.texto, score: a.pontos }))
+            }));
+          });
+
+        loadMetodologia.catch(err => {
+          console.warn('[Diagnóstico] Falha ao carregar a metodologia:', err);
+          btnStart.disabled = true;
+          const msg = document.createElement('p');
+          msg.className = 'diag-load-error';
+          msg.setAttribute('role', 'alert');
+          msg.textContent = 'Não foi possível carregar o diagnóstico agora. Recarregue a página em instantes.';
+          btnStart.insertAdjacentElement('afterend', msg);
+        });
+
+        // Nota de 0 a 100: soma dos pontos dividida pelo máximo possível
+        const computeScore = () => {
+          let total = 0;
+          let max = 0;
+          questions.forEach(q => {
+            total += answers[q.id] ? answers[q.id].score : 0;
+            max += axisMax(q);
+          });
+          return max > 0 ? Math.min(100, Math.max(0, Math.round((total / max) * 100))) : 0;
+        };
+
+        const levelFor = (score) =>
+          metodologia.niveis.find(n => score <= n.ate) || metodologia.niveis[metodologia.niveis.length - 1];
+
+        // Até N ações, para os eixos de menor nota que ficaram abaixo do máximo.
+        // Recomendação por letra escolhida, com "*" como padrão do eixo.
+        const roadmapActions = () => {
+          const gaps = questions
+            .map(q => ({ q, ans: answers[q.id], ratio: answers[q.id] ? answers[q.id].score / axisMax(q) : 0 }))
+            .filter(x => x.ratio < 1)
+            .sort((a, b) => a.ratio - b.ratio)
+            .slice(0, metodologia.roadmap.maxAcoes);
+          const actions = gaps
+            .map(x => x.q.recommendations[x.ans ? x.ans.letter : 'A'] || x.q.recommendations['*'])
+            .filter(Boolean);
+          return { actions, hasGaps: gaps.length > 0 };
+        };
+
+        // ==========================================
+        // 4. Transições de Tela e Quiz
         // ==========================================
         const showStep = (stepElement) => {
           [stepIntro, stepQuiz, stepGating, stepResults].forEach(el => el.style.display = 'none');
@@ -509,24 +501,25 @@
           window.scrollTo({ top: stepElement.offsetTop - 100, behavior: 'smooth' });
         };
 
-        // Iniciar Quiz
-        btnStart.addEventListener('click', () => {
+        btnStart.addEventListener('click', async () => {
+          try {
+            await loadMetodologia;
+          } catch (e) {
+            return;
+          }
           currentQuestionIndex = 0;
           backNavContainer.style.display = 'block';
           showStep(stepQuiz);
           renderQuestion(currentQuestionIndex);
-          trackEvent('diagnostico_start');
+          trackEvent('diagnostico_start', { metodologia: metodologia.versao });
         });
 
-        // Renderizar Pergunta Atual
         const renderQuestion = (index) => {
           const q = questions[index];
           questionCategory.textContent = q.category;
           questionText.textContent = q.question;
           stepCounter.textContent = `Pergunta ${index + 1} de ${questions.length}`;
-          
-          const progressPercent = ((index + 1) / questions.length) * 100;
-          progressBar.style.width = `${progressPercent}%`;
+          progressBar.style.width = `${((index + 1) / questions.length) * 100}%`;
 
           optionsContainer.innerHTML = '';
 
@@ -535,34 +528,27 @@
             const optBtn = document.createElement('button');
             optBtn.type = 'button';
             optBtn.className = `diag-option-item ${isSelected ? 'selected' : ''}`;
-            optBtn.innerHTML = `
-              <div class="diag-option-letter">${opt.letter}</div>
-              <p class="diag-option-text">${opt.text}</p>
-            `;
+
+            const letterEl = document.createElement('div');
+            letterEl.className = 'diag-option-letter';
+            letterEl.textContent = opt.letter;
+            const textEl = document.createElement('p');
+            textEl.className = 'diag-option-text';
+            textEl.textContent = opt.text;
+            optBtn.append(letterEl, textEl);
 
             optBtn.addEventListener('click', () => {
-              // Highlight selection
               Array.from(optionsContainer.children).forEach(child => child.classList.remove('selected'));
               optBtn.classList.add('selected');
 
-              answers[q.id] = {
-                axisKey: q.axisKey,
-                axisLabel: q.axisLabel,
-                score: opt.score,
-                optionIndex: optIdx,
-                optionLetter: opt.letter,
-                optionText: opt.text
-              };
-
+              answers[q.id] = { letter: opt.letter, score: opt.score, optionIndex: optIdx };
               trackEvent(`step_${index + 1}_answered`, { axis: q.axisKey, letter: opt.letter });
 
-              // Auto-advance with smooth slight delay
               setTimeout(() => {
                 if (currentQuestionIndex < questions.length - 1) {
                   currentQuestionIndex++;
                   renderQuestion(currentQuestionIndex);
                 } else {
-                  // Reached end of questions -> Go to Lead Gating
                   showStep(stepGating);
                   trackEvent('gating_viewed');
                 }
@@ -573,7 +559,6 @@
           });
         };
 
-        // Botão Voltar no Quiz
         btnQuizBack.addEventListener('click', () => {
           if (currentQuestionIndex > 0) {
             currentQuestionIndex--;
@@ -585,8 +570,60 @@
         });
 
         // ==========================================
-        // 4. Submissão do Lead & Geração do Dashboard
+        // 5. Envio do Lead e Resultado
         // ==========================================
+        const setEmailStatus = (text, kind) => {
+          if (!emailStatus) return;
+          emailStatus.textContent = text;
+          emailStatus.className = `diag-email-status ${kind || ''}`.trim();
+        };
+
+        // O Apps Script recebe só as letras escolhidas e recalcula tudo a partir da metodologia publicada.
+        const sendLead = async (lead) => {
+          if (!DIAGNOSTICO_WEBHOOK_URL) {
+            setEmailStatus('Para guardar este relatório, use o botão "Baixar Relatório Executivo (PDF)" abaixo.', 'is-info');
+            return;
+          }
+          setEmailStatus('Enviando o relatório para o seu e-mail...', 'is-pending');
+
+          const respostas = {};
+          questions.forEach(q => { if (answers[q.id]) respostas[q.id] = answers[q.id].letter; });
+
+          const body = {
+            metodologiaVersao: metodologia.versao,
+            nome: lead.name,
+            email: lead.email,
+            empresa: lead.company,
+            cargo: lead.role,
+            autorizaContatoComercial: lead.consentContact,
+            respostas,
+            website: document.getElementById('lead-website').value // armadilha anti-robô
+          };
+
+          try {
+            // text/plain evita a verificação prévia de CORS; o Apps Script lê o corpo como texto
+            const res = await fetch(DIAGNOSTICO_WEBHOOK_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            if (data.ok && data.emailEnviado) {
+              setEmailStatus(`📧 Enviamos uma cópia deste relatório para ${lead.email}.`, 'is-ok');
+              trackEvent('lead_email', { email_status: 'enviado' });
+            } else if (data.ok) {
+              setEmailStatus('Recebemos o seu diagnóstico. Se o e-mail não chegar, use o botão "Baixar Relatório Executivo (PDF)" abaixo.', 'is-info');
+              trackEvent('lead_email', { email_status: data.motivo || 'nao_enviado' });
+            } else {
+              throw new Error(data.erro || 'falha');
+            }
+          } catch (err) {
+            console.warn('[Diagnóstico] Falha no envio:', err);
+            setEmailStatus('Não conseguimos enviar o relatório por e-mail agora. Use o botão "Baixar Relatório Executivo (PDF)" abaixo para guardá-lo.', 'is-warn');
+            trackEvent('lead_email', { email_status: 'erro' });
+          }
+        };
+
         leadForm.addEventListener('submit', (e) => {
           e.preventDefault();
 
@@ -595,291 +632,124 @@
             email: document.getElementById('lead-email').value.trim(),
             company: document.getElementById('lead-company').value.trim(),
             role: document.getElementById('lead-role').value.trim(),
-            consentContact: document.getElementById('lead-consent-contact').checked,
-            submittedAt: new Date().toISOString()
+            consentContact: document.getElementById('lead-consent-contact').checked
           };
 
-          // Calcular Pontuação Geral e por Eixo
-          const totalScore = Math.round(Object.values(answers).reduce((acc, curr) => acc + curr.score, 0));
-          const normalizedScore = Math.min(100, Math.max(0, totalScore));
-
-          // Determinar Nível
-          // Determinar Nível
-          let nivelTexto = 'Nível 2 · Estruturação em Andamento (TRL 3-4)';
-          if (normalizedScore <= 40) nivelTexto = 'Nível 1 · Operação Manual & Reativa (TRL 1-2)';
-          else if (normalizedScore <= 75) nivelTexto = 'Nível 2 · Estruturação em Andamento (TRL 3-4)';
-          else nivelTexto = 'Nível 3 · Pronta para Escala & IA (TRL 5-8)';
-
-          // Montar Scores por Eixo e Identificar Gargalos
-          const scoresPorEixo = {};
-          const eixoArray = [];
-          questions.forEach(q => {
-            const score = answers[q.id] ? answers[q.id].score : 0;
-            scoresPorEixo[q.axisKey] = score;
-            eixoArray.push({ label: q.axisLabel, score: score });
-          });
-          
-          // Ordenar e extrair os 2 maiores gargalos (menores notas)
-          eixoArray.sort((a, b) => a.score - b.score);
-          const gargalosIdentificados = [eixoArray[0].label, eixoArray[1].label];
-
-          // Montar Payload Completo em JSON
-          const payload = {
-            nome: leadData.name,
-            email: leadData.email,
-            empresa: leadData.company,
-            cargo: leadData.role,
-            autorizaContatoComercial: leadData.consentContact,
-            scoreTotal: normalizedScore,
-            nivel: nivelTexto,
-            scoresPorEixo: scoresPorEixo,
-            gargalosIdentificados: gargalosIdentificados,
-            respostasDetalhadas: answers,
-            metadata: {
-              source: 'diagnostico_maturidade',
-              dataEnvio: new Date().toLocaleString('pt-BR'),
-              userAgent: navigator.userAgent
-            }
-          };
-
-          // Salvar localmente como fallback de segurança
-          try {
-            localStorage.setItem('thp_last_diagnostic', JSON.stringify(payload));
-          } catch (err) {
-            console.warn('localStorage error:', err);
-          }
-
-          // Disparo assíncrono para o Google Apps Script Webhook com mode: 'no-cors'
-          const GOOGLE_SCRIPT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzrckLOUeKdzs-Q-UD-ibU4mFbKLyef0K1790YYd6P1lUlsyuGY0ndi3rAZ5m7oXJ7bHA/exec';
-          
-          try {
-            fetch(GOOGLE_SCRIPT_WEBHOOK_URL, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify(payload)
-            }).catch(err => {
-              console.log('[Webhook] Dispatched in background (no-cors)');
-            });
-          } catch (fetchErr) {
-            console.warn('[Webhook] Fetch error:', fetchErr);
-          }
-
-          trackEvent('lead_submitted', { score: normalizedScore });
-
-          // Imediatamente avançar o usuário para o Dashboard de Resultados (Etapa 8)
-          renderResults(normalizedScore, leadData);
+          const score = computeScore();
+          trackEvent('lead_submitted', { score, consent_contact: leadData.consentContact });
+          renderResults(score, leadData);
           showStep(stepResults);
+          sendLead(leadData);
         });
 
-        // ==========================================
-        // 5. Renderização dos Resultados & Radar SVG
-        // ==========================================
         const renderResults = (score, lead) => {
-          // Atualizar textos do score
+          const level = levelFor(score);
+
           document.getElementById('results-score-num').textContent = `${score}/100`;
           document.getElementById('results-company-subtitle').textContent = `Relatório exclusivo preparado para ${lead.name} (${lead.company}) · ${lead.role}`;
-          
-          // Print Headers
           document.getElementById('print-company-name').textContent = `Empresa: ${lead.company} (${lead.name} - ${lead.role})`;
           document.getElementById('print-date').textContent = `Data: ${new Date().toLocaleDateString('pt-BR')}`;
 
           const levelBadge = document.getElementById('results-level-badge');
-          const levelTitle = document.getElementById('results-level-title');
-          const levelDesc = document.getElementById('results-level-desc');
+          levelBadge.className = `diag-level-badge ${level.classe || ''}`.trim();
+          levelBadge.textContent = level.nome;
+          document.getElementById('results-level-title').textContent = level.titulo;
+          document.getElementById('results-level-desc').textContent = level.descricao;
 
-          // Determinar Nível Visual
-          levelBadge.className = 'diag-level-badge';
-          if (score <= 40) {
-            levelBadge.classList.add('level-1');
-            levelBadge.textContent = 'Nível 1 · Operação Manual & Reativa (TRL 1-2)';
-            levelTitle.textContent = 'Prioridade: Estancar Ineficiências Manuais e Riscos';
-            levelDesc.textContent = 'Alto risco de retrabalho, perda de dados e dependência humana. Sua operação depende fortemente de planilhas e intervenção braçal. Recomendamos foco imediato em escopo fechado e automação de triagem.';
-          } else if (score <= 75) {
-            levelBadge.classList.add('level-2');
-            levelBadge.textContent = 'Nível 2 · Estruturação em Andamento (TRL 3-4)';
-            levelTitle.textContent = 'Prioridade: Integração de Sistemas e Centralização';
-            levelDesc.textContent = 'Sua empresa utiliza softwares e ferramentas digitais, porém isoladas em silos departamentais. A prioridade é conectar as ferramentas via APIs seguras e eliminar tarefas duplicadas.';
-          } else {
-            levelBadge.classList.add('level-3');
-            levelBadge.textContent = 'Nível 3 · Pronta para Escala & IA (TRL 5-8)';
-            levelTitle.textContent = 'Prioridade: Automação Profunda e Modelos Preditivos';
-            levelDesc.textContent = 'Excelente maturidade técnica e processos estruturados! O foco agora é implementar agentes autônomos de IA, visão computacional e painéis executivos em tempo real para acelerar ganhos de escala.';
-          }
-
-          // Gerar Gráfico Radar Dinâmico em SVG
           generateRadarChart();
-
-          // Gerar Roadmap com base nos 2 eixos com menor nota
           generateRoadmap(score, lead);
 
-          // Monta o link do WhatsApp com mensagem pronta contendo os dados do lead:
-          const whatsappNumber = "5595991205218"; // WhatsApp Comercial Oficial THP
           const whatsappMsg = encodeURIComponent(
-            `Olá! Sou ${lead.name} da empresa ${lead.company}. Realizei o Diagnóstico de Maturidade Digital na THP e obtive o score ${score}/100 (${levelBadge.textContent}). Gostaria de conversar sobre as ações recomendadas no meu roadmap.`
+            `Olá! Sou ${lead.name} da empresa ${lead.company}. Realizei o Diagnóstico de Maturidade Digital na THP e obtive o score ${score}/100 (${level.nome}). Gostaria de conversar sobre as ações recomendadas no meu roadmap.`
           );
           const btnWhatsapp = document.getElementById('btn-whatsapp-advisor');
-          if (btnWhatsapp) {
-            btnWhatsapp.href = `https://wa.me/${whatsappNumber}?text=${whatsappMsg}`;
-          }
+          if (btnWhatsapp) btnWhatsapp.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMsg}`;
         };
 
-        // Gerador de Gráfico Radar em SVG
+        // Gráfico Radar em SVG
         const generateRadarChart = () => {
           const svg = document.getElementById('radar-chart-svg');
           const size = 340;
           const center = size / 2;
           const radius = 105;
-          const totalAxes = questions.length; // 6 eixos
-
-          // Coletar notas normalizadas de 0 a 1 por eixo
-          const axisScores = questions.map(q => {
-            const ans = answers[q.id];
-            const rawScore = ans ? ans.score : 0;
-            return {
-              key: q.axisKey,
-              label: q.axisLabel,
-              normalizedRatio: Math.max(0.15, rawScore / 16.66) // min 15% para visualização clara
-            };
-          });
-
-          // Gerar teia de fundo (Grid concêntrico)
-          let gridHtml = '';
-          const levels = [0.25, 0.5, 0.75, 1.0];
-          levels.forEach(lvl => {
-            const points = [];
-            for (let i = 0; i < totalAxes; i++) {
-              const angle = (Math.PI * 2 / totalAxes) * i - Math.PI / 2;
-              const r = radius * lvl;
-              const x = center + r * Math.cos(angle);
-              const y = center + r * Math.sin(angle);
-              points.push(`${x},${y}`);
-            }
-            gridHtml += `<polygon points="${points.join(' ')}" class="diag-radar-grid" />`;
-          });
-
-          // Gerar eixos radiais e labels
-          let axesHtml = '';
-          let polyPoints = [];
-          let nodesHtml = '';
-
-          for (let i = 0; i < totalAxes; i++) {
+          const totalAxes = questions.length;
+          const ns = 'http://www.w3.org/2000/svg';
+          const el = (tag, attrs) => {
+            const node = document.createElementNS(ns, tag);
+            Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+            return node;
+          };
+          const point = (i, r) => {
             const angle = (Math.PI * 2 / totalAxes) * i - Math.PI / 2;
-            const endX = center + radius * Math.cos(angle);
-            const endY = center + radius * Math.sin(angle);
-            axesHtml += `<line x1="${center}" y1="${center}" x2="${endX}" y2="${endY}" class="diag-radar-axis" />`;
-
-            // Label Position
-            const labelDist = radius + 28;
-            const labelX = center + labelDist * Math.cos(angle);
-            const labelY = center + labelDist * Math.sin(angle) + 4;
-            const textAnchor = Math.abs(Math.cos(angle)) < 0.2 ? 'middle' : (Math.cos(angle) > 0 ? 'start' : 'end');
-            axesHtml += `<text x="${labelX}" y="${labelY}" text-anchor="${textAnchor}" class="diag-radar-label">${axisScores[i].label}</text>`;
-
-            // Polygon point for user score
-            const scoreR = radius * axisScores[i].normalizedRatio;
-            const scoreX = center + scoreR * Math.cos(angle);
-            const scoreY = center + scoreR * Math.sin(angle);
-            polyPoints.push(`${scoreX},${scoreY}`);
-            nodesHtml += `<circle cx="${scoreX}" cy="${scoreY}" r="4" class="diag-radar-node" />`;
-          }
-
-          svg.innerHTML = `
-            ${gridHtml}
-            ${axesHtml}
-            <polygon points="${polyPoints.join(' ')}" class="diag-radar-poly" />
-            ${nodesHtml}
-          `;
-        };
-
-        // Gerador de Roadmap Customizado e CTA de Vendas
-        const generateRoadmap = (score, lead) => {
-          const container = document.getElementById('roadmap-cards-container');
-          
-          // Ordenar eixos por menor pontuação (maior gargalo)
-          const sortedAxes = questions.map(q => {
-            const ans = answers[q.id];
-            return {
-              key: q.axisKey,
-              label: q.axisLabel,
-              score: ans ? ans.score : 0
-            };
-          }).sort((a, b) => a.score - b.score);
-
-          // Recomendações personalizadas por eixo
-          const roadmapDatabase = {
-            processos: {
-              badge: 'Ação para Processos',
-              title: 'Automação de Triagem & Atendimento WhatsApp 24/7',
-              desc: 'Implementar agentes inteligentes nos canais de entrada para triar pedidos, documentos e dúvidas frequentes, liberando sua equipe das tarefas repetitivas.'
-            },
-            dados: {
-              badge: 'Ação para Inteligência de Dados',
-              title: 'Centralização de Painéis & Dashboards em Tempo Real',
-              desc: 'Eliminar a dependência de planilhas manuais criando um painel executivo automatizado que consolida vendas, finanças e metas direto no celular da diretoria.'
-            },
-            integracao: {
-              badge: 'Ação para Integrações',
-              title: 'Conexão Fluida de Sistemas & Eliminação de Retrabalho',
-              desc: 'Construir conectores e APIs entre seus softwares legados para que os dados fluam automaticamente sem necessidade de digitação dupla.'
-            },
-            seguranca: {
-              badge: 'Ação para Segurança & LGPD',
-              title: 'Blindagem de Dados Corporativos & Governança LGPD',
-              desc: 'Adotar rotinas de backup criptografado, controle granular de permissões por cargo e adequação prática para evitar vazamentos e multas da LGPD.'
-            },
-            ia: {
-              badge: 'Ação para Inteligência Artificial',
-              title: 'Implementação de IA Aplicada com Privacidade Soberana',
-              desc: 'Integrar modelos de IA diretamente na infraestrutura da sua empresa para sumarização de documentos, OCR fiscal e suporte sem expor dados confidenciais.'
-            },
-            custos: {
-              badge: 'Ação para Eficiência & Custos',
-              title: 'Auditoria de Licenças & Migração para Soluções Sob Medida',
-              desc: 'Substituir mensalidades caras de softwares de terceiros por módulos customizados e open-source de alta performance desenvolvidos sob medida.'
-            }
+            return [center + r * Math.cos(angle), center + r * Math.sin(angle), angle];
           };
 
-          // Até 3 ações, só para os eixos que ficaram abaixo da nota máxima
-          const MAX_AXIS_SCORE = 16.66;
-          const gapAxes = sortedAxes.filter(a => a.score < MAX_AXIS_SCORE).slice(0, 3);
+          svg.textContent = '';
 
-          const selectedActions = gapAxes.length
-            ? gapAxes.map(a => roadmapDatabase[a.key])
-            : [{
-                badge: 'Próximo Passo',
-                title: 'Escalar o que já funciona',
-                desc: 'Sua operação marcou o nível mais alto em todos os eixos. O próximo passo é medir o retorno do que já está implantado e identificar onde novos modelos e automações geram ganho de escala.'
-              }];
+          [0.25, 0.5, 0.75, 1.0].forEach(lvl => {
+            const pts = questions.map((_, i) => point(i, radius * lvl).slice(0, 2).join(',')).join(' ');
+            svg.appendChild(el('polygon', { points: pts, class: 'diag-radar-grid' }));
+          });
+
+          const polyPoints = [];
+          const nodes = [];
+          questions.forEach((q, i) => {
+            const [endX, endY, angle] = point(i, radius);
+            svg.appendChild(el('line', { x1: center, y1: center, x2: endX, y2: endY, class: 'diag-radar-axis' }));
+
+            const [lx, ly] = point(i, radius + 28);
+            const anchor = Math.abs(Math.cos(angle)) < 0.2 ? 'middle' : (Math.cos(angle) > 0 ? 'start' : 'end');
+            const label = el('text', { x: lx, y: ly + 4, 'text-anchor': anchor, class: 'diag-radar-label' });
+            label.textContent = q.axisLabel;
+            svg.appendChild(label);
+
+            const ratio = Math.max(0.15, (answers[q.id] ? answers[q.id].score : 0) / axisMax(q)); // mín. 15% para visualização
+            const [sx, sy] = point(i, radius * ratio);
+            polyPoints.push(`${sx},${sy}`);
+            nodes.push(el('circle', { cx: sx, cy: sy, r: 4, class: 'diag-radar-node' }));
+          });
+
+          svg.appendChild(el('polygon', { points: polyPoints.join(' '), class: 'diag-radar-poly' }));
+          nodes.forEach(n => svg.appendChild(n));
+        };
+
+        // Roadmap e CTA de conversa
+        const generateRoadmap = (score, lead) => {
+          const container = document.getElementById('roadmap-cards-container');
+          const { actions, hasGaps } = roadmapActions();
+          const selected = hasGaps && actions.length ? actions : [metodologia.roadmap.semLacunas];
 
           const titleEl = document.getElementById('roadmap-title-text');
           if (titleEl) {
-            titleEl.textContent = gapAxes.length
-              ? `Roadmap Prioritário Recomendado (${gapAxes.length} ${gapAxes.length === 1 ? 'Ação Imediata' : 'Ações Imediatas'})`
+            titleEl.textContent = hasGaps
+              ? `Roadmap Prioritário Recomendado (${selected.length} ${selected.length === 1 ? 'Ação Imediata' : 'Ações Imediatas'})`
               : 'Roadmap Recomendado';
           }
 
-          container.innerHTML = selectedActions.map((item, idx) => `
-            <div class="diag-roadmap-card">
-              <span class="diag-roadmap-badge">Etapa ${idx + 1} · ${item.badge}</span>
-              <h4>${item.title}</h4>
-              <p>${item.desc}</p>
-            </div>
-          `).join('');
+          container.textContent = '';
+          selected.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'diag-roadmap-card';
+            const badge = document.createElement('span');
+            badge.className = 'diag-roadmap-badge';
+            badge.textContent = `Etapa ${idx + 1} · ${item.selo}`;
+            const h4 = document.createElement('h4');
+            h4.textContent = item.titulo;
+            const p = document.createElement('p');
+            p.textContent = item.descricao;
+            card.append(badge, h4, p);
+            container.appendChild(card);
+          });
 
-          // Remover CTA antigo se houver
           const oldCta = document.getElementById('diag-wpp-cta');
           if (oldCta) oldCta.remove();
 
-          // Adicionar CTA Comercial pós-roadmap
           const msg = encodeURIComponent(`Olá! Acabei de rodar o Diagnóstico de Maturidade Digital da ${lead.company} (Score: ${score}/100) e gostaria de agendar a sessão de 20 minutos.`);
           const ctaHtml = `
             <div id="diag-wpp-cta" style="margin-top: 2rem; background: rgba(18, 58, 115, 0.4); border: 1px solid rgba(246, 139, 35, 0.35); padding: 1.5rem; border-radius: 12px; text-align: center;">
               <h4 style="font-family: var(--font-heading); color: var(--color-text-primary); margin: 0 0 0.5rem 0; font-size: 1.15rem;">Agende sua Sessão Técnica Gratuita de 20 Minutos</h4>
               <p style="color: var(--color-text-secondary); font-size: 0.95rem; margin: 0 0 1.25rem 0;">Nossos especialistas vão analisar este relatório com você, detalhando a arquitetura necessária e os potenciais de ROI para seu momento.</p>
-              <a href="https://wa.me/5595991205218?text=${msg}" target="_blank" style="background: var(--gradient-brand); color: #fff; text-decoration: none; padding: 0.75rem 1.5rem; font-weight: 600; font-size: 0.95rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s ease;">
+              <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener" style="background: var(--gradient-brand); color: #fff; text-decoration: none; padding: 0.75rem 1.5rem; font-weight: 600; font-size: 0.95rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s ease;">
                 Falar com Especialista ↗
               </a>
             </div>

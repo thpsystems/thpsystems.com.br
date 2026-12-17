@@ -1,0 +1,253 @@
+{
+  "versao": "1",
+  "descricao": "Metodologia do Diagnóstico de Maturidade Digital & IA da THP. Fonte única para o site e para o envio do relatório por e-mail.",
+  "eixos": [
+    {
+      "id": "p1",
+      "chave": "processos",
+      "rotulo": "Processos & Atendimento",
+      "categoria": "Eixo 1: Processos, Atendimento & Automação",
+      "pergunta": "Como sua empresa lida com o atendimento a clientes/parceiros e tarefas operacionais repetitivas do dia a dia?",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "100% manual por equipe no WhatsApp, telefone ou e-mail; triagem lenta e sem padronização.",
+          "pontos": 0
+        },
+        {
+          "letra": "B",
+          "texto": "Respostas automáticas básicas, mas as rotinas internas ainda exigem digitação repetitiva de dados.",
+          "pontos": 5.5
+        },
+        {
+          "letra": "C",
+          "texto": "Algumas integrações entre canais, porém ainda ocorrem gargalos manuais em horários de pico.",
+          "pontos": 11
+        },
+        {
+          "letra": "D",
+          "texto": "Agentes inteligentes e fluxos automatizados que resolvem demandas de ponta a ponta 24/7.",
+          "pontos": 16.66
+        }
+      ],
+      "recomendacoes": {
+        "*": {
+          "selo": "Ação para Processos",
+          "titulo": "Automação de Triagem & Atendimento WhatsApp 24/7",
+          "descricao": "Implementar agentes inteligentes nos canais de entrada para triar pedidos, documentos e dúvidas frequentes, liberando sua equipe das tarefas repetitivas."
+        }
+      }
+    },
+    {
+      "id": "p2",
+      "chave": "dados",
+      "rotulo": "Inteligência de Dados",
+      "categoria": "Eixo 2: Inteligência de Dados & Tomada de Decisão",
+      "pergunta": "Onde e como a diretoria e os gestores acompanham os indicadores-chave (vendas, finanças, estoque)?",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Planilhas soltas e descentralizadas; consolidação manual demorada no final do mês.",
+          "pontos": 0
+        },
+        {
+          "letra": "B",
+          "texto": "Relatórios estáticos gerados pelo sistema/ERP, com baixa flexibilidade visual para análise.",
+          "pontos": 5.5
+        },
+        {
+          "letra": "C",
+          "texto": "Painéis em Power BI ou planilhas compartilhadas, mas com atualização manual periódica.",
+          "pontos": 11
+        },
+        {
+          "letra": "D",
+          "texto": "Dashboards em tempo real com fontes de dados unificadas e alertas automáticos de metas.",
+          "pontos": 16.66
+        }
+      ],
+      "recomendacoes": {
+        "*": {
+          "selo": "Ação para Inteligência de Dados",
+          "titulo": "Centralização de Painéis & Dashboards em Tempo Real",
+          "descricao": "Eliminar a dependência de planilhas manuais criando um painel executivo automatizado que consolida vendas, finanças e metas direto no celular da diretoria."
+        }
+      }
+    },
+    {
+      "id": "p3",
+      "chave": "integracao",
+      "rotulo": "Engenharia & Integrações",
+      "categoria": "Eixo 3: Softwares, Integrações & Infraestrutura",
+      "pergunta": "Como os sistemas e ferramentas da sua empresa conversam e trocam dados entre si?",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Sistemas isolados que não se comunicam; funcionários copiam e colam informações manualmente.",
+          "pontos": 0
+        },
+        {
+          "letra": "B",
+          "texto": "Integrações frágeis ou manuais (importação de arquivos .csv/txt), que frequentemente falham.",
+          "pontos": 5.5
+        },
+        {
+          "letra": "C",
+          "texto": "Softwares conectados via APIs, mas sem customização para os fluxos exclusivos do negócio.",
+          "pontos": 11
+        },
+        {
+          "letra": "D",
+          "texto": "Ecossistema fluido e integrado via APIs robustas ou softwares sob medida para a operação.",
+          "pontos": 16.66
+        }
+      ],
+      "recomendacoes": {
+        "*": {
+          "selo": "Ação para Integrações",
+          "titulo": "Conexão Fluida de Sistemas & Eliminação de Retrabalho",
+          "descricao": "Construir conectores e APIs entre seus softwares legados para que os dados fluam automaticamente sem necessidade de digitação dupla."
+        }
+      }
+    },
+    {
+      "id": "p4",
+      "chave": "seguranca",
+      "rotulo": "Segurança & LGPD",
+      "categoria": "Eixo 4: Segurança da Informação, LGPD & Continuidade",
+      "pergunta": "Qual é o nível de proteção, governança e conformidade legal dos dados de clientes e arquivos corporativos?",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Sem rotina formal de backup, senhas compartilhadas e sem adequação aos requisitos da LGPD.",
+          "pontos": 0
+        },
+        {
+          "letra": "B",
+          "texto": "Backups automáticos básicos, mas sem políticas de acesso por cargo ou termos de confidencialidade.",
+          "pontos": 5.5
+        },
+        {
+          "letra": "C",
+          "texto": "Políticas de segurança ativas e adequação LGPD em andamento, mas sem auditoria periódica.",
+          "pontos": 11
+        },
+        {
+          "letra": "D",
+          "texto": "Dados blindados com criptografia, controle granular de permissões e governança LGPD formal.",
+          "pontos": 16.66
+        }
+      ],
+      "recomendacoes": {
+        "*": {
+          "selo": "Ação para Segurança & LGPD",
+          "titulo": "Blindagem de Dados Corporativos & Governança LGPD",
+          "descricao": "Adotar rotinas de backup criptografado, controle granular de permissões por cargo e adequação prática para evitar vazamentos e multas da LGPD."
+        }
+      }
+    },
+    {
+      "id": "p5",
+      "chave": "ia",
+      "rotulo": "Adoção Prática de IA",
+      "categoria": "Eixo 5: Adoção Prática de Inteligência Artificial",
+      "pergunta": "Como a inteligência artificial é aplicada hoje na rotina e estratégia da sua empresa?",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Não utilizamos, ou apenas uso informal/isolado do ChatGPT por iniciativa individual de funcionários.",
+          "pontos": 0
+        },
+        {
+          "letra": "B",
+          "texto": "Uso de ferramentas prontas de mercado para tarefas pontuais (ex: redação de textos ou resumos).",
+          "pontos": 5.5
+        },
+        {
+          "letra": "C",
+          "texto": "Prompts padronizados e experimentos de IA em alguns fluxos, mas sem modelos proprietários.",
+          "pontos": 11
+        },
+        {
+          "letra": "D",
+          "texto": "Modelos e agentes de IA integrados à infraestrutura interna, operando com autonomia e sigilo.",
+          "pontos": 16.66
+        }
+      ],
+      "recomendacoes": {
+        "*": {
+          "selo": "Ação para Inteligência Artificial",
+          "titulo": "Implementação de IA Aplicada com Privacidade Soberana",
+          "descricao": "Integrar modelos de IA diretamente na infraestrutura da sua empresa para sumarização de documentos, OCR fiscal e suporte sem expor dados confidenciais."
+        }
+      }
+    },
+    {
+      "id": "p6",
+      "chave": "custos",
+      "rotulo": "Custos & Autonomia",
+      "categoria": "Eixo 6: Custos de Tecnologia, Eficiência & Dependência",
+      "pergunta": "Como a empresa avalia seus custos recorrentes de software e a flexibilidade técnica das ferramentas atuais?",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Custos crescentes com licenças caras e forte dependência de softwares engessados que travam inovações.",
+          "pontos": 0
+        },
+        {
+          "letra": "B",
+          "texto": "Custos razoáveis, porém as ferramentas limitam a criação de novos recursos e integrações.",
+          "pontos": 5.5
+        },
+        {
+          "letra": "C",
+          "texto": "Boa relação custo-benefício, balanceando ferramentas comerciais e adaptações internas.",
+          "pontos": 11
+        },
+        {
+          "letra": "D",
+          "texto": "Infraestrutura altamente eficiente, uso de soluções sob medida/open-source e zero dependência de fornecedor único.",
+          "pontos": 16.66
+        }
+      ],
+      "recomendacoes": {
+        "*": {
+          "selo": "Ação para Eficiência & Custos",
+          "titulo": "Auditoria de Licenças & Migração para Soluções Sob Medida",
+          "descricao": "Substituir mensalidades caras de softwares de terceiros por módulos customizados e open-source de alta performance desenvolvidos sob medida."
+        }
+      }
+    }
+  ],
+  "niveis": [
+    {
+      "ate": 40,
+      "classe": "level-1",
+      "nome": "Nível 1 · Operação Manual & Reativa (TRL 1-2)",
+      "titulo": "Prioridade: Estancar Ineficiências Manuais e Riscos",
+      "descricao": "Alto risco de retrabalho, perda de dados e dependência humana. Sua operação depende fortemente de planilhas e intervenção braçal. Recomendamos foco imediato em escopo fechado e automação de triagem."
+    },
+    {
+      "ate": 75,
+      "classe": "level-2",
+      "nome": "Nível 2 · Estruturação em Andamento (TRL 3-4)",
+      "titulo": "Prioridade: Integração de Sistemas e Centralização",
+      "descricao": "Sua empresa utiliza softwares e ferramentas digitais, porém isoladas em silos departamentais. A prioridade é conectar as ferramentas via APIs seguras e eliminar tarefas duplicadas."
+    },
+    {
+      "ate": 100,
+      "classe": "level-3",
+      "nome": "Nível 3 · Pronta para Escala & IA (TRL 5-8)",
+      "titulo": "Prioridade: Automação Profunda e Modelos Preditivos",
+      "descricao": "Excelente maturidade técnica e processos estruturados! O foco agora é implementar agentes autônomos de IA, visão computacional e painéis executivos em tempo real para acelerar ganhos de escala."
+    }
+  ],
+  "roadmap": {
+    "maxAcoes": 3,
+    "semLacunas": {
+      "selo": "Próximo Passo",
+      "titulo": "Escalar o que já funciona",
+      "descricao": "Sua operação marcou o nível mais alto em todos os eixos. O próximo passo é medir o retorno do que já está implantado e identificar onde novos modelos e automações geram ganho de escala."
+    }
+  }
+}

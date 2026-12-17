@@ -2845,3 +2845,35 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Enterprise: 4 cards em grade 2x2 (evita card sozinho na última linha) */
+@media (min-width: 720px) {
+  #solucoes-enterprise .eixos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.portfolio-footer-note {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.portfolio-footer-note a {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* Mobile: botão de tema menor e rodapé com folga para não ficar coberto */
+@media (max-width: 768px) {
+  #theme-toggle {
+    width: 44px;
+    height: 44px;
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .footer {
+    padding-bottom: 5rem;
+  }
+}

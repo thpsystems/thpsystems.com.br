@@ -228,7 +228,7 @@
                   </svg>
                 </button>
                 <p class="diag-privacy-notice">
-                  🔒 Respeitamos sua privacidade. Seus dados estão protegidos sob a LGPD e nunca serão compartilhados.
+                  🔒 Usamos seus dados apenas para gerar e enviar este relatório e para retornar o contato sobre ele, conforme a LGPD e a nossa <a href="../privacidade/">Política de Privacidade</a>. Não vendemos nem repassamos seus dados a terceiros para outros fins.
                 </p>
               </div>
             </form>
@@ -264,7 +264,7 @@
 
               <!-- Right: Dynamic SVG Radar Chart -->
               <div class="diag-radar-svg-container">
-                <svg viewBox="0 0 340 340" class="diag-radar-svg" id="radar-chart-svg" aria-label="Gráfico Radar de Maturidade por Eixo">
+                <svg viewBox="-95 0 530 340" class="diag-radar-svg" id="radar-chart-svg" aria-label="Gráfico Radar de Maturidade por Eixo">
                   <!-- Generated dynamically in JavaScript -->
                 </svg>
               </div>
@@ -273,7 +273,7 @@
             <!-- Dynamic Roadmap Section -->
             <div class="diag-roadmap-section">
               <h3 class="diag-roadmap-title">
-                🚀 Roadmap Prioritário Recomendado (3 Ações Imediatas)
+                🚀 <span id="roadmap-title-text">Roadmap Prioritário Recomendado</span>
               </h3>
               <div class="diag-roadmap-grid" id="roadmap-cards-container">
                 <!-- Injected dynamically based on lowest scores -->
@@ -319,7 +319,7 @@
               Converse com nossos especialistas para implementar as soluções recomendadas no seu roadmap e acelerar a maturidade digital do seu negócio.
             </p>
             <div class="cta-actions">
-              <a href="../contato/" class="btn btn-primary">
+              <a href="../contato/?ref=diagnostico" class="btn btn-primary">
                 Fale Conosco ↗
               </a>
               <a href="../#solucoes-enterprise" class="btn btn-secondary">
@@ -655,7 +655,7 @@
             console.warn('[Webhook] Fetch error:', fetchErr);
           }
 
-          trackEvent('lead_submitted', { score: normalizedScore, company: leadData.company });
+          trackEvent('lead_submitted', { score: normalizedScore });
 
           // Imediatamente avançar o usuário para o Dashboard de Resultados (Etapa 8)
           renderResults(normalizedScore, leadData);
@@ -830,16 +830,24 @@
             }
           };
 
-          // Pegar as 2 piores áreas + 1 recomendação de aceleração
-          const primaryPillar = sortedAxes[0].key;
-          const secondaryPillar = sortedAxes[1].key;
-          const tertiaryPillar = sortedAxes[2].key;
+          // Até 3 ações, só para os eixos que ficaram abaixo da nota máxima
+          const MAX_AXIS_SCORE = 16.66;
+          const gapAxes = sortedAxes.filter(a => a.score < MAX_AXIS_SCORE).slice(0, 3);
 
-          const selectedActions = [
-            roadmapDatabase[primaryPillar],
-            roadmapDatabase[secondaryPillar],
-            roadmapDatabase[tertiaryPillar]
-          ];
+          const selectedActions = gapAxes.length
+            ? gapAxes.map(a => roadmapDatabase[a.key])
+            : [{
+                badge: 'Próximo Passo',
+                title: 'Escalar o que já funciona',
+                desc: 'Sua operação marcou o nível mais alto em todos os eixos. O próximo passo é medir o retorno do que já está implantado e identificar onde novos modelos e automações geram ganho de escala.'
+              }];
+
+          const titleEl = document.getElementById('roadmap-title-text');
+          if (titleEl) {
+            titleEl.textContent = gapAxes.length
+              ? `Roadmap Prioritário Recomendado (${gapAxes.length} ${gapAxes.length === 1 ? 'Ação Imediata' : 'Ações Imediatas'})`
+              : 'Roadmap Recomendado';
+          }
 
           container.innerHTML = selectedActions.map((item, idx) => `
             <div class="diag-roadmap-card">
@@ -859,7 +867,7 @@
             <div id="diag-wpp-cta" style="margin-top: 2rem; background: rgba(18, 58, 115, 0.4); border: 1px solid rgba(246, 139, 35, 0.35); padding: 1.5rem; border-radius: 12px; text-align: center;">
               <h4 style="font-family: var(--font-heading); color: var(--color-text-primary); margin: 0 0 0.5rem 0; font-size: 1.15rem;">Agende sua Sessão Técnica Gratuita de 20 Minutos</h4>
               <p style="color: var(--color-text-secondary); font-size: 0.95rem; margin: 0 0 1.25rem 0;">Nossos especialistas vão analisar este relatório com você, detalhando a arquitetura necessária e os potenciais de ROI para seu momento.</p>
-              <a href="https://wa.me/5595991475730?text=${msg}" target="_blank" style="background: var(--gradient-brand); color: #fff; text-decoration: none; padding: 0.75rem 1.5rem; font-weight: 600; font-size: 0.95rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s ease;">
+              <a href="https://wa.me/5595991205218?text=${msg}" target="_blank" style="background: var(--gradient-brand); color: #fff; text-decoration: none; padding: 0.75rem 1.5rem; font-weight: 600; font-size: 0.95rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s ease;">
                 Falar com Especialista ↗
               </a>
             </div>

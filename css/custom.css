@@ -2877,3 +2877,8 @@ body {
     padding-bottom: 5rem;
   }
 }
+
+.diag-privacy-notice a {
+  color: inherit;
+  text-decoration: underline;
+}

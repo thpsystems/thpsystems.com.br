@@ -3061,6 +3061,13 @@ body {
     right: 1rem;
   }
 
+  /* Some enquanto a hélice do hero passa por baixo (classe posta pelo script da home) */
+  #theme-toggle.over-hero {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   .footer {
     padding-bottom: 5rem;
   }

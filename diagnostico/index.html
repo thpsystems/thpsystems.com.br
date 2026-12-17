@@ -132,7 +132,7 @@
               </p>
               <div class="diag-methodology-note">
                 <span class="diag-methodology-dot"></span>
-                <span>Escala inspirada nos níveis TRL da NASA, adaptada para maturidade digital.</span>
+                <span>Diagnóstico indicativo inicial: um retrato rápido da sua operação, a partir das suas respostas.</span>
               </div>
               
               <div class="diagnostic-cta-meta">
@@ -179,10 +179,9 @@
               <span id="quiz-step-counter" class="diag-step-counter">Pergunta 1 de 6</span>
             </div>
 
-            <span class="diag-question-category" id="quiz-question-category">Eixo 1: Processos, Atendimento &amp; Automação</span>
-            <h2 class="diag-question-title" id="quiz-question-text">
-              Como sua empresa lida com o atendimento a clientes/parceiros e tarefas repetitivas do dia a dia?
-            </h2>
+            <span class="diag-question-category" id="quiz-question-category"></span>
+            <h2 class="diag-question-title" id="quiz-question-text"></h2>
+            <p class="diag-quiz-instruction" id="quiz-instruction"></p>
 
             <div class="diag-options-grid" id="quiz-options-container">
               <!-- Options rendered dynamically -->
@@ -268,7 +267,7 @@
               <!-- Left: Score Card -->
               <div class="diag-score-display">
                 <div class="diag-score-num" id="results-score-num">0/100</div>
-                <div class="diag-level-badge" id="results-level-badge">Nível 2: Digitalização Fragmentada</div>
+                <div class="diag-level-badge" id="results-level-badge"></div>
                 
                 <h3 class="diag-summary-title" id="results-level-title">
                   Diagnóstico Resumido
@@ -291,9 +290,11 @@
               <h3 class="diag-roadmap-title">
                 🚀 <span id="roadmap-title-text">Roadmap Prioritário Recomendado</span>
               </h3>
+              <div class="diag-alerts" id="results-alerts"></div>
               <div class="diag-roadmap-grid" id="roadmap-cards-container">
                 <!-- Injected dynamically based on lowest scores -->
               </div>
+              <p class="diag-indicative-note" id="results-indicative-note"></p>
             </div>
 
             <!-- Action Buttons Bar -->
@@ -325,7 +326,7 @@
 
           <!-- Printable Footer (Only for @media print) -->
           <div class="diag-print-footer" style="display: none;">
-            Documento confidencial gerado pela THP DeepTech &amp; Systems (CNPJ 63.580.847/0001-02) · Metodologia proprietária em 6 eixos de maturidade digital, com escala inspirada nos níveis TRL da NASA e adaptada para empresas.
+            Documento confidencial gerado pela THP DeepTech &amp; Systems (CNPJ 63.580.847/0001-02) · Metodologia própria em 6 eixos de maturidade digital. Diagnóstico indicativo, baseado em autoavaliação.
           </div>
 
           <!-- CTA Final -->
@@ -443,6 +444,7 @@
           })
           .then(m => {
             metodologia = m;
+            document.getElementById('quiz-instruction').textContent = m.instrucao || '';
             questions = m.eixos.map(e => ({
               id: e.id,
               axisKey: e.chave,
@@ -480,11 +482,16 @@
 
         // Até N ações, para os eixos de menor nota que ficaram abaixo do máximo.
         // Recomendação por letra escolhida, com "*" como padrão do eixo.
+        // Alertas críticos (ex.: Segurança = A), independentes da nota geral
+        const activeAlerts = () => (metodologia.alertas || []).filter(a =>
+          answers[a.eixo] && a.letras.includes(answers[a.eixo].letter));
+
         const roadmapActions = () => {
+          const alerted = new Set(activeAlerts().map(a => a.eixo));
           const gaps = questions
             .map(q => ({ q, ans: answers[q.id], ratio: answers[q.id] ? answers[q.id].score / axisMax(q) : 0 }))
             .filter(x => x.ratio < 1)
-            .sort((a, b) => a.ratio - b.ratio)
+            .sort((a, b) => (a.ratio - b.ratio) || ((alerted.has(a.q.id) ? 0 : 1) - (alerted.has(b.q.id) ? 0 : 1)))
             .slice(0, metodologia.roadmap.maxAcoes);
           const actions = gaps
             .map(x => x.q.recommendations[x.ans ? x.ans.letter : 'A'] || x.q.recommendations['*'])
@@ -726,6 +733,21 @@
               : 'Roadmap Recomendado';
           }
 
+          const alertsBox = document.getElementById('results-alerts');
+          alertsBox.textContent = '';
+          activeAlerts().forEach(a => {
+            const box = document.createElement('div');
+            box.className = 'diag-alert';
+            box.setAttribute('role', 'note');
+            const t = document.createElement('strong');
+            t.textContent = `⚠️ ${a.titulo}`;
+            const d = document.createElement('p');
+            d.textContent = a.descricao;
+            box.append(t, d);
+            alertsBox.appendChild(box);
+          });
+          document.getElementById('results-indicative-note').textContent = metodologia.aviso || '';
+
           container.textContent = '';
           selected.forEach((item, idx) => {
             const card = document.createElement('div');
@@ -735,9 +757,23 @@
             badge.textContent = `Etapa ${idx + 1} · ${item.selo}`;
             const h4 = document.createElement('h4');
             h4.textContent = item.titulo;
-            const p = document.createElement('p');
-            p.textContent = item.descricao;
-            card.append(badge, h4, p);
+            card.append(badge, h4);
+            const addStep = (label, text) => {
+              const p = document.createElement('p');
+              if (label) {
+                const b = document.createElement('strong');
+                b.textContent = `${label}: `;
+                p.appendChild(b);
+              }
+              p.appendChild(document.createTextNode(text));
+              card.appendChild(p);
+            };
+            if (item.proximo) {
+              addStep(metodologia.roadmap.rotuloAcao, item.descricao);
+              addStep(metodologia.roadmap.rotuloProximo, item.proximo);
+            } else {
+              addStep('', item.descricao);
+            }
             container.appendChild(card);
           });
 

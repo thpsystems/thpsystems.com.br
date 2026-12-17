@@ -2971,3 +2971,72 @@ body {
     display: none !important;
   }
 }
+
+/* Diagnóstico v2: instrução, alertas críticos, aviso indicativo */
+.diag-quiz-instruction {
+  margin: -0.5rem 0 1.25rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  opacity: 0.85;
+}
+
+.diag-quiz-instruction:empty,
+.diag-indicative-note:empty,
+.diag-alerts:empty {
+  display: none;
+}
+
+.diag-alerts {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.diag-alert {
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.08);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+}
+
+.diag-alert strong {
+  display: block;
+  color: #f87171;
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+
+[data-theme="light"] .diag-alert strong {
+  color: #b91c1c;
+}
+
+.diag-alert p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.diag-roadmap-card p strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.diag-indicative-note {
+  margin: 1.25rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  opacity: 0.8;
+}
+
+@media print {
+  .diag-alert {
+    border-color: #b91c1c;
+    background: none;
+  }
+  .diag-alert strong {
+    color: #b91c1c;
+  }
+}

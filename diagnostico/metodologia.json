@@ -1,112 +1,152 @@
 {
-  "versao": "1",
+  "versao": "2",
   "descricao": "Metodologia do Diagnóstico de Maturidade Digital & IA da THP. Fonte única para o site e para o envio do relatório por e-mail.",
+  "instrucao": "Responda pensando no que já funciona hoje na maior parte da empresa, não no que está em teste ou planejado. Em dúvida entre duas opções, marque a mais conservadora.",
   "eixos": [
     {
       "id": "p1",
       "chave": "processos",
-      "rotulo": "Processos & Atendimento",
-      "categoria": "Eixo 1: Processos, Atendimento & Automação",
-      "pergunta": "Como sua empresa lida com o atendimento a clientes/parceiros e tarefas operacionais repetitivas do dia a dia?",
+      "rotulo": "Processos & Automação",
+      "categoria": "Eixo 1: Processos & Automação Operacional",
+      "pergunta": "Como funcionam hoje as rotinas operacionais repetitivas da sua empresa (como cadastro de clientes, emissão de pedidos, cobranças ou triagem de demandas)?",
       "alternativas": [
         {
           "letra": "A",
-          "texto": "100% manual por equipe no WhatsApp, telefone ou e-mail; triagem lenta e sem padronização.",
+          "texto": "São feitas manualmente pela equipe em planilhas, mensagens ou papel, com retrabalho frequente e sem fluxo padrão.",
           "pontos": 0
         },
         {
           "letra": "B",
-          "texto": "Respostas automáticas básicas, mas as rotinas internas ainda exigem digitação repetitiva de dados.",
-          "pontos": 5.5
+          "texto": "Existe um padrão combinado e respostas/modelos básicos, mas a equipe ainda redigita dados entre etapas.",
+          "pontos": 1
         },
         {
           "letra": "C",
-          "texto": "Algumas integrações entre canais, porém ainda ocorrem gargalos manuais em horários de pico.",
-          "pontos": 11
+          "texto": "As etapas principais já rodam com automações em ferramentas digitais, restando intervenções manuais apenas em exceções ou picos.",
+          "pontos": 2
         },
         {
           "letra": "D",
-          "texto": "Agentes inteligentes e fluxos automatizados que resolvem demandas de ponta a ponta 24/7.",
-          "pontos": 16.66
+          "texto": "Os fluxos críticos operam de forma automatizada de ponta a ponta, com regras claras, monitoramento de falhas e intervenção humana focada em decisões complexas.",
+          "pontos": 3
         }
       ],
       "recomendacoes": {
-        "*": {
-          "selo": "Ação para Processos",
-          "titulo": "Automação de Triagem & Atendimento WhatsApp 24/7",
-          "descricao": "Implementar agentes inteligentes nos canais de entrada para triar pedidos, documentos e dúvidas frequentes, liberando sua equipe das tarefas repetitivas."
+        "A": {
+          "selo": "Processos & Automação",
+          "titulo": "Padronizar antes de automatizar",
+          "descricao": "Mapeie os 3 processos com mais retrabalho e crie um checklist padrão para cada um, antes de comprar qualquer ferramenta.",
+          "proximo": "Leve esses processos para formulários digitais e automações simples que eliminem a redigitação de dados."
+        },
+        "B": {
+          "selo": "Processos & Automação",
+          "titulo": "Acabar com a redigitação entre etapas",
+          "descricao": "Liste os pontos em que a equipe digita o mesmo dado mais de uma vez e meça quanto tempo isso consome por semana.",
+          "proximo": "Automatize a passagem de dados entre essas etapas, começando pela de maior volume."
+        },
+        "C": {
+          "selo": "Processos & Automação",
+          "titulo": "Fechar os fluxos de ponta a ponta",
+          "descricao": "Meça o tempo de execução nos horários de pico e identifique em quais exceções o fluxo ainda depende de alguém.",
+          "proximo": "Implemente fluxos automatizados de ponta a ponta, com monitoramento de falhas e triagem assistida nos canais de maior volume."
         }
       }
     },
     {
       "id": "p2",
       "chave": "dados",
-      "rotulo": "Inteligência de Dados",
-      "categoria": "Eixo 2: Inteligência de Dados & Tomada de Decisão",
-      "pergunta": "Onde e como a diretoria e os gestores acompanham os indicadores-chave (vendas, finanças, estoque)?",
+      "rotulo": "Dados & Decisão",
+      "categoria": "Eixo 2: Dados & Tomada de Decisão",
+      "pergunta": "Como os gestores acompanham hoje os principais indicadores do negócio (vendas, financeiro, operação/estoque)?",
       "alternativas": [
         {
           "letra": "A",
-          "texto": "Planilhas soltas e descentralizadas; consolidação manual demorada no final do mês.",
+          "texto": "Os números ficam espalhados em planilhas ou anotações e levam dias para serem consolidados no fim do mês.",
           "pontos": 0
         },
         {
           "letra": "B",
-          "texto": "Relatórios estáticos gerados pelo sistema/ERP, com baixa flexibilidade visual para análise.",
-          "pontos": 5.5
+          "texto": "O sistema/ERP gera relatórios básicos, mas ainda exigem ajustes manuais em planilhas para virar análise gerencial.",
+          "pontos": 1
         },
         {
           "letra": "C",
-          "texto": "Painéis em Power BI ou planilhas compartilhadas, mas com atualização manual periódica.",
-          "pontos": 11
+          "texto": "Há painéis gerenciais padronizados (BI ou relatórios estruturados) atualizados regularmente, usados nas reuniões de gestão.",
+          "pontos": 2
         },
         {
           "letra": "D",
-          "texto": "Dashboards em tempo real com fontes de dados unificadas e alertas automáticos de metas.",
-          "pontos": 16.66
+          "texto": "Os indicadores são consolidados automaticamente de múltiplas fontes, atualizados na frequência que a operação exige, com alertas de desvios e uso contínuo nas decisões.",
+          "pontos": 3
         }
       ],
       "recomendacoes": {
-        "*": {
-          "selo": "Ação para Inteligência de Dados",
-          "titulo": "Centralização de Painéis & Dashboards em Tempo Real",
-          "descricao": "Eliminar a dependência de planilhas manuais criando um painel executivo automatizado que consolida vendas, finanças e metas direto no celular da diretoria."
+        "A": {
+          "selo": "Dados & Decisão",
+          "titulo": "Definir e reunir os números essenciais",
+          "descricao": "Escolha de 5 a 8 indicadores que a gestão realmente usa (vendas, caixa, inadimplência, estoque) e reúna todos em uma única planilha padronizada, atualizada toda semana.",
+          "proximo": "Passe a extrair esses números diretamente do sistema de gestão, em vez de montá-los à mão."
+        },
+        "B": {
+          "selo": "Dados & Decisão",
+          "titulo": "Transformar relatórios em painel gerencial",
+          "descricao": "Identifique os ajustes manuais que a equipe faz nos relatórios do sistema e documente a regra de cálculo de cada indicador.",
+          "proximo": "Monte um painel padronizado, com atualização automática a partir do sistema, e leve-o para as reuniões de gestão."
+        },
+        "C": {
+          "selo": "Dados & Decisão",
+          "titulo": "Consolidar fontes e criar alertas",
+          "descricao": "Liste as fontes de dados que ainda ficam fora do painel e os desvios que a gestão só descobre tarde demais.",
+          "proximo": "Consolide essas fontes automaticamente e configure alertas para metas e desvios críticos."
         }
       }
     },
     {
       "id": "p3",
       "chave": "integracao",
-      "rotulo": "Engenharia & Integrações",
-      "categoria": "Eixo 3: Softwares, Integrações & Infraestrutura",
-      "pergunta": "Como os sistemas e ferramentas da sua empresa conversam e trocam dados entre si?",
+      "rotulo": "Sistemas & Integrações",
+      "categoria": "Eixo 3: Sistemas & Integrações",
+      "pergunta": "Como os softwares e sistemas usados na sua empresa trocam informações entre si?",
       "alternativas": [
         {
           "letra": "A",
-          "texto": "Sistemas isolados que não se comunicam; funcionários copiam e colam informações manualmente.",
+          "texto": "Os sistemas trabalham isolados; a equipe copia e cola dados manualmente de uma tela para outra.",
           "pontos": 0
         },
         {
           "letra": "B",
-          "texto": "Integrações frágeis ou manuais (importação de arquivos .csv/txt), que frequentemente falham.",
-          "pontos": 5.5
+          "texto": "A troca ocorre por exportação e importação manual de arquivos (planilhas, CSV/TXT), sujeita a atrasos ou erros.",
+          "pontos": 1
         },
         {
           "letra": "C",
-          "texto": "Softwares conectados via APIs, mas sem customização para os fluxos exclusivos do negócio.",
-          "pontos": 11
+          "texto": "Os sistemas principais já trocam dados automaticamente (integrações nativas ou APIs), mas alguns processos ainda dependem de ajustes manuais.",
+          "pontos": 2
         },
         {
           "letra": "D",
-          "texto": "Ecossistema fluido e integrado via APIs robustas ou softwares sob medida para a operação.",
-          "pontos": 16.66
+          "texto": "A operação conta com um ecossistema integrado e confiável (via APIs, integrações nativas ou módulos sob medida), sem redigitação entre áreas.",
+          "pontos": 3
         }
       ],
       "recomendacoes": {
-        "*": {
-          "selo": "Ação para Integrações",
-          "titulo": "Conexão Fluida de Sistemas & Eliminação de Retrabalho",
-          "descricao": "Construir conectores e APIs entre seus softwares legados para que os dados fluam automaticamente sem necessidade de digitação dupla."
+        "A": {
+          "selo": "Sistemas & Integrações",
+          "titulo": "Mapear sistemas e cópias manuais",
+          "descricao": "Desenhe quais sistemas a empresa usa e em que pontos os dados passam de um para outro à mão.",
+          "proximo": "Padronize as exportações e importações mais usadas e verifique quais sistemas já oferecem integração nativa."
+        },
+        "B": {
+          "selo": "Sistemas & Integrações",
+          "titulo": "Trocar arquivos por integrações",
+          "descricao": "Liste as importações e exportações de arquivos que mais atrasam ou geram erros.",
+          "proximo": "Substitua as de maior impacto por integrações nativas ou via API, com aviso automático em caso de falha."
+        },
+        "C": {
+          "selo": "Sistemas & Integrações",
+          "titulo": "Eliminar os últimos ajustes manuais",
+          "descricao": "Documente onde as integrações atuais ainda exigem correção manual e quanto isso custa por mês.",
+          "proximo": "Resolva esses pontos com integrações dedicadas ou pequenos módulos sob medida, com monitoramento."
         }
       }
     },
@@ -114,140 +154,199 @@
       "id": "p4",
       "chave": "seguranca",
       "rotulo": "Segurança & LGPD",
-      "categoria": "Eixo 4: Segurança da Informação, LGPD & Continuidade",
-      "pergunta": "Qual é o nível de proteção, governança e conformidade legal dos dados de clientes e arquivos corporativos?",
+      "categoria": "Eixo 4: Segurança da Informação & LGPD",
+      "pergunta": "Qual frase melhor descreve o controle de acessos, backup e conformidade à LGPD na sua empresa?",
       "alternativas": [
         {
           "letra": "A",
-          "texto": "Sem rotina formal de backup, senhas compartilhadas e sem adequação aos requisitos da LGPD.",
+          "texto": "Não há rotina validada de backup, existem senhas compartilhadas entre funcionários e a LGPD ainda não foi trabalhada.",
           "pontos": 0
         },
         {
           "letra": "B",
-          "texto": "Backups automáticos básicos, mas sem políticas de acesso por cargo ou termos de confidencialidade.",
-          "pontos": 5.5
+          "texto": "Há backup automático em nuvem ou servidor, mas sem controle formal de permissões por cargo nem revisão de privacidade/LGPD.",
+          "pontos": 1
         },
         {
           "letra": "C",
-          "texto": "Políticas de segurança ativas e adequação LGPD em andamento, mas sem auditoria periódica.",
-          "pontos": 11
+          "texto": "Há backup regular, contas individuais com controle de acesso por função e medidas iniciais de LGPD (política de privacidade e contratos básicos).",
+          "pontos": 2
         },
         {
           "letra": "D",
-          "texto": "Dados blindados com criptografia, controle granular de permissões e governança LGPD formal.",
-          "pontos": 16.66
+          "texto": "Backups têm restauração testada, acessos seguem permissão mínima (com autenticação em dois fatores) e há governança contínua de LGPD documentada.",
+          "pontos": 3
         }
       ],
       "recomendacoes": {
-        "*": {
-          "selo": "Ação para Segurança & LGPD",
-          "titulo": "Blindagem de Dados Corporativos & Governança LGPD",
-          "descricao": "Adotar rotinas de backup criptografado, controle granular de permissões por cargo e adequação prática para evitar vazamentos e multas da LGPD."
+        "A": {
+          "selo": "Segurança & LGPD",
+          "titulo": "Backup testado e senhas individuais",
+          "descricao": "Ative o backup automático dos dados críticos, faça um teste de restauração e acabe com as senhas compartilhadas: uma conta por pessoa.",
+          "proximo": "Defina permissões por função e publique uma política de privacidade com o mapeamento básico dos dados pessoais que a empresa trata."
+        },
+        "B": {
+          "selo": "Segurança & LGPD",
+          "titulo": "Acesso por função e primeiros passos de LGPD",
+          "descricao": "Revise quem acessa o quê, retire acessos desnecessários e ative a verificação em duas etapas nas contas principais.",
+          "proximo": "Mapeie os dados pessoais tratados, publique a política de privacidade e ajuste os contratos com fornecedores que lidam com esses dados."
+        },
+        "C": {
+          "selo": "Segurança & LGPD",
+          "titulo": "Testar, revisar e documentar",
+          "descricao": "Faça um teste de restauração de backup e uma revisão de acessos, com verificação em duas etapas em todas as contas.",
+          "proximo": "Formalize a governança de LGPD: registro das operações de tratamento, encarregado definido e revisão periódica documentada."
         }
       }
     },
     {
       "id": "p5",
       "chave": "ia",
-      "rotulo": "Adoção Prática de IA",
-      "categoria": "Eixo 5: Adoção Prática de Inteligência Artificial",
-      "pergunta": "Como a inteligência artificial é aplicada hoje na rotina e estratégia da sua empresa?",
+      "rotulo": "Uso de IA",
+      "categoria": "Eixo 5: Uso Prático de Inteligência Artificial",
+      "pergunta": "Como a Inteligência Artificial é utilizada hoje na rotina da sua empresa?",
       "alternativas": [
         {
           "letra": "A",
-          "texto": "Não utilizamos, ou apenas uso informal/isolado do ChatGPT por iniciativa individual de funcionários.",
+          "texto": "Não utilizamos IA, ou apenas funcionários usam ferramentas gratuitas por conta própria, sem orientação da empresa.",
           "pontos": 0
         },
         {
           "letra": "B",
-          "texto": "Uso de ferramentas prontas de mercado para tarefas pontuais (ex: redação de textos ou resumos).",
-          "pontos": 5.5
+          "texto": "A empresa incentiva o uso pontual de ferramentas de IA (textos, resumos, atendimento assistido), mas sem padrão nem regras de privacidade.",
+          "pontos": 1
         },
         {
           "letra": "C",
-          "texto": "Prompts padronizados e experimentos de IA em alguns fluxos, mas sem modelos proprietários.",
-          "pontos": 11
+          "texto": "Há casos de uso definidos, prompts/fluxos padronizados e diretrizes claras sobre quais dados podem ou não ser inseridos em ferramentas de IA.",
+          "pontos": 2
         },
         {
           "letra": "D",
-          "texto": "Modelos e agentes de IA integrados à infraestrutura interna, operando com autonomia e sigilo.",
-          "pontos": 16.66
+          "texto": "Soluções de IA estão integradas aos sistemas e processos da empresa com segurança de dados, supervisão humana definida e ganho de produtividade medido.",
+          "pontos": 3
         }
       ],
       "recomendacoes": {
-        "*": {
-          "selo": "Ação para Inteligência Artificial",
-          "titulo": "Implementação de IA Aplicada com Privacidade Soberana",
-          "descricao": "Integrar modelos de IA diretamente na infraestrutura da sua empresa para sumarização de documentos, OCR fiscal e suporte sem expor dados confidenciais."
+        "A": {
+          "selo": "Inteligência Artificial",
+          "titulo": "Regras simples e um primeiro teste seguro",
+          "descricao": "Publique uma regra de uma página proibindo colar dados sigilosos de clientes em IAs gratuitas e escolha 2 tarefas repetitivas para testar em um plano corporativo.",
+          "proximo": "Padronize os prompts da equipe e meça as horas economizadas antes de investir em integrações."
+        },
+        "B": {
+          "selo": "Inteligência Artificial",
+          "titulo": "Dar padrão e regras ao uso que já existe",
+          "descricao": "Levante quais ferramentas de IA a equipe já usa, para quê, e quais dados entram nelas.",
+          "proximo": "Defina os casos de uso aprovados, prompts padronizados e diretrizes claras sobre quais dados podem ser usados."
+        },
+        "C": {
+          "selo": "Inteligência Artificial",
+          "titulo": "Integrar a IA aos processos, com controle",
+          "descricao": "Escolha os casos de uso de maior impacto financeiro e meça o ganho atual de cada um.",
+          "proximo": "Integre esses fluxos de IA aos sistemas e dados internos, com controle de acesso, supervisão humana e medição de resultado."
         }
       }
     },
     {
       "id": "p6",
       "chave": "custos",
-      "rotulo": "Custos & Autonomia",
-      "categoria": "Eixo 6: Custos de Tecnologia, Eficiência & Dependência",
-      "pergunta": "Como a empresa avalia seus custos recorrentes de software e a flexibilidade técnica das ferramentas atuais?",
+      "rotulo": "Custos & Pessoas",
+      "categoria": "Eixo 6: Gestão de Custos, Pessoas & Evolução Tecnológica",
+      "pergunta": "Como a empresa avalia o retorno dos seus investimentos em software e a capacidade da equipe de adotar novas ferramentas?",
       "alternativas": [
         {
           "letra": "A",
-          "texto": "Custos crescentes com licenças caras e forte dependência de softwares engessados que travam inovações.",
+          "texto": "Gastamos com ferramentas subutilizadas ou engessadas e a equipe tem resistência ou dificuldade para adotar mudanças digitais.",
           "pontos": 0
         },
         {
           "letra": "B",
-          "texto": "Custos razoáveis, porém as ferramentas limitam a criação de novos recursos e integrações.",
-          "pontos": 5.5
+          "texto": "Os custos são controlados, mas as ferramentas atuais limitam melhorias e falta treinamento estruturado para a equipe aproveitar o que já pagamos.",
+          "pontos": 1
         },
         {
           "letra": "C",
-          "texto": "Boa relação custo-benefício, balanceando ferramentas comerciais e adaptações internas.",
-          "pontos": 11
+          "texto": "Há boa relação custo-benefício nos softwares, com revisões periódicas de licenças e capacitação pontual da equipe quando surgem novas rotinas.",
+          "pontos": 2
         },
         {
           "letra": "D",
-          "texto": "Infraestrutura altamente eficiente, uso de soluções sob medida/open-source e zero dependência de fornecedor único.",
-          "pontos": 16.66
+          "texto": "Os investimentos em tecnologia são guiados por retorno (ROI), sem dependência crítica de soluções travadas, e a liderança patrocina capacitação contínua da equipe.",
+          "pontos": 3
         }
       ],
       "recomendacoes": {
-        "*": {
-          "selo": "Ação para Eficiência & Custos",
-          "titulo": "Auditoria de Licenças & Migração para Soluções Sob Medida",
-          "descricao": "Substituir mensalidades caras de softwares de terceiros por módulos customizados e open-source de alta performance desenvolvidos sob medida."
+        "A": {
+          "selo": "Custos & Pessoas",
+          "titulo": "Cortar desperdício e envolver a equipe",
+          "descricao": "Liste todas as assinaturas de software e quem usa cada uma; cancele ou reduza as subutilizadas.",
+          "proximo": "Defina um responsável interno por ferramenta principal e faça um treinamento curto, focado nas rotinas do dia a dia."
+        },
+        "B": {
+          "selo": "Custos & Pessoas",
+          "titulo": "Aproveitar melhor o que já é pago",
+          "descricao": "Identifique os recursos das ferramentas atuais que a equipe não usa e onde elas realmente limitam a operação.",
+          "proximo": "Monte um plano simples de capacitação e avalie alternativas só para as limitações que custam mais caro."
+        },
+        "C": {
+          "selo": "Custos & Pessoas",
+          "titulo": "Decidir investimentos pelo retorno",
+          "descricao": "Para cada ferramenta ou projeto relevante, registre o custo total e o ganho esperado.",
+          "proximo": "Adote uma revisão semestral de custo e retorno, reduza dependências críticas de um único fornecedor e mantenha a capacitação contínua."
         }
       }
     }
   ],
   "niveis": [
     {
-      "ate": 40,
+      "ate": 25,
       "classe": "level-1",
-      "nome": "Nível 1 · Operação Manual & Reativa (TRL 1-2)",
-      "titulo": "Prioridade: Estancar Ineficiências Manuais e Riscos",
-      "descricao": "Alto risco de retrabalho, perda de dados e dependência humana. Sua operação depende fortemente de planilhas e intervenção braçal. Recomendamos foco imediato em escopo fechado e automação de triagem."
+      "nome": "Nível 1 · Operação Analógica & Manual",
+      "titulo": "Prioridade: padronizar rotinas e proteger os dados",
+      "descricao": "Boa parte da operação depende de planilhas, mensagens e da memória da equipe. Antes de qualquer ferramenta nova, o maior ganho vem de padronizar as rotinas críticas, garantir backup e reunir as informações básicas em um só lugar."
     },
     {
-      "ate": 75,
+      "ate": 55,
       "classe": "level-2",
-      "nome": "Nível 2 · Estruturação em Andamento (TRL 3-4)",
-      "titulo": "Prioridade: Integração de Sistemas e Centralização",
-      "descricao": "Sua empresa utiliza softwares e ferramentas digitais, porém isoladas em silos departamentais. A prioridade é conectar as ferramentas via APIs seguras e eliminar tarefas duplicadas."
+      "nome": "Nível 2 · Digitalização Inicial & Fragmentada",
+      "titulo": "Prioridade: conectar o que já existe",
+      "descricao": "A empresa já usa ferramentas digitais, mas elas funcionam como ilhas e a equipe ainda redigita dados entre etapas. O próximo ganho vem de integrar os sistemas existentes, reduzir o retrabalho manual e estruturar indicadores confiáveis."
+    },
+    {
+      "ate": 80,
+      "classe": "level-3",
+      "nome": "Nível 3 · Operação Integrada & Orientada a Dados",
+      "titulo": "Prioridade: automatizar de ponta a ponta, com governança",
+      "descricao": "Os sistemas principais conversam entre si e os números orientam as decisões. O foco agora é automatizar fluxos completos, amadurecer a segurança e a governança e aplicar IA onde o retorno for mensurável."
     },
     {
       "ate": 100,
-      "classe": "level-3",
-      "nome": "Nível 3 · Pronta para Escala & IA (TRL 5-8)",
-      "titulo": "Prioridade: Automação Profunda e Modelos Preditivos",
-      "descricao": "Excelente maturidade técnica e processos estruturados! O foco agora é implementar agentes autônomos de IA, visão computacional e painéis executivos em tempo real para acelerar ganhos de escala."
+      "classe": "level-4",
+      "nome": "Nível 4 · Maturidade Digital & IA Escalável",
+      "titulo": "Prioridade: medir retorno e evoluir com autonomia",
+      "descricao": "Operação digital madura, integrada e com IA em uso controlado. O desafio passa a ser manter o custo-benefício, auditar segurança e retorno continuamente e escolher bem as próximas inovações."
+    }
+  ],
+  "alertas": [
+    {
+      "eixo": "p4",
+      "letras": [
+        "A"
+      ],
+      "titulo": "Atenção prioritária: risco de continuidade e LGPD",
+      "descricao": "Independentemente da sua nota geral, sua resposta em Segurança & LGPD indica exposição imediata a perda de dados e risco regulatório. Recomendamos tratar backup testado e controle individual de acessos antes de iniciar projetos de automação ou IA."
     }
   ],
   "roadmap": {
     "maxAcoes": 3,
+    "rotuloAcao": "Nos próximos 30 dias",
+    "rotuloProximo": "Em 60 a 90 dias",
     "semLacunas": {
       "selo": "Próximo Passo",
-      "titulo": "Escalar o que já funciona",
-      "descricao": "Sua operação marcou o nível mais alto em todos os eixos. O próximo passo é medir o retorno do que já está implantado e identificar onde novos modelos e automações geram ganho de escala."
+      "titulo": "Consolidar governança e retorno",
+      "descricao": "Faça uma revisão semestral de segurança, de custos de licenças e nuvem e do retorno financeiro das automações e da IA em produção."
     }
-  }
+  },
+  "aviso": "Diagnóstico indicativo inicial, baseado nas respostas informadas em uma autoavaliação rápida. Uma avaliação completa depende de entrevistas e da análise da operação."
 }

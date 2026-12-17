@@ -781,16 +781,22 @@
           if (oldCta) oldCta.remove();
 
           const msg = encodeURIComponent(`Olá! Acabei de rodar o Diagnóstico de Maturidade Digital da ${lead.company} (Score: ${score}/100) e gostaria de agendar a sessão de 20 minutos.`);
-          const ctaHtml = `
-            <div id="diag-wpp-cta" style="margin-top: 2rem; background: rgba(18, 58, 115, 0.4); border: 1px solid rgba(246, 139, 35, 0.35); padding: 1.5rem; border-radius: 12px; text-align: center;">
-              <h4 style="font-family: var(--font-heading); color: var(--color-text-primary); margin: 0 0 0.5rem 0; font-size: 1.15rem;">Agende sua Sessão Técnica Gratuita de 20 Minutos</h4>
-              <p style="color: var(--color-text-secondary); font-size: 0.95rem; margin: 0 0 1.25rem 0;">Nossos especialistas vão analisar este relatório com você, detalhando a arquitetura necessária e os potenciais de ROI para seu momento.</p>
-              <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener" style="background: var(--gradient-brand); color: #fff; text-decoration: none; padding: 0.75rem 1.5rem; font-weight: 600; font-size: 0.95rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s ease;">
-                Falar com Especialista ↗
-              </a>
-            </div>
-          `;
-          container.insertAdjacentHTML('afterend', ctaHtml);
+          const cta = document.createElement('div');
+          cta.id = 'diag-wpp-cta';
+          cta.className = 'diag-session-cta';
+          const ctaTitle = document.createElement('h4');
+          ctaTitle.textContent = 'Agende sua Sessão Técnica Gratuita de 20 Minutos';
+          const ctaText = document.createElement('p');
+          ctaText.textContent = 'Nossos especialistas vão analisar este relatório com você, detalhando a arquitetura necessária e os potenciais de ROI para seu momento.';
+          const ctaLink = document.createElement('a');
+          ctaLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+          ctaLink.target = '_blank';
+          ctaLink.rel = 'noopener';
+          ctaLink.className = 'diag-session-cta-btn';
+          ctaLink.textContent = 'Falar com Especialista ↗';
+          cta.append(ctaTitle, ctaText, ctaLink);
+          // Depois do aviso "diagnóstico indicativo", que fica colado às recomendações
+          document.getElementById('results-indicative-note').insertAdjacentElement('afterend', cta);
         };
 
         // ==========================================
